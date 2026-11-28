@@ -89,11 +89,12 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
     [rows],
   );
 
+  /** 이 사용량에서 API보다 싸게 쓸 수 있는 가장 비싼(=한도가 큰) 구독 */
   const bestAtThisUsage = useMemo(() => {
     const candidates = rows.filter((row) => row.cheaper === "plan");
     return candidates.length > 0
       ? candidates.reduce((best, row) =>
-          row.savingKrw > best.savingKrw ? row : best,
+          row.monthlyKrw > best.monthlyKrw ? row : best,
         )
       : null;
   }, [rows]);
@@ -244,7 +245,7 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
                 <div className="rounded-xl bg-white/5 px-3 py-2.5 ring-1 ring-inset ring-white/10">
                   <dt className="flex items-center gap-1 text-[10.5px] text-zinc-400">
                     <Gauge className="h-3 w-3" aria-hidden />
-                    이 사용량의 선택
+                    구독이 유리한 상한
                   </dt>
                   <dd className="mt-0.5 font-bold text-brand-300">
                     {bestAtThisUsage
@@ -253,7 +254,7 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
                   </dd>
                   <dd className="text-[10.5px] text-zinc-400">
                     {bestAtThisUsage
-                      ? `${won(bestAtThisUsage.savingKrw)} 저렴`
+                      ? `여기까지는 ${won(bestAtThisUsage.savingKrw)} 저렴`
                       : "구독이 더 비쌈"}
                   </dd>
                 </div>
@@ -290,7 +291,7 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
             <BarChart
               data={chartData}
               layout="vertical"
-              margin={{ top: 8, right: 52, bottom: 4, left: 4 }}
+              margin={{ top: 26, right: 52, bottom: 4, left: 4 }}
               barCategoryGap={8}
             >
               <CartesianGrid horizontal={false} stroke={colors.grid} />
@@ -325,6 +326,7 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
                 label={{
                   value: `내 사용량 ${decimal(monthlyTokens, 0)}M`,
                   position: "top",
+                  offset: 8,
                   fill: colors.violet,
                   fontSize: 10.5,
                   fontWeight: 700,

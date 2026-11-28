@@ -256,7 +256,7 @@ export default function AiPlansExplorer({ plans }: { plans: AiPlan[] }) {
                       {formatMonthlyPrice(plan)}
                     </span>
                     <span className="block text-[10.5px] text-zinc-400">
-                      {approxMonthlyKrw(plan) ?? "원화 결제"}
+                      {approxMonthlyKrw(plan) ?? "부가세 포함"}
                     </span>
                   </td>
                   <td className="px-3 py-3 text-[11.5px] text-zinc-500 dark:text-zinc-400">
