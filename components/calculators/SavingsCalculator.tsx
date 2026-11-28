@@ -49,6 +49,16 @@ export default function SavingsCalculator() {
   const { theme } = useTheme();
   const colors = chartColors(theme === "dark");
 
+  // 예금 원금과 적금 월 납입액은 자릿수가 달라, 모드를 바꿀 때 너무 큰 값은
+  // 현실적인 기본값으로 바꿔 준다(입력 필드에서 다시 수정할 수 있다).
+  function changeMode(next: Mode) {
+    if (next === mode) return;
+    if (next === "installment" && toNumber(principal) > 2_000_000) {
+      setPrincipal("500000");
+    }
+    setMode(next);
+  }
+
   const result = useMemo(() => {
     const amount = Math.max(0, toNumber(principal));
     const period = Math.max(0, Math.round(toNumber(months)));
@@ -103,7 +113,7 @@ export default function SavingsCalculator() {
           <PillTabs
             options={modeOptions}
             value={mode}
-            onChange={setMode}
+            onChange={changeMode}
             ariaLabel="예금 방식"
             fullWidth
           />
