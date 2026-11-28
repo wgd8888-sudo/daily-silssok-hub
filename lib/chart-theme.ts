@@ -4,7 +4,7 @@ export function chartColors(dark: boolean) {
     brand: dark ? "#34d399" : "#10b981",
     brandDeep: dark ? "#10b981" : "#059669",
     teal: dark ? "#2dd4bf" : "#14b8a6",
-    zinc: dark ? "#3f3f46" : "#e4e4e7",
+    zinc: dark ? "#52525b" : "#cbd5e1",
     zincSoft: dark ? "#27272a" : "#f4f4f5",
     rose: dark ? "#fb7185" : "#f43f5e",
     violet: dark ? "#a78bfa" : "#8b5cf6",

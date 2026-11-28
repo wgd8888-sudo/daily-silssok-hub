@@ -29,7 +29,21 @@ export default function DealsPage() {
     label100: example.unit === "개" ? "1개당" : `100${example.unit}당`,
   }));
 
-  const cheapest = [...examples].sort((a, b) => a.unitPrice - b.unitPrice)[0];
+  // 단위가 다른 상품(예: 100ml vs 1개)은 단위가격을 직접 비교할 수 없다.
+  // 항목이 가장 많은 단위를 기준으로만 최저가를 계산한다.
+  const unitGroups = new Map<string, typeof examples>();
+  for (const example of examples) {
+    unitGroups.set(example.unit, [
+      ...(unitGroups.get(example.unit) ?? []),
+      example,
+    ]);
+  }
+  const compareGroup = [...unitGroups.values()].sort(
+    (a, b) => b.length - a.length,
+  )[0] ?? [];
+  const cheapest = [...compareGroup].sort(
+    (a, b) => a.unitPrice - b.unitPrice,
+  )[0];
 
   return (
     <div className="space-y-8">
@@ -121,7 +135,10 @@ export default function DealsPage() {
             </thead>
             <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
               {examples.map((example) => {
-                const isCheapest = example.label === cheapest.label;
+                const isCheapest =
+                  compareGroup.length > 1 &&
+                  example.unit === cheapest.unit &&
+                  example.label === cheapest.label;
                 return (
                   <tr
                     key={example.label}
@@ -156,7 +173,9 @@ export default function DealsPage() {
         </div>
 
         <p className="mt-3 text-[12.5px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-          같은 단위 기준으로는{" "}
+          단위가 다르면(100ml vs 1개) 단위가격을 직접 비교할 수 없어, 항목이 가장
+          많은 기준으로만 최저가를 표시했습니다. 같은{" "}
+          {cheapest.label100} 기준으로는{" "}
           <strong className="font-bold text-brand-700 dark:text-brand-300">
             {cheapest.label}
           </strong>

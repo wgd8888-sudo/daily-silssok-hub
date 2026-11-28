@@ -235,57 +235,61 @@ export default function SavingsCalculator() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="text-[12px] font-bold text-zinc-700 dark:text-zinc-200">
-                원금 vs 이자 구성
-              </p>
-              <p className="text-[10.5px] text-zinc-400">마우스를 올려 확인</p>
-            </div>
-            <div className="relative">
-              <ChartFrame height={200} label="원금과 세후 이자, 세금의 구성 비율 도넛 차트">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={pieData}
-                      dataKey="value"
-                      nameKey="name"
-                      innerRadius="64%"
-                      outerRadius="94%"
-                      paddingAngle={3}
-                      startAngle={90}
-                      endAngle={-270}
-                      stroke="none"
-                    >
-                      {pieData.map((slice) => (
-                        <Cell key={slice.name} fill={slice.color} />
-                      ))}
-                    </Pie>
-                    <Tooltip
-                      content={
-                        <ChartTooltipBox
-                          dark={theme === "dark"}
-                          formatter={(value) => won(value)}
-                        />
-                      }
-                      cursor={false}
-                    />
-                  </PieChart>
-                </ResponsiveContainer>
-              </ChartFrame>
-              <div className="pointer-events-none absolute inset-0 grid place-items-center">
-                <div className="text-center">
-                  <p className="text-[10px] font-semibold text-zinc-400">
-                    만기 수령액
-                  </p>
-                  <p className="text-[15px] font-extrabold tabular-nums text-zinc-900 dark:text-white">
-                    {won(result.total)}
-                  </p>
-                </div>
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-zinc-200/80 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60 sm:p-5">
+        <div className="grid gap-5 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center">
+          <div className="relative mx-auto w-full max-w-[240px]">
+            <ChartFrame height={220} label="원금과 세후 이자, 세금의 구성 비율 도넛 차트">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={pieData}
+                    dataKey="value"
+                    nameKey="name"
+                    innerRadius="66%"
+                    outerRadius="96%"
+                    paddingAngle={3}
+                    startAngle={90}
+                    endAngle={-270}
+                    stroke="none"
+                  >
+                    {pieData.map((slice) => (
+                      <Cell key={slice.name} fill={slice.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    content={
+                      <ChartTooltipBox
+                        dark={theme === "dark"}
+                        formatter={(value) => won(value)}
+                      />
+                    }
+                    cursor={false}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            </ChartFrame>
+            <div className="pointer-events-none absolute inset-0 grid place-items-center">
+              <div className="text-center">
+                <p className="text-[10px] font-semibold text-zinc-400">만기 수령액</p>
+                <p className="text-[14px] font-extrabold tabular-nums text-zinc-900 dark:text-white">
+                  {won(result.total)}
+                </p>
               </div>
             </div>
+          </div>
+
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-[13px] font-bold text-zinc-800 dark:text-zinc-100">
+                원금 vs 이자 구성
+              </p>
+              <p className="text-[10.5px] text-zinc-400">차트에 마우스를 올려 확인</p>
+            </div>
             <ChartLegend
-              className="mt-3 space-y-1.5"
+              className="mt-3 grid gap-1.5"
               items={[
                 {
                   label: mode === "deposit" ? "원금" : "총 납입액",
@@ -304,6 +308,10 @@ export default function SavingsCalculator() {
                 },
               ]}
             />
+            <p className="mt-3 text-[11px] leading-relaxed text-zinc-400">
+              원금이 대부분을 차지해 이자·세금 조각은 작게 보입니다. 기간과 금리를
+              올리면 이자 비중이 커집니다.
+            </p>
           </div>
         </div>
       </div>
