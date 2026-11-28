@@ -448,7 +448,7 @@ export default function AiPlansExplorer({ plans }: { plans: AiPlan[] }) {
               </div>
             </div>
 
-            <div className="mt-auto flex items-end justify-between gap-2 pt-4">
+            <div className="mt-auto flex flex-col items-start gap-2 pt-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
                 <p className="text-[10.5px] font-semibold text-zinc-400">
                   추천: {plan.bestFor}

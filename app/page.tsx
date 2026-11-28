@@ -358,7 +358,8 @@ export default function HomePage() {
               className="mt-2 text-[22px] font-extrabold leading-tight tracking-tight sm:text-[26px]"
             >
               AI 구독, 매달 얼마가
-              <br className="hidden sm:block" /> 내 쓰임에 맞는 값일까
+              <br className="hidden sm:block" />{" "}
+              <span className="text-gradient">내 쓰임에 맞는 값</span>일까
             </h2>
             <p className="mt-2.5 max-w-lg text-[13px] leading-relaxed text-zinc-400">
               구글·클로드·챗GPT 본사 구독과 OpenCode·NanoGPT·GLM Coding

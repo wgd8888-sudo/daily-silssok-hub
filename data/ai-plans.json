@@ -55,7 +55,7 @@
       "strengths": [
         "대화·문서·검색·코딩 에이전트를 한 구독으로 묶는다",
         "가족 5명과 스토리지·혜택을 공식 공유할 수 있다",
-        "Google Antigravity(에이전트 IDE·CLI)가 포함된다"
+        "5TB 스토리지와 YouTube Premium Lite 등 부가 혜택이 붙는다"
       ],
       "limits": [
         "Gemini 4 Carbon과 최고 한도는 Ultra 전용이다",
@@ -107,7 +107,7 @@
       "strengths": [
         "제미나이 앱과 Antigravity 한도가 Pro의 5배",
         "최상위 모델 Gemini 4 Carbon까지 열린다",
-        "20TB 스토리지와 YouTube Premium 개인 요금제가 포함된다"
+        "20TB 스토리지와 YouTube Premium 등 부가 혜택이 포함된다"
       ],
       "limits": [
         "월 결제만 가능하다(연간 할인 없음)",
@@ -588,7 +588,7 @@
         "MiniMax M3",
         "GPT-5.6 Luna"
       ],
-      "included": "월 $60 상당 사용량(모델별 $15~$100) · 5시간 20%·주간 50% 롤링 한도 · 32개 모델",
+      "included": "모델별 월 $15~$100 사용 한도(하나의 월 한도 공유) · 5시간 20%·주간 50% 롤링 · 32개 모델",
       "strengths": [
         "월 $10으로 Claude Code·Codex에도 물릴 수 있다",
         "모델을 바꿔도 하나의 월 한도에서 차감된다",
