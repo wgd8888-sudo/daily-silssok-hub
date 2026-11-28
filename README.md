@@ -11,9 +11,21 @@
 | 구분 | 사용 |
 | --- | --- |
 | 프레임워크 | Next.js 16 (App Router) + React 19 + TypeScript |
-| 스타일 | Tailwind CSS 4 |
+| 스타일 | Tailwind CSS 4 + Pretendard (jsDelivr CDN) |
+| UI 프리미티브 | `clsx` + `tailwind-merge` 기반 `cn()` 유틸, shadcn/ui 스타일 Button·Card·Badge·Tabs·Slider·Accordion |
+| 아이콘 | `lucide-react` |
+| 차트 | `recharts` |
+| 모션 | `framer-motion` |
 | 데이터 | 저장소 내 JSON 파일 (`data/*.json`) |
 | 배포 | Vercel Hobby (무료) |
+
+모든 UI 패키지는 무료 오픈소스이며, 유료 API나 유료 서비스는 사용하지 않습니다. 라이트/다크 모드는 `localStorage` + `prefers-color-scheme` 로 동작하고, 헤더 우측 토글에서 바꿀 수 있습니다.
+
+### 디자인 시스템 메모
+
+- 색·그림자·모서리 토큰은 `app/globals.css` 의 `@theme` 에서 관리합니다(브랜드 팔레트 = `--color-brand-*`).
+- 차트는 브라우저 폭을 측정해야 하므로 `components/charts/ChartFrame.tsx` 가 마운트 후에만 그립니다(SSR/정적 빌드 유지).
+- 모션이 필요한 컴포넌트만 `'use client'` 로 분리했고, 계산 로직은 모두 브라우저에서만 실행됩니다.
 
 ## 페이지 구성
 
@@ -67,7 +79,10 @@
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # 타입 검사 + 프로덕션 빌드
+npm run start    # 프로덕션 서버
 ```
+
+기본 빌드 산출물은 `.next` 입니다. 다른 폴더로 빌드해야 할 때는 `NEXT_DIST_DIR=.next-verify npm run build` 처럼 환경변수를 줍니다(기본값은 `.next`).
 
 ## 배포 (Vercel 무료)
 

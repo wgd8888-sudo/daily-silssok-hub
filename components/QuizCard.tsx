@@ -1,11 +1,30 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowUpRight,
+  CalendarClock,
+  Clock3,
+  Flame,
+  Gift,
+  Megaphone,
+  Trophy,
+  Users,
+} from "lucide-react";
 import type { QuizItem } from "@/lib/data";
-import { dayLabel, daysUntil, formatKoreanDate, formatDotDate } from "@/lib/date";
+import { dayLabel, daysUntil, formatDotDate, formatKoreanDate } from "@/lib/date";
+import { Accordion } from "@/components/ui/Accordion";
+import { Badge } from "@/components/ui/Badge";
+import { cn } from "@/lib/utils";
 
 const toneClass: Record<string, string> = {
-  urgent: "bg-rose-50 text-rose-700 ring-rose-200",
-  soon: "bg-amber-50 text-amber-700 ring-amber-200",
-  normal: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  closed: "bg-slate-100 text-slate-500 ring-slate-200",
+  urgent:
+    "bg-rose-500 text-white shadow-[0_6px_16px_-8px_rgba(244,63,94,0.9)] dark:bg-rose-500",
+  soon: "bg-amber-400 text-amber-950 dark:bg-amber-400 dark:text-amber-950",
+  normal:
+    "bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/80 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-500/25",
+  closed:
+    "bg-zinc-100 text-zinc-400 ring-1 ring-inset ring-zinc-200 dark:bg-zinc-800 dark:text-zinc-500 dark:ring-zinc-700",
 };
 
 export default function QuizCard({
@@ -18,104 +37,150 @@ export default function QuizCard({
   const days = daysUntil(item.endDate, today);
   const dday = dayLabel(days);
   const closed = days < 0;
+  const urgent = !closed && days <= 3;
+  const reduceMotion = useReducedMotion();
 
   return (
-    <article className="flex h-full flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md">
+    <motion.article
+      layout
+      whileHover={reduceMotion || closed ? undefined : { y: -4 }}
+      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+      className={cn(
+        "group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white p-5 shadow-[var(--shadow-card)] transition-shadow duration-300 dark:border-zinc-800/80 dark:bg-zinc-900/60",
+        closed
+          ? "opacity-75"
+          : "hover:shadow-[var(--shadow-lift)] dark:hover:border-zinc-700",
+      )}
+    >
+      {urgent ? (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-rose-400 to-transparent"
+        />
+      ) : null}
+
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-600">
-            {item.hostType}
-          </span>
-          <span className="rounded-md bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">
+          <Badge tone="neutral">{item.hostType}</Badge>
+          <Badge tone={item.category === "퀴즈" ? "violet" : "sky"}>
             {item.category}
-          </span>
+          </Badge>
         </div>
         <span
-          className={`shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${toneClass[dday.tone]}`}
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-extrabold tabular-nums",
+            toneClass[dday.tone],
+          )}
         >
+          {dday.tone === "urgent" ? (
+            <Flame className="h-3.5 w-3.5" aria-hidden />
+          ) : null}
           {dday.text}
         </span>
       </div>
 
       <div>
-        <p className="text-xs font-semibold text-slate-500">{item.host}</p>
-        <h3 className="mt-1 text-base font-bold leading-snug text-slate-900">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+          <Megaphone className="h-3.5 w-3.5" aria-hidden />
+          {item.host}
+        </p>
+        <h3 className="mt-1.5 text-[15px] font-bold leading-snug text-zinc-900 transition-colors group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">
           {item.title}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
           {item.summary}
         </p>
       </div>
 
-      <div className="rounded-xl bg-emerald-50/70 p-3">
-        <p className="text-[11px] font-semibold text-emerald-800">경품</p>
-        <p className="mt-0.5 text-sm font-bold text-emerald-900">
+      <div className="rounded-2xl border border-brand-100 bg-gradient-to-br from-brand-50 to-teal-50/60 p-3.5 dark:border-brand-500/15 dark:from-brand-500/10 dark:to-teal-500/5">
+        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-brand-700 dark:text-brand-300">
+          <Gift className="h-3.5 w-3.5" aria-hidden />
+          경품
+        </p>
+        <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-[13.5px] font-bold text-brand-900 dark:text-brand-100">
           {item.prize}
           {item.winners ? (
-            <span className="ml-1 font-semibold text-emerald-700">
-              · {item.winners.toLocaleString("ko-KR")}명 추첨
+            <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-brand-700 dark:text-brand-300">
+              <Users className="h-3 w-3" aria-hidden />
+              {item.winners.toLocaleString("ko-KR")}명 추첨
             </span>
           ) : null}
         </p>
       </div>
 
-      <dl className="grid grid-cols-2 gap-x-3 gap-y-2 text-xs text-slate-600">
+      <dl className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-xs">
         <div>
-          <dt className="text-slate-400">마감</dt>
-          <dd className="font-semibold text-slate-800">
+          <dt className="flex items-center gap-1 text-[11px] text-zinc-400">
+            <CalendarClock className="h-3 w-3" aria-hidden />
+            마감
+          </dt>
+          <dd className="mt-0.5 font-semibold text-zinc-700 dark:text-zinc-200">
             {formatKoreanDate(item.endDate)}
           </dd>
         </div>
         <div>
-          <dt className="text-slate-400">참여 방식</dt>
-          <dd className="font-semibold text-slate-800">{item.entryType}</dd>
-        </div>
-        <div>
-          <dt className="text-slate-400">예상 소요</dt>
-          <dd className="font-semibold text-slate-800">
-            {item.estimatedMinutes ? `약 ${item.estimatedMinutes}분` : "공지 확인"}
+          <dt className="flex items-center gap-1 text-[11px] text-zinc-400">
+            <Trophy className="h-3 w-3" aria-hidden />
+            발표
+          </dt>
+          <dd className="mt-0.5 font-semibold text-zinc-700 dark:text-zinc-200">
+            {item.announceDate ? formatDotDate(item.announceDate) : "공지 확인"}
           </dd>
         </div>
         <div>
-          <dt className="text-slate-400">발표</dt>
-          <dd className="font-semibold text-slate-800">
-            {item.announceDate ? formatDotDate(item.announceDate) : "공지 확인"}
+          <dt className="flex items-center gap-1 text-[11px] text-zinc-400">
+            <ArrowUpRight className="h-3 w-3" aria-hidden />
+            참여 방식
+          </dt>
+          <dd className="mt-0.5 font-semibold text-zinc-700 dark:text-zinc-200">
+            {item.entryType}
+          </dd>
+        </div>
+        <div>
+          <dt className="flex items-center gap-1 text-[11px] text-zinc-400">
+            <Clock3 className="h-3 w-3" aria-hidden />
+            예상 소요
+          </dt>
+          <dd className="mt-0.5 font-semibold text-zinc-700 dark:text-zinc-200">
+            {item.estimatedMinutes ? `약 ${item.estimatedMinutes}분` : "공지 확인"}
           </dd>
         </div>
       </dl>
 
-      <details className="group rounded-xl border border-slate-200 bg-slate-50/60 p-3 text-sm">
-        <summary className="cursor-pointer list-none font-semibold text-slate-700 marker:hidden">
-          참여 방법 보기
-          <span className="ml-1 text-xs font-normal text-slate-400 group-open:hidden">
-            (펼치기)
-          </span>
-        </summary>
-        <ol className="mt-2 list-decimal space-y-1 pl-4 text-slate-600">
-          {item.howTo.map((step) => (
-            <li key={step}>{step}</li>
+      <Accordion title="참여 방법 보기" icon={<Gift className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />}>
+        <ol className="space-y-2">
+          {item.howTo.map((step, index) => (
+            <li key={step} className="flex gap-2 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+              <span className="mt-0.5 grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full bg-brand-100 text-[10px] font-bold text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
+                {index + 1}
+              </span>
+              <span>{step}</span>
+            </li>
           ))}
         </ol>
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-3 rounded-lg bg-white/70 px-2.5 py-2 text-[11.5px] leading-relaxed text-zinc-500 dark:bg-zinc-950/40 dark:text-zinc-400">
           참여 조건: {item.eligibility}
         </p>
-      </details>
+      </Accordion>
 
-      <div className="mt-auto flex items-center gap-2">
+      <div className="mt-auto">
         <a
           href={item.link}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex flex-1 items-center justify-center rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-            closed
-              ? "cursor-not-allowed bg-slate-100 text-slate-400"
-              : "bg-emerald-600 text-white hover:bg-emerald-700"
-          }`}
           aria-disabled={closed}
+          tabIndex={closed ? -1 : undefined}
+          className={cn(
+            "inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all",
+            closed
+              ? "cursor-not-allowed bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
+              : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100",
+          )}
         >
           {closed ? "마감된 이벤트" : item.linkLabel}
+          {closed ? null : <ArrowUpRight className="h-4 w-4" aria-hidden />}
         </a>
       </div>
-    </article>
+    </motion.article>
   );
 }

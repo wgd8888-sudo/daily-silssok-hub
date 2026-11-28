@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Calculator, HelpCircle, LineChart, PiggyBank, Receipt, Sparkles } from "lucide-react";
 import UnitPriceCalculator from "@/components/calculators/UnitPriceCalculator";
 import SavingsCalculator from "@/components/calculators/SavingsCalculator";
 import SalaryCalculator from "@/components/calculators/SalaryCalculator";
+import { Accordion } from "@/components/ui/Accordion";
+import { Badge } from "@/components/ui/Badge";
 
 export const metadata: Metadata = {
   title: "생활 계산기 3종 — 단위가격·예적금·연봉 실수령액",
@@ -12,7 +15,7 @@ export const metadata: Metadata = {
     url: "/calc",
     title: "생활 계산기 3종 — 단위가격·예적금·연봉 실수령액",
     description:
-      "단위가격 비교, 예적금 실수령액, 연봉 실수령액을 한 페이지에서 바로 계산합니다.",
+      "단위가격 비교, 예적금 실수령액, 연봉 실수령액을 실시간 차트와 함께 한 페이지에서 바로 계산합니다.",
   },
 };
 
@@ -24,6 +27,8 @@ const calculators = [
     subtitle: "100g · 100ml · 1개당 얼마인지 바로 비교",
     description:
       "용량이 다른 두 상품은 가격만 보고 비교하면 속기 쉽습니다. 가격과 용량을 넣으면 100g·100ml·1개당 단가로 바꿔 알려주고, 같은 단위끼리 가장 싼 상품을 표시합니다.",
+    Icon: Receipt,
+    accent: "sky" as const,
     Component: UnitPriceCalculator,
   },
   {
@@ -33,6 +38,8 @@ const calculators = [
     subtitle: "세전 이자에서 세금을 뺀 실제 이자",
     description:
       "원금(또는 매월 납입액), 기간, 금리를 넣으면 세전 이자와 이자 과세액, 세후 이자를 함께 보여줍니다. 일반과세 15.4%, 세금우대 9.5%, 비과세를 선택할 수 있습니다.",
+    Icon: PiggyBank,
+    accent: "brand" as const,
     Component: SavingsCalculator,
   },
   {
@@ -42,6 +49,8 @@ const calculators = [
     subtitle: "4대보험과 소득세를 뺀 월 실수령액",
     description:
       "연봉을 입력하면 근로자 부담 4대보험과 근로소득세(지방소득세 포함)를 개략 계산해 월 실수령액을 보여줍니다. 이직·연봉 협상 전에 월 현금흐름을 가늠할 때 쓰세요.",
+    Icon: LineChart,
+    accent: "violet" as const,
     Component: SalaryCalculator,
   },
 ];
@@ -61,52 +70,79 @@ const faqs = [
   },
 ];
 
+const accentBox = {
+  brand:
+    "bg-brand-50 text-brand-700 ring-brand-200/70 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-500/25",
+  sky: "bg-sky-50 text-sky-700 ring-sky-200/70 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/25",
+  violet:
+    "bg-violet-50 text-violet-700 ring-violet-200/70 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/25",
+};
+
 export default function CalcPage() {
   return (
     <div className="space-y-10">
-      <header className="space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-          생활 계산기
-        </p>
-        <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-          계산 3번이면 결제 전에 손해를 막습니다
-        </h1>
-        <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-          마트에서 단위가격을 비교하고, 예적금 세후 이자를 확인하고, 연봉
-          실수령액으로 월 현금흐름을 가늠하세요. 모두 설치·로그인 없이 이 페이지에서
-          바로 계산됩니다.
-        </p>
-        <nav aria-label="계산기 바로가기" className="flex flex-wrap gap-2 pt-1">
-          {calculators.map((calc) => (
-            <a
-              key={calc.id}
-              href={`#${calc.id}`}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:border-emerald-300 hover:text-emerald-700"
-            >
-              {calc.title}
-            </a>
-          ))}
-        </nav>
+      <header className="relative overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white p-6 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:p-8">
+        <div aria-hidden className="mesh absolute inset-0 opacity-70" />
+        <div className="relative max-w-3xl">
+          <Badge tone="brand" className="bg-white/70 backdrop-blur dark:bg-white/10">
+            <Calculator className="h-3 w-3" aria-hidden />
+            생활 계산기 3종
+          </Badge>
+          <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-[34px] dark:text-white">
+            계산 3번이면 <span className="text-gradient">결제 전에 손해를 막습니다</span>
+          </h1>
+          <p className="mt-3 text-[14px] leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-300">
+            마트에서 단위가격을 비교하고, 예적금 세후 이자를 확인하고, 연봉
+            실수령액으로 월 현금흐름을 가늠하세요. 모두 설치·로그인 없이 이 페이지에서
+            바로 계산됩니다.
+          </p>
+
+          <nav aria-label="계산기 바로가기" className="mt-5 flex flex-wrap gap-2">
+            {calculators.map(({ id, title, Icon }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/80 px-3.5 py-1.5 text-[12.5px] font-semibold text-zinc-600 backdrop-blur transition hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-brand-500/40 dark:hover:text-brand-300"
+              >
+                <Icon className="h-3.5 w-3.5" aria-hidden />
+                {title.replace(" 계산기", "").replace(" 간이", "")}
+              </a>
+            ))}
+          </nav>
+        </div>
       </header>
 
-      {calculators.map(({ id, number, title, subtitle, description, Component }) => (
+      {calculators.map(({ id, number, title, subtitle, description, Icon, accent, Component }) => (
         <section
           key={id}
           id={id}
-          className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+          className="scroll-mt-24 rounded-3xl border border-zinc-200/80 bg-white p-5 shadow-[var(--shadow-card)] dark:border-zinc-800/80 dark:bg-zinc-900/50 sm:p-7"
         >
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 rounded-lg bg-emerald-600 px-2 py-1 text-xs font-bold text-white">
-              {number}
+          <div className="flex flex-wrap items-start gap-3">
+            <span
+              className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ring-1 ring-inset ${accentBox[accent]}`}
+            >
+              <Icon className="h-5 w-5" aria-hidden />
             </span>
-            <div>
-              <h2 className="text-xl font-bold text-slate-900">{title}</h2>
-              <p className="text-sm font-medium text-emerald-700">{subtitle}</p>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10.5px] font-bold tabular-nums text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                  {number}
+                </span>
+                <h2 className="text-[19px] font-extrabold tracking-tight text-zinc-900 dark:text-white">
+                  {title}
+                </h2>
+              </div>
+              <p className="mt-0.5 text-[12.5px] font-medium text-zinc-500 dark:text-zinc-400">
+                {subtitle}
+              </p>
             </div>
           </div>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
+
+          <p className="mt-3 max-w-3xl text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
             {description}
           </p>
+
           <div className="mt-5">
             <Component />
           </div>
@@ -114,19 +150,47 @@ export default function CalcPage() {
       ))}
 
       <section aria-labelledby="faq-title" className="space-y-3">
-        <h2 id="faq-title" className="text-lg font-bold text-slate-900">
+        <h2
+          id="faq-title"
+          className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-300">
+            <HelpCircle className="h-4 w-4" aria-hidden />
+          </span>
           자주 묻는 질문
         </h2>
-        <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="group p-4">
-              <summary className="cursor-pointer list-none text-sm font-semibold text-slate-800">
-                <span className="mr-2 text-emerald-600">Q.</span>
-                {faq.q}
-              </summary>
-              <p className="mt-2 pl-5 text-sm leading-relaxed text-slate-600">{faq.a}</p>
-            </details>
+        <div className="space-y-2">
+          {faqs.map((faq, index) => (
+            <Accordion
+              key={faq.q}
+              title={
+                <span className="text-[13.5px]">
+                  <span className="mr-1.5 text-brand-600 dark:text-brand-400">Q.</span>
+                  {faq.q}
+                </span>
+              }
+              defaultOpen={index === 0}
+              className="bg-white dark:bg-zinc-900/60"
+            >
+              <p className="text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {faq.a}
+              </p>
+            </Accordion>
           ))}
+        </div>
+      </section>
+
+      <section className="flex flex-wrap items-center gap-3 rounded-3xl border border-brand-200/60 bg-gradient-to-br from-brand-50 to-teal-50/50 p-5 dark:border-brand-500/20 dark:from-brand-500/10 dark:to-teal-500/5">
+        <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white text-brand-600 shadow-sm dark:bg-zinc-900 dark:text-brand-300">
+          <Sparkles className="h-4 w-4" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[13.5px] font-bold text-brand-900 dark:text-brand-100">
+            계산 결과는 복사·공유해서 바로 쓸 수 있습니다
+          </p>
+          <p className="mt-0.5 text-[12px] leading-relaxed text-brand-800/70 dark:text-brand-200/70">
+            입력값은 브라우저 안에서만 계산되고 서버에 저장되지 않습니다.
+          </p>
         </div>
       </section>
     </div>
