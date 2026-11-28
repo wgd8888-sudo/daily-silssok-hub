@@ -1,0 +1,834 @@
+{
+  "updatedAt": "2026-11-28T21:40:00+09:00",
+  "verifiedAt": "2026-11-28",
+  "note": "가격은 2026-11-28에 각 공식 요금 페이지에서 확인했습니다. 통화 표기를 그대로 적었고, 원화 환산이 필요한 달러 상품은 fx.usdKrw로만 환산합니다. 부가세 포함 여부는 각 플랜의 price.note에 적었습니다.",
+  "fx": {
+    "usdKrw": 1336.5,
+    "asOf": "2026-11-28",
+    "source": "한국은행 매매기준율 고시(2026-11-28)",
+    "url": "https://datacenter.hankyung.com/currencies"
+  },
+  "apiBaselineUsdPerMillionTokens": 3,
+  "apiBaselineNote": "구독 vs API 계산기의 기본 혼합 단가입니다. 실제 단가는 모델·입출력 비율·캐시 적중률에 따라 크게 달라지므로 계산기에서 직접 바꿀 수 있습니다.",
+  "plans": [
+    {
+      "id": "google-ai-pro",
+      "provider": "google",
+      "providerName": "Google",
+      "name": "Google AI Pro",
+      "tier": "기본",
+      "group": "bigtech",
+      "tagline": "제미나이를 앱·문서·검색·개발 도구까지 한 번에",
+      "price": {
+        "amount": 29000,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 29,000원(부가세 포함)"
+      },
+      "annualPrice": {
+        "amount": 290000,
+        "currency": "KRW",
+        "period": "year",
+        "note": "연간 결제 시 290,000원(월 24,167원 상당)",
+        "vatIncluded": true
+      },
+      "usdListPrice": 19.99,
+      "usdListNote": "미국 기준 월 $19.99(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "share"
+      ],
+      "apiKey": false,
+      "familyShare": true,
+      "familyShareNote": "본인 포함 최대 6명(가족 공유 5명)",
+      "cliTools": [
+        "Google Antigravity"
+      ],
+      "models": [
+        "Gemini 4 Neon",
+        "Gemini 4 Hydrogen",
+        "Gemini in Gmail·Docs"
+      ],
+      "included": "Gemini 사용량 무료 대비 4배 · Flow 1,000크레딧/월 · 5TB · Antigravity 5시간 단위 할당량",
+      "strengths": [
+        "대화·문서·검색·코딩 에이전트를 한 구독으로 묶는다",
+        "가족 5명과 스토리지·혜택을 공식 공유할 수 있다",
+        "Google Antigravity(에이전트 IDE·CLI)가 포함된다"
+      ],
+      "limits": [
+        "Gemini 4 Carbon과 최고 한도는 Ultra 전용이다",
+        "소비자용 Gemini API 키는 포함되지 않는다(별도 종량제)",
+        "5시간·주간 사용량 한도가 있다"
+      ],
+      "bestFor": "제미나이를 앱·문서·코딩까지 두루 쓰고 가족과 나눌 때",
+      "officialUrl": "https://one.google.com/about/google-ai-plans/",
+      "sourceLabel": "Google One AI 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "google-ai-ultra-5x",
+      "provider": "google",
+      "providerName": "Google",
+      "name": "Google AI Ultra 5배",
+      "tier": "최상위",
+      "group": "bigtech",
+      "tagline": "Pro 대비 5배 한도와 Gemini 4 Carbon",
+      "price": {
+        "amount": 119000,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 119,000원(부가세 포함)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 99.99,
+      "usdListNote": "미국 기준 월 $99.99(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "share"
+      ],
+      "apiKey": false,
+      "familyShare": true,
+      "familyShareNote": "본인 포함 최대 6명(가족 공유 5명)",
+      "cliTools": [
+        "Google Antigravity"
+      ],
+      "models": [
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon",
+        "Gemini 4 Hydrogen"
+      ],
+      "included": "Gemini·Antigravity Pro 대비 5배 · Flow 10,000크레딧/월 · 20TB · 월 $40 Google Cloud 크레딧",
+      "strengths": [
+        "제미나이 앱과 Antigravity 한도가 Pro의 5배",
+        "최상위 모델 Gemini 4 Carbon까지 열린다",
+        "20TB 스토리지와 YouTube Premium 개인 요금제가 포함된다"
+      ],
+      "limits": [
+        "월 결제만 가능하다(연간 할인 없음)",
+        "API 키는 별도 과금이다",
+        "20배 요금제보다 Flow 크레딧·저장공간이 적다"
+      ],
+      "bestFor": "제미나이를 하루 종일 돌리지만 20배까지는 필요 없을 때",
+      "officialUrl": "https://one.google.com/about/google-ai-plans/",
+      "sourceLabel": "Google One AI 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "google-ai-ultra-20x",
+      "provider": "google",
+      "providerName": "Google",
+      "name": "Google AI Ultra 20배",
+      "tier": "최상위",
+      "group": "bigtech",
+      "tagline": "구글 AI 구독의 최고 한도",
+      "price": {
+        "amount": 300000,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 300,000원(부가세 포함)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 199.99,
+      "usdListNote": "미국 기준 월 $199.99(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "share"
+      ],
+      "apiKey": false,
+      "familyShare": true,
+      "familyShareNote": "본인 포함 최대 6명(가족 공유 5명)",
+      "cliTools": [
+        "Google Antigravity"
+      ],
+      "models": [
+        "Gemini 4 Carbon",
+        "Gemini 4 Neon",
+        "Gemini 4 Hydrogen"
+      ],
+      "included": "Gemini·Antigravity Pro 대비 20배 · Flow 25,000크레딧/월 · 30TB · 월 $100 Google Cloud 크레딧",
+      "strengths": [
+        "구글 AI 구독 중 가장 높은 사용량 한도",
+        "30TB 스토리지와 Project Genie 등 실험 기능",
+        "가족 공유로 6명이 혜택을 나눌 수 있다"
+      ],
+      "limits": [
+        "월 결제만 가능하다(연간 할인 없음)",
+        "월 30만 원대로 개인용으로는 가장 비싸다",
+        "6명이 스토리지·Flow·Antigravity 한도를 나눠 쓴다"
+      ],
+      "bestFor": "제미나이·Antigravity를 팀처럼 최대한 돌리는 개인",
+      "officialUrl": "https://one.google.com/about/google-ai-plans/",
+      "sourceLabel": "Google One AI 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "claude-pro",
+      "provider": "anthropic",
+      "providerName": "Anthropic",
+      "name": "Claude Pro",
+      "tier": "기본",
+      "group": "bigtech",
+      "tagline": "Claude Code까지 포함된 일상용 구독",
+      "price": {
+        "amount": 22,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 결제 화면 월 $22(부가세 10% 포함) · 미국 기준 $20(세전)"
+      },
+      "annualPrice": {
+        "amount": 220,
+        "currency": "USD",
+        "period": "year",
+        "note": "연 선불 $220(월 $18.33 상당) · 한국 기준 부가세 포함",
+        "vatIncluded": true
+      },
+      "usdListPrice": 20,
+      "usdListNote": "미국 기준 월 $20(세전)",
+      "uses": [
+        "chat",
+        "cli"
+      ],
+      "apiKey": false,
+      "familyShare": false,
+      "familyShareNote": "개인 전용",
+      "cliTools": [
+        "Claude Code"
+      ],
+      "models": [
+        "Opus",
+        "Sonnet",
+        "Haiku"
+      ],
+      "included": "5시간·주간 1배 한도 · Claude Code · Projects · 웹 검색 · 최대 1M 컨텍스트(모델별)",
+      "strengths": [
+        "월 $20대에 Claude Code와 프로젝트 기능이 포함된다",
+        "문서·코드·리서치를 한 대화 흐름에서 처리한다",
+        "Pro만 연간 결제 할인이 있다"
+      ],
+      "limits": [
+        "5시간 한도가 1배라 Max보다 빨리 막힌다",
+        "월 API 크레딧은 포함되지 않는다",
+        "가족·팀 공유는 불가능하다"
+      ],
+      "bestFor": "클로드 코드를 가볍게 쓰며 월 3만 원 안쪽으로 끝내고 싶을 때",
+      "officialUrl": "https://claude.com/pricing",
+      "sourceLabel": "Claude 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "claude-max",
+      "provider": "anthropic",
+      "providerName": "Anthropic",
+      "name": "Claude Max",
+      "tier": "최상위",
+      "group": "bigtech",
+      "tagline": "Pro 5배 한도 + 월 $100 API 크레딧",
+      "price": {
+        "amount": 110,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 결제 화면 월 $110(부가세 10% 포함) · 미국 기준 $100(세전)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 100,
+      "usdListNote": "미국 기준 월 $100(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "월 $100 Claude Platform API 크레딧 포함",
+      "familyShare": false,
+      "familyShareNote": "개인 전용",
+      "cliTools": [
+        "Claude Code"
+      ],
+      "models": [
+        "Fable",
+        "Opus",
+        "Sonnet",
+        "Haiku"
+      ],
+      "included": "Pro 대비 5시간·주간 5배 · Fable 주간 한도의 50% · 월 $100 API 크레딧",
+      "strengths": [
+        "5시간마다 Pro의 5배까지 쓸 수 있다",
+        "월 $100 API 크레딧이 붙어 개발에도 쓸 수 있다",
+        "혼잡 시간대 우선 접근이 된다"
+      ],
+      "limits": [
+        "5시간 한도 자체는 남아 있다",
+        "월 결제만 가능하다",
+        "Ultra보다 주간 한도가 절반이다"
+      ],
+      "bestFor": "Claude Code를 매일 오래 돌리는 개발자",
+      "officialUrl": "https://claude.com/pricing",
+      "sourceLabel": "Claude 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "claude-ultra",
+      "provider": "anthropic",
+      "providerName": "Anthropic",
+      "name": "Claude Ultra",
+      "tier": "최상위",
+      "group": "bigtech",
+      "tagline": "5시간 제한 없이 주간 10배",
+      "price": {
+        "amount": 220,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 결제 화면 월 $220(부가세 10% 포함) · 미국 기준 $200(세전)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 200,
+      "usdListNote": "미국 기준 월 $200(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "월 $200 Claude Platform API 크레딧 포함",
+      "familyShare": false,
+      "familyShareNote": "개인 전용",
+      "cliTools": [
+        "Claude Code"
+      ],
+      "models": [
+        "Fable",
+        "Opus",
+        "Sonnet",
+        "Haiku"
+      ],
+      "included": "5시간 제한 없음(인증 계정) · 주간 Pro 10배 · 월 $200 API 크레딧",
+      "strengths": [
+        "인증 계정이면 5시간 제한이 없어 장시간 작업에 유리하다",
+        "주간 한도가 Pro의 10배",
+        "월 $200 API 크레딧이 포함된다"
+      ],
+      "limits": [
+        "월 $220로 세 본사 구독 중 가장 비싼 축이다",
+        "월 결제만 가능하다",
+        "가족·팀 공유는 불가능하다"
+      ],
+      "bestFor": "한 번에 몇 시간씩 Claude Code를 끊김 없이 돌릴 때",
+      "officialUrl": "https://claude.com/pricing",
+      "sourceLabel": "Claude 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "chatgpt-plus",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "name": "ChatGPT Plus",
+      "tier": "기본",
+      "group": "bigtech",
+      "tagline": "GPT-6 추론과 Codex를 쓰는 기본 구독",
+      "price": {
+        "amount": 29000,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 29,000원(부가세 포함)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 20,
+      "usdListNote": "미국 기준 월 $20(세전)",
+      "uses": [
+        "chat",
+        "cli"
+      ],
+      "apiKey": false,
+      "familyShare": false,
+      "familyShareNote": "개인 전용",
+      "cliTools": [
+        "Codex"
+      ],
+      "models": [
+        "GPT-6 계열 추론 모델",
+        "Codex"
+      ],
+      "included": "GPT-6 기반 고급 추론 · Codex 사용 한도 확대 · 프로젝트·예약 작업·맞춤형 GPT",
+      "strengths": [
+        "대화·이미지·리서치·Codex를 한 구독으로 쓴다",
+        "월 29,000원으로 본사 기본 구독 중 기능 폭이 넓다",
+        "앱·웹·데스크톱에서 같은 계정으로 쓴다"
+      ],
+      "limits": [
+        "API 키는 포함되지 않는다(별도 종량제)",
+        "Pro 전용 모델·Ultrafast는 쓸 수 없다",
+        "연간 결제가 없다"
+      ],
+      "bestFor": "대화와 코딩을 적당히 섞어 쓰는 첫 유료 구독",
+      "officialUrl": "https://chatgpt.com/pricing",
+      "sourceLabel": "ChatGPT 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "chatgpt-pro-100",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "name": "ChatGPT Pro 100",
+      "tier": "최상위",
+      "group": "bigtech",
+      "tagline": "Pro 모델과 Codex 한도를 크게 늘린 첫 단계",
+      "price": {
+        "amount": 159000,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 159,000원(부가세 포함)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 100,
+      "usdListNote": "미국 기준 월 $100(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "월 $100 상당 API 크레딧 포함",
+      "familyShare": false,
+      "familyShareNote": "개인 전용",
+      "cliTools": [
+        "Codex"
+      ],
+      "models": [
+        "GPT-6 Pro",
+        "GPT-5.6 Sol Pro",
+        "Codex"
+      ],
+      "included": "Pro 모델 · Codex 한도 2배(2026-11 기준) · 월 $100 API 크레딧",
+      "strengths": [
+        "Pro 등급 중 가장 저렴하게 Pro 모델을 쓴다",
+        "2026-11부터 Work·Codex 한도가 2배로 늘었다",
+        "월 API 크레딧이 붙는다"
+      ],
+      "limits": [
+        "Ultrafast는 포함되지 않는다",
+        "Pro 200보다 주간 한도가 적다",
+        "월 결제만 가능하다"
+      ],
+      "bestFor": "Codex를 오래 돌리지만 월 15만 원대에서 멈추고 싶을 때",
+      "officialUrl": "https://chatgpt.com/pricing",
+      "sourceLabel": "ChatGPT 요금제·Pro 등급 안내",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "chatgpt-pro-200",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "name": "ChatGPT Pro 200",
+      "tier": "최상위",
+      "group": "bigtech",
+      "tagline": "Pro 100보다 많은 한도와 Codex 전용 Ultrafast",
+      "price": {
+        "amount": 299000,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 299,000원(부가세 포함)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 200,
+      "usdListNote": "미국 기준 월 $200(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "월 $200 상당 API 크레딧 포함",
+      "familyShare": false,
+      "familyShareNote": "개인 전용",
+      "cliTools": [
+        "Codex"
+      ],
+      "models": [
+        "GPT-6 Pro",
+        "GPT-6.2 Sol(Codex)",
+        "Codex"
+      ],
+      "included": "Pro 100보다 많은 한도 · Codex에서 GPT-6.2 Sol Ultrafast · 월 $200 API 크레딧",
+      "strengths": [
+        "Pro 100보다 Work·Codex를 오래 쓸 수 있다",
+        "Codex에서 Ultrafast를 쓸 수 있다",
+        "월 API 크레딧이 $200로 늘어난다"
+      ],
+      "limits": [
+        "Ultrafast는 Codex의 GPT-6.2 Sol에만 열린다",
+        "월 30만 원 가까운 비용",
+        "월 결제만 가능하다"
+      ],
+      "bestFor": "Codex를 업무 시간 내내 돌리는 개발자",
+      "officialUrl": "https://chatgpt.com/pricing",
+      "sourceLabel": "ChatGPT 요금제·Pro 등급 안내",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "chatgpt-pro-500",
+      "provider": "openai",
+      "providerName": "OpenAI",
+      "name": "ChatGPT Pro 500",
+      "tier": "최상위",
+      "group": "bigtech",
+      "tagline": "ChatGPT 개인 요금제의 최고 한도",
+      "price": {
+        "amount": 790000,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 790,000원(부가세 포함)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 500,
+      "usdListNote": "미국 기준 월 $500(세전)",
+      "uses": [
+        "chat",
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "월 $500 상당 API 크레딧 포함",
+      "familyShare": false,
+      "familyShareNote": "개인 전용",
+      "cliTools": [
+        "Codex"
+      ],
+      "models": [
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "GPT-6 Pro",
+        "Codex"
+      ],
+      "included": "가장 높은 포함 사용량 · GPT-6 Astra·GPT-6.1 Sol Ultrafast · 월 $500 API 크레딧",
+      "strengths": [
+        "ChatGPT 개인 요금제 중 가장 높은 한도",
+        "Ultrafast가 기본 포함된다",
+        "월 $500 API 크레딧으로 개발에도 쓸 수 있다"
+      ],
+      "limits": [
+        "월 79만 원으로 개인용으로는 매우 비싸다",
+        "Ultrafast는 사용량을 8배로 차감한다",
+        "월 결제만 가능하다"
+      ],
+      "bestFor": "Ultrafast와 최대 한도가 업무 성과에 직결되는 경우",
+      "officialUrl": "https://chatgpt.com/pricing",
+      "sourceLabel": "ChatGPT 요금제·Pro 등급 안내",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "opencode-go",
+      "provider": "opencode",
+      "providerName": "OpenCode",
+      "name": "OpenCode Go",
+      "tier": "가성비",
+      "group": "value",
+      "tagline": "오픈웨이트 모델을 월 $10에 묶은 코딩 구독",
+      "price": {
+        "amount": 10,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": false,
+        "note": "월 $10(세전, 카드 환율·수수료 별도)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 10,
+      "usdListNote": "월 $10(세전)",
+      "uses": [
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "Go 전용 API 키 발급",
+      "familyShare": false,
+      "familyShareNote": "Go Teams는 멤버당 $20 별도",
+      "cliTools": [
+        "OpenCode",
+        "Claude Code",
+        "Codex",
+        "Pi"
+      ],
+      "models": [
+        "Kimi K3.1 Pro",
+        "GLM-5.3",
+        "DeepSeek V4.1 Flash",
+        "Qwen3.8 Max",
+        "MiniMax M3",
+        "GPT-5.6 Luna"
+      ],
+      "included": "월 $60 상당 사용량(모델별 $15~$100) · 5시간 20%·주간 50% 롤링 한도 · 32개 모델",
+      "strengths": [
+        "월 $10으로 Claude Code·Codex에도 물릴 수 있다",
+        "모델을 바꿔도 하나의 월 한도에서 차감된다",
+        "한도를 넘으면 무료 모델이나 충전 잔액으로 이어진다"
+      ],
+      "limits": [
+        "오픈웨이트 모델만 제공한다",
+        "월 사용액 상한이 있어 무제한이 아니다",
+        "세션 ID 헤더를 보내는 클라이언트만 쓸 수 있다"
+      ],
+      "bestFor": "Claude Code·Codex를 저렴한 오픈 모델로 대량 실행할 때",
+      "officialUrl": "https://opencode.ai/console/go",
+      "sourceLabel": "OpenCode Go 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "nanogpt-pro",
+      "provider": "nanogpt",
+      "providerName": "NanoGPT",
+      "name": "NanoGPT 구독",
+      "tier": "가성비",
+      "group": "value",
+      "tagline": "주간 6,000만 입력 토큰과 이미지 100장",
+      "price": {
+        "amount": 12,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": false,
+        "note": "월 $12(세전, 카드 환율·수수료 별도)"
+      },
+      "annualPrice": null,
+      "usdListPrice": 12,
+      "usdListNote": "월 $12(세전)",
+      "uses": [
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "OpenAI 호환·Anthropic Messages API 키",
+      "familyShare": false,
+      "familyShareNote": "1인 전용(공유 불가)",
+      "cliTools": [
+        "Claude Code",
+        "Codex",
+        "OpenAI SDK",
+        "Anthropic SDK"
+      ],
+      "models": [
+        "GLM",
+        "DeepSeek",
+        "Kimi",
+        "MiniMax",
+        "Qwen",
+        "MiMo"
+      ],
+      "included": "주간 입력 6,000만 토큰 · 이미지 하루 100장(4개 모델) · 오픈소스 텍스트 모델",
+      "strengths": [
+        "OpenAI·Anthropic 두 엔드포인트를 모두 제공한다",
+        "Claude Code에 ANTHROPIC_BASE_URL만 바꿔 물릴 수 있다",
+        "웹과 API가 같은 주간 한도를 쓴다"
+      ],
+      "limits": [
+        "구독 포함 모델은 오픈소스 계열뿐이다",
+        "Claude·GPT·Gemini 등 유료 모델은 잔액에서 별도 과금된다",
+        "주간 한도는 월요일 00:00 UTC에 초기화된다"
+      ],
+      "bestFor": "여러 CLI에 하나의 키로 오픈 모델을 물려 쓸 때",
+      "officialUrl": "https://nano-gpt.com/pricing",
+      "sourceLabel": "NanoGPT 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "chutes-plus",
+      "provider": "chutes",
+      "providerName": "Chutes",
+      "name": "Chutes Plus",
+      "tier": "가성비",
+      "group": "value",
+      "tagline": "하루 2,000회 요청과 5배 사용 한도",
+      "price": {
+        "amount": 10,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": false,
+        "note": "월 $10(세전) · 2026-11 기준 신규 판매 종료"
+      },
+      "annualPrice": null,
+      "usdListPrice": 10,
+      "usdListNote": "월 $10(세전)",
+      "uses": [
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "OpenAI 호환 API 키",
+      "familyShare": false,
+      "familyShareNote": "1인 전용",
+      "cliTools": [
+        "OpenAI 호환 클라이언트"
+      ],
+      "models": [
+        "DeepSeek V4",
+        "GLM-5.3",
+        "Kimi K3",
+        "Qwen3.8"
+      ],
+      "included": "하루 2,000회 요청 · 월 구독료의 5배($50 상당) 사용 한도 · 초과분 6% 할인",
+      "strengths": [
+        "월 $10에 하루 2,000회 요청을 준다",
+        "OpenAI 호환 API라 기존 코드에서 주소만 바꾸면 된다",
+        "TEE(기밀 컴퓨팅) 모델을 함께 제공한다"
+      ],
+      "limits": [
+        "2026-11 기준 신규 월 구독 판매가 종료됐다(기존 구독만 유지)",
+        "모든 API 호출이 1회로 계산된다",
+        "고성능 프런티어 모델은 일부 플랜에서 빠져 있다"
+      ],
+      "bestFor": "이미 Plus를 쓰고 있거나, 종량제로만 Chutes를 쓸 때",
+      "officialUrl": "https://chutes.ai/pricing",
+      "sourceLabel": "Chutes 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "ended",
+      "statusNote": "chutes.ai/pricing 공지: 월 구독은 더 이상 판매하지 않으며 기존 구독은 결제 기간이 끝나면 갱신되지 않습니다."
+    },
+    {
+      "id": "zai-glm-coding-lite",
+      "provider": "zai",
+      "providerName": "Z.AI",
+      "name": "GLM Coding Plan Lite",
+      "tier": "가성비",
+      "group": "value",
+      "tagline": "Claude Code에 GLM을 물리는 5시간 2,000크레딧",
+      "price": {
+        "amount": 18,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": false,
+        "note": "월 $18(세전) · 연간 결제 시 월 $12.60"
+      },
+      "annualPrice": {
+        "amount": 151.2,
+        "currency": "USD",
+        "period": "year",
+        "note": "연간 결제 시 월 $12.60(30% 할인)",
+        "vatIncluded": false
+      },
+      "usdListPrice": 18,
+      "usdListNote": "월 $18(세전)",
+      "uses": [
+        "cli",
+        "api"
+      ],
+      "apiKey": true,
+      "apiKeyNote": "코딩 플랜 전용 API 키(Anthropic 호환)",
+      "familyShare": false,
+      "familyShareNote": "개인 전용(팀 플랜 별도)",
+      "cliTools": [
+        "Claude Code",
+        "Codex",
+        "OpenCode",
+        "Cline",
+        "Cursor"
+      ],
+      "models": [
+        "GLM-5.4",
+        "GLM-5.3",
+        "GLM-5.3-Flash"
+      ],
+      "included": "5시간 2,000크레딧 · 주간 10,000크레딧 · 피크 외 50% 차감 · 비전·웹검색 MCP",
+      "strengths": [
+        "Claude Code에 GLM을 공식 지원 방식으로 붙일 수 있다",
+        "피크 시간(평일 15~19시 KST) 밖에는 크레딧이 절반만 차감된다",
+        "11/24~12/24 GLM-5.3-Flash가 추가 50% 할인된다"
+      ],
+      "limits": [
+        "한도가 차면 충전이 아니라 5시간 리셋을 기다려야 한다",
+        "Claude 모델이 아니라 GLM 모델이다",
+        "Anthropic은 서드파티 게이트웨이 연결을 공식 지원하지 않는다"
+      ],
+      "bestFor": "Claude Code 인터페이스로 GLM을 저렴하게 돌릴 때",
+      "officialUrl": "https://z.ai/subscribe",
+      "sourceLabel": "Z.AI GLM Coding Plan",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    },
+    {
+      "id": "kiro-pro",
+      "provider": "kiro",
+      "providerName": "Kiro",
+      "name": "Kiro Pro",
+      "tier": "가성비",
+      "group": "value",
+      "tagline": "AWS의 에이전트 IDE, 월 1,000크레딧",
+      "price": {
+        "amount": 20,
+        "currency": "USD",
+        "period": "month",
+        "vatIncluded": false,
+        "note": "월 $20(세전) · 첫 유료 전환 시 남은 기간 무료"
+      },
+      "annualPrice": null,
+      "usdListPrice": 20,
+      "usdListNote": "월 $20(세전)",
+      "uses": [
+        "cli"
+      ],
+      "apiKey": false,
+      "familyShare": false,
+      "familyShareNote": "팀은 시트당 $20 별도",
+      "cliTools": [
+        "Kiro IDE·CLI"
+      ],
+      "models": [
+        "Claude Opus 5.5",
+        "GPT-5.6 Sol",
+        "Grok 4.7",
+        "Auto"
+      ],
+      "included": "월 1,000크레딧 · 프리미엄 모델 · 추가 크레딧 $0.04/개 · 첫 전환 500 트라이얼 크레딧",
+      "strengths": [
+        "IDE 안에서 계획·구현·검증을 한 흐름으로 처리한다",
+        "Claude·GPT·Grok 프리미엄 모델을 고를 수 있다",
+        "2026-11-01부터 첫 유료 전환 달이 무료다"
+      ],
+      "limits": [
+        "월 1,000크레딧이라 복잡한 작업은 금방 소진된다",
+        "API 키를 따로 주지 않아 다른 CLI에 물릴 수 없다",
+        "크레딧은 다음 달로 이월되지 않는다"
+      ],
+      "bestFor": "IDE 중심으로 AWS 생태계에서 에이전트 코딩을 할 때",
+      "officialUrl": "https://kiro.dev/pricing/",
+      "sourceLabel": "Kiro 요금제",
+      "verifiedAt": "2026-11-28",
+      "status": "available",
+      "statusNote": null
+    }
+  ]
+}

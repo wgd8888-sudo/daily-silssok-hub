@@ -7,6 +7,7 @@ import {
   Calculator,
   Gift,
   Landmark,
+  Sparkles,
   Tag,
   Wallet,
 } from "lucide-react";
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 const nav = [
   { href: "/quiz", label: "공공기관 퀴즈", shortLabel: "퀴즈", Icon: Gift },
   { href: "/calc", label: "생활 계산기", shortLabel: "계산기", Icon: Calculator },
+  { href: "/ai", label: "AI 요금제", shortLabel: "AI", Icon: Sparkles },
   { href: "/benefits", label: "지원금 가이드", shortLabel: "지원금", Icon: Landmark },
   { href: "/deals", label: "핫딜 체크리스트", shortLabel: "핫딜", Icon: Tag },
 ];
@@ -51,7 +53,7 @@ export default function SiteHeader() {
 
         <nav
           aria-label="주요 메뉴"
-          className="ml-auto hidden items-center gap-1 md:flex"
+          className="ml-auto hidden items-center gap-0.5 md:flex"
         >
           {nav.map(({ href, label, Icon }) => {
             const active = isActive(href);
@@ -61,7 +63,7 @@ export default function SiteHeader() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative rounded-xl px-3 py-2 text-[13px] font-semibold transition-colors",
+                  "relative rounded-xl px-2.5 py-2 text-[12.5px] font-semibold transition-colors",
                   active
                     ? "text-zinc-900 dark:text-white"
                     : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white",
@@ -94,7 +96,7 @@ export default function SiteHeader() {
             className={buttonClass({
               variant: "secondary",
               size: "sm",
-              className: "hidden sm:inline-flex",
+              className: "hidden lg:inline-flex",
             })}
           >
             <Calculator className="h-4 w-4" aria-hidden />

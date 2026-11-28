@@ -4,6 +4,11 @@ import { useMemo, useState } from "react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { Banknote, Landmark, Percent, PiggyBank, Wallet } from "lucide-react";
 import { toNumber, won } from "@/lib/format";
+import {
+  calcSavings,
+  type SavingsMode,
+  type SavingsTaxType,
+} from "@/lib/calculators";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/ThemeProvider";
 import { chartColors } from "@/lib/chart-theme";
@@ -14,14 +19,8 @@ import { ChartFrame } from "@/components/charts/ChartFrame";
 import { ChartLegend, ChartTooltipBox } from "@/components/charts/ChartTooltip";
 import { ResultActions } from "@/components/ui/ResultActions";
 
-type Mode = "deposit" | "installment";
-type TaxType = "general" | "low" | "none";
-
-const taxRate: Record<TaxType, number> = {
-  general: 0.154,
-  low: 0.095,
-  none: 0,
-};
+type Mode = SavingsMode;
+type TaxType = SavingsTaxType;
 
 const taxLabel: Record<TaxType, string> = {
   general: "일반과세 15.4%",
@@ -59,31 +58,17 @@ export default function SavingsCalculator() {
     setMode(next);
   }
 
-  const result = useMemo(() => {
-    const amount = Math.max(0, toNumber(principal));
-    const period = Math.max(0, Math.round(toNumber(months)));
-    const annualRate = Math.max(0, toNumber(rate)) / 100;
-
-    const grossInterest =
-      mode === "deposit"
-        ? amount * annualRate * (period / 12)
-        : // 적립식은 매월 같은 금액을 납입한다고 보고 단리로 계산한다.
-          amount * (annualRate / 12) * ((period + 1) / 2);
-
-    const principalTotal = mode === "deposit" ? amount : amount * period;
-    const taxAmount = grossInterest * taxRate[tax];
-    const netInterest = grossInterest - taxAmount;
-
-    return {
-      amount,
-      period,
-      principalTotal,
-      grossInterest,
-      taxAmount,
-      netInterest,
-      total: principalTotal + netInterest,
-    };
-  }, [mode, principal, months, rate, tax]);
+  const result = useMemo(
+    () =>
+      calcSavings({
+        mode,
+        amount: toNumber(principal),
+        months: toNumber(months),
+        annualRatePct: toNumber(rate),
+        tax,
+      }),
+    [mode, principal, months, rate, tax],
+  );
 
   const pieData = useMemo(() => {
     const slices = [
@@ -97,7 +82,7 @@ export default function SavingsCalculator() {
   const summary = [
     `[실속허브] ${mode === "deposit" ? "예금" : "적금"} 실수령액 계산`,
     `• ${mode === "deposit" ? "예치 원금" : "매월 납입액"}: ${won(result.amount)}`,
-    `• 기간: ${result.period}개월 · 연이율 ${toNumber(rate)}% · ${taxLabel[tax]}`,
+    `• 기간: ${result.months}개월 · 연이율 ${result.annualRatePct}% · ${taxLabel[tax]}`,
     `• ${mode === "deposit" ? "원금" : "총 납입액"}: ${won(result.principalTotal)}`,
     `• 세전 이자: ${won(result.grossInterest)} / 이자 과세: ${won(result.taxAmount)}`,
     `• 세후 이자: ${won(result.netInterest)}`,
@@ -232,7 +217,7 @@ export default function SavingsCalculator() {
                   </dt>
                   <dd className="mt-0.5 font-bold tabular-nums text-brand-300">
                     {result.principalTotal > 0
-                      ? `${((result.netInterest / result.principalTotal) * 100).toFixed(2)}%`
+                      ? `${result.effectiveRatePct.toFixed(2)}%`
                       : "-"}
                   </dd>
                 </div>

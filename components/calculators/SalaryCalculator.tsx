@@ -14,6 +14,7 @@ import {
 } from "recharts";
 import { Banknote, Receipt, Wallet } from "lucide-react";
 import { decimal, toNumber, won } from "@/lib/format";
+import { calcSalary } from "@/lib/calculators";
 import { useTheme } from "@/components/ThemeProvider";
 import { chartColors } from "@/lib/chart-theme";
 import { SliderField } from "@/components/ui/SliderField";
@@ -23,95 +24,17 @@ import { ChartTooltipBox } from "@/components/charts/ChartTooltip";
 import { ResultActions } from "@/components/ui/ResultActions";
 import { cn } from "@/lib/utils";
 
-/** 근로소득공제 (총급여 기준, 소득세법 제47조) */
-function earnedIncomeDeduction(gross: number): number {
-  if (gross <= 5_000_000) return Math.min(gross * 0.7, 3_500_000);
-  if (gross <= 15_000_000)
-    return Math.min(3_500_000 + (gross - 5_000_000) * 0.4, 9_500_000);
-  if (gross <= 45_000_000)
-    return Math.min(9_500_000 + (gross - 15_000_000) * 0.15, 14_000_000);
-  if (gross <= 100_000_000)
-    return Math.min(14_000_000 + (gross - 45_000_000) * 0.05, 20_000_000);
-  return 20_000_000 + (gross - 100_000_000) * 0.02;
-}
-
-/** 과세표준에 따른 산출세액 */
-function incomeTax(base: number): number {
-  if (base <= 14_000_000) return base * 0.06;
-  if (base <= 50_000_000) return base * 0.15 - 1_260_000;
-  if (base <= 88_000_000) return base * 0.24 - 5_760_000;
-  if (base <= 150_000_000) return base * 0.35 - 15_440_000;
-  if (base <= 300_000_000) return base * 0.38 - 19_940_000;
-  if (base <= 500_000_000) return base * 0.4 - 25_940_000;
-  if (base <= 1_000_000_000) return base * 0.42 - 35_940_000;
-  return base * 0.45 - 65_940_000;
-}
-
-/** 근로소득세액공제 (개략) */
-function earnedIncomeTaxCredit(gross: number, calculated: number): number {
-  if (gross <= 33_000_000) return Math.min(calculated * 0.55, 740_000);
-  if (gross <= 70_000_000) return Math.min(calculated * 0.3, 660_000);
-  return Math.min(calculated * 0.2, 500_000);
-}
-
-const pensionRate = 0.045;
-const healthRate = 0.03545;
-const longTermCareRateOfHealth = 0.1295;
-const employmentRate = 0.009;
-
 export default function SalaryCalculator() {
   const [salaryMan, setSalaryMan] = useState("4000");
   const [dependents, setDependents] = useState("1");
   const { theme } = useTheme();
   const colors = chartColors(theme === "dark");
 
-  const result = useMemo(() => {
-    const gross = Math.max(0, toNumber(salaryMan) * 10_000);
-    const people = Math.max(1, Math.round(toNumber(dependents)));
-    const monthly = gross / 12;
-
-    const monthlyPension = monthly * pensionRate;
-    const monthlyHealth = monthly * healthRate;
-    const monthlyCare = monthlyHealth * longTermCareRateOfHealth;
-    const monthlyEmployment = monthly * employmentRate;
-    const monthlyInsurance =
-      monthlyPension + monthlyHealth + monthlyCare + monthlyEmployment;
-    const yearlyInsurance = monthlyInsurance * 12;
-
-    const deduction = earnedIncomeDeduction(gross);
-    const basicDeduction = 1_500_000 * people;
-    const taxBase = Math.max(0, gross - deduction - basicDeduction - yearlyInsurance);
-    const calculated = incomeTax(taxBase);
-    const credit = earnedIncomeTaxCredit(gross, calculated);
-    const standardCredit = 130_000;
-    const incomeTaxYear = Math.max(0, calculated - credit - standardCredit);
-    const localTaxYear = incomeTaxYear * 0.1;
-
-    const yearlyNet = gross - yearlyInsurance - incomeTaxYear - localTaxYear;
-    const monthlyTax = (incomeTaxYear + localTaxYear) / 12;
-
-    return {
-      gross,
-      monthly,
-      monthlyPension,
-      monthlyHealth,
-      monthlyCare,
-      monthlyEmployment,
-      monthlyInsurance,
-      yearlyInsurance,
-      deduction,
-      basicDeduction,
-      taxBase,
-      incomeTaxYear,
-      localTaxYear,
-      monthlyIncomeTax: incomeTaxYear / 12,
-      monthlyLocalTax: localTaxYear / 12,
-      monthlyTax,
-      monthlyNet: yearlyNet / 12,
-      yearlyNet,
-      deductionRate: gross > 0 ? 1 - yearlyNet / gross : 0,
-    };
-  }, [salaryMan, dependents]);
+  const result = useMemo(
+    () =>
+      calcSalary(toNumber(salaryMan) * 10_000, toNumber(dependents)),
+    [salaryMan, dependents],
+  );
 
   const rows = useMemo(
     () => [

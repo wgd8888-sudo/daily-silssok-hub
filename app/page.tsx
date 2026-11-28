@@ -24,6 +24,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
 import { quizData, openQuizzes } from "@/lib/data";
+import { aiPlans, formatMonthlyPrice, planMonthlyKrw } from "@/lib/ai";
 import { daysUntil, formatKoreanDate, todayInKorea } from "@/lib/date";
 
 export const revalidate = 1800;
@@ -88,6 +89,14 @@ export default function HomePage() {
     (item) => daysUntil(item.endDate, today) <= 7,
   ).length;
   const nearest = open[0] ?? null;
+
+  const aiAvailable = aiPlans.filter((plan) => plan.status === "available");
+  const aiCheapest = aiAvailable.reduce((best, plan) =>
+    planMonthlyKrw(plan) < planMonthlyKrw(best) ? plan : best,
+  );
+  const aiTop = aiAvailable.reduce((best, plan) =>
+    planMonthlyKrw(plan) > planMonthlyKrw(best) ? plan : best,
+  );
 
   return (
     <div className="space-y-14">
@@ -166,6 +175,10 @@ export default function HomePage() {
               <div className="flex items-center gap-1.5">
                 <Calculator className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />
                 계산기 3종 제공
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />
+                AI 요금제 {aiPlans.length}개 비교
               </div>
             </dl>
           </div>
@@ -318,6 +331,96 @@ export default function HomePage() {
               </p>
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* AI 구독 비교 */}
+      <section
+        aria-labelledby="ai-hub-title"
+        className="relative overflow-hidden rounded-[2rem] border border-zinc-800/60 bg-zinc-900 p-6 text-white shadow-[var(--shadow-card)] dark:border-zinc-700/60 sm:p-8"
+      >
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-violet-500/30 blur-3xl"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-brand-500/25 blur-3xl"
+        />
+        <div className="relative grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div>
+            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-300">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden />
+              AI · Subscription
+            </p>
+            <h2
+              id="ai-hub-title"
+              className="mt-2 text-[22px] font-extrabold leading-tight tracking-tight sm:text-[26px]"
+            >
+              AI 구독, 매달 얼마가
+              <br className="hidden sm:block" /> 내 쓰임에 맞는 값일까
+            </h2>
+            <p className="mt-2.5 max-w-lg text-[13px] leading-relaxed text-zinc-400">
+              구글·클로드·챗GPT 본사 구독과 OpenCode·NanoGPT·GLM Coding
+              Plan·Kiro까지, 공식 요금 페이지에서 확인한 가격으로 비교합니다.
+              예상 사용량으로 구독과 API의 손익분기도 계산해 보세요.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link
+                href="/ai"
+                className={buttonClass({ variant: "primary", size: "sm" })}
+              >
+                AI 요금제 {aiPlans.length}개 비교
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </Link>
+              <Link
+                href="/ai#ai-calc"
+                className={buttonClass({
+                  variant: "glass",
+                  size: "sm",
+                })}
+              >
+                <Calculator className="h-3.5 w-3.5" aria-hidden />
+                구독 vs API 계산
+              </Link>
+            </div>
+          </div>
+
+          <dl className="grid gap-2">
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-inset ring-white/10">
+              <dt className="text-[11.5px] text-zinc-400">가장 낮은 월 비용</dt>
+              <dd className="text-right">
+                <span className="block text-[13px] font-bold">
+                  {aiCheapest.name}
+                </span>
+                <span className="text-[11px] text-brand-300">
+                  {formatMonthlyPrice(aiCheapest)}
+                </span>
+              </dd>
+            </div>
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-inset ring-white/10">
+              <dt className="text-[11.5px] text-zinc-400">본사 최고 한도</dt>
+              <dd className="text-right">
+                <span className="block text-[13px] font-bold">
+                  {aiTop.name}
+                </span>
+                <span className="text-[11px] text-violet-300">
+                  {formatMonthlyPrice(aiTop)}
+                </span>
+              </dd>
+            </div>
+            <div className="flex items-center justify-between gap-3 rounded-xl bg-white/5 px-4 py-3 ring-1 ring-inset ring-white/10">
+              <dt className="text-[11.5px] text-zinc-400">가족 공유</dt>
+              <dd className="text-right">
+                <span className="block text-[13px] font-bold">
+                  Google AI Pro·Ultra
+                </span>
+                <span className="text-[11px] text-zinc-400">
+                  본인 포함 최대 6명
+                </span>
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 

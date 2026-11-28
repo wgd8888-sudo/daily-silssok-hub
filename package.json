@@ -2,12 +2,15 @@
   "name": "daily-silssok-hub",
   "version": "0.1.0",
   "private": true,
-  "description": "매일 갱신되는 공공기관 경품·지원금·생활 계산기 허브",
+  "description": "매일 갱신되는 공공기관 경품·지원금·생활 계산기·AI 구독 요금 비교 허브",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "validate:data": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-data.ts",
+    "verify": "vitest run && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-data.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -17,7 +20,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "^3.11.2",
-    "tailwind-merge": "^3.7.1"
+    "tailwind-merge": "^3.7.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -25,6 +29,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.0"
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,10 +1,11 @@
 # 실속허브 (daily-silssok-hub)
 
-매일 갱신되는 **공공기관 퀴즈·설문 경품**, **생활 계산기 3종**, **정부·지자체 지원금 가이드**, **생필품 핫딜 체크리스트**를 한곳에 모은 Next.js 사이트입니다.
+매일 갱신되는 **공공기관 퀴즈·설문 경품**, **생활 계산기 3종**, **AI 구독·API 요금 비교**, **정부·지자체 지원금 가이드**, **생필품 핫딜 체크리스트**를 한곳에 모은 Next.js 사이트입니다.
 
 - **비용 0원 구성**: Vercel Hobby(무료) + GitHub(무료). 유료 DB·외부 유료 API를 쓰지 않습니다.
 - **정적 렌더링 + ISR**: `/`, `/quiz` 페이지는 `revalidate = 1800`(30분)으로 갱신되어 D-Day가 최신 상태로 유지됩니다.
-- **데이터 파일 기반**: 이벤트 목록은 `data/quizzes.json` 하나만 고치면 `/quiz`와 홈의 "마감 임박" 목록에 함께 반영됩니다. GitHub Actions나 자동 루틴이 이 파일만 갱신해도 됩니다.
+- **데이터 파일 기반**: 이벤트 목록은 `data/quizzes.json`, AI 요금제는 `data/ai-plans.json` 하나만 고치면 해당 페이지 전체가 함께 갱신됩니다. GitHub Actions나 자동 루틴이 이 파일만 갱신해도 됩니다.
+- **자율 실행 가드레일**: `npm run verify`가 스키마·계산 함수·공식 링크·개인정보·데이터 신선도를 검사합니다. 이 검사와 빌드를 통과하지 못하면 커밋·푸시하지 않습니다.
 
 ## 기술 스택
 
@@ -15,6 +16,7 @@
 | UI 프리미티브 | `clsx` + `tailwind-merge` 기반 `cn()` 유틸, shadcn/ui 스타일 Button·Card·Badge·Tabs·Slider·Accordion |
 | 아이콘 | `lucide-react` |
 | 차트 | `recharts` |
+| 검증 | `zod` 스키마 + `vitest` 단위 테스트 |
 | 모션 | `framer-motion` |
 | 데이터 | 저장소 내 JSON 파일 (`data/*.json`) |
 | 배포 | Vercel Hobby (무료) |
@@ -34,11 +36,43 @@
 | `/` | 오늘의 마감 임박 이벤트, 인기 계산기, 카테고리 카드 |
 | `/quiz` | 공공기관 퀴즈·설문 목록 (D-Day, 주최·경품 필터, 진행중/마감 필터, 검색) |
 | `/calc` | 단위가격 비교 · 예적금 실수령액 · 연봉 실수령액 계산기 (클라이언트 계산) |
+| `/ai` | AI 구독·API 요금 비교 (용도 필터·월 비용 정렬·구독 vs API 계산기) |
 | `/benefits` | 정부24·지역화폐·착한가격업소·에너지바우처·청년정책 가이드 |
 | `/deals` | 생필품 결제 전 4단계 체크리스트 + 단위가격 계산 예시 |
 | `/about` | 사이트 소개·데이터 기준·운영 원칙 |
 | `/privacy` | 개인정보처리방침 (쿠키·광고 고지 포함) |
 | `/sitemap.xml`, `/robots.txt` | 검색엔진용 자동 생성 |
+
+## AI 요금제 데이터 갱신 방법
+
+`data/ai-plans.json`의 `plans` 배열만 고치면 `/ai`의 표·카드·계산기와 홈의 AI 섹션이 함께 바뀝니다.
+
+- `price`: 한국 결제 화면의 원화·부가세 포함 가격을 우선 적고, 달러 상품은 `currency: "USD"`로 그대로 둡니다. `note`에 부가세·세전 여부를 반드시 적습니다.
+- `annualPrice`: 연간 결제가 있을 때만 넣고, 없으면 `null`입니다.
+- `uses`: `chat`(일반 대화) · `cli`(CLI·코딩 에이전트) · `api`(API 키 발급) · `share`(가족·팀 공유) 중 해당 항목.
+- `officialUrl`: 제공자별 공식 도메인만 허용됩니다(`lib/schemas.ts`의 `AI_PROVIDER_DOMAINS`). 추적·단축 링크는 검증에서 막힙니다.
+- `verifiedAt`: 공식 페이지에서 가격을 확인한 날짜(`YYYY-MM-DD`). 이 값이 120일을 넘으면 `npm run verify`가 실패합니다.
+- 판매가 끝난 플랜은 `status: "ended"`와 `statusNote`(근거)를 함께 적습니다.
+
+## 검증과 자율 실행 가드레일
+
+에이전트가 데이터를 고치고 배포까지 진행할 때는 아래 순서를 지킵니다.
+
+```bash
+npm run verify        # vitest 계산 함수 테스트 + Zod 스키마/무결성 검사
+npm run typecheck     # tsc --noEmit
+NEXT_DIST_DIR=.next-check npm run build
+```
+
+`npm run verify`가 검사하는 것:
+
+1. **계산 함수 단위 테스트** — `lib/calculators.ts`의 단위가격·예적금(예금/적금)·연봉 실수령액·AI 구독 vs API 손익분기. 경계값(0, 음수, NaN, 기간 0, 부양가족 0) 포함.
+2. **스키마 검증** — `data/quizzes.json`과 `data/ai-plans.json`의 필수 필드, `YYYY-MM-DD` 날짜, https 링크, 공지에 없는 값의 `null` 규칙, 중복 id, 날짜 순서.
+3. **무결성** — `data/` 전체의 공식 링크 형식(https·단축 URL 금지), AI 제공자별 공식 도메인.
+4. **개인정보** — 이메일·휴대전화·주민등록번호·운영자 이름 0건.
+5. **신선도** — 확인일이 120일을 넘거나 미래 날짜이면 실패.
+
+검증에 실패한 상태로는 커밋·푸시하지 않습니다. 데이터가 오래되어 실패하면 공식 페이지에서 값을 다시 확인해 `updatedAt`·`verifiedAt`을 갱신합니다.
 
 ## 이벤트 데이터 갱신 방법
 
@@ -78,6 +112,7 @@
 ```bash
 npm install
 npm run dev      # http://localhost:3000
+npm run verify   # 계산 테스트 + 데이터 스키마·무결성 검사
 npm run build    # 타입 검사 + 프로덕션 빌드
 npm run start    # 프로덕션 서버
 ```

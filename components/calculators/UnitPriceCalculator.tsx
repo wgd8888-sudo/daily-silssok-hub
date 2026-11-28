@@ -15,6 +15,11 @@ import {
 import { CirclePlus, Crown, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { decimal, toNumber, won } from "@/lib/format";
+import {
+  UNIT_BASE,
+  compareUnitPrices,
+  type UnitKind,
+} from "@/lib/calculators";
 import { useTheme } from "@/components/ThemeProvider";
 import { chartColors } from "@/lib/chart-theme";
 import { ChartFrame } from "@/components/charts/ChartFrame";
@@ -22,7 +27,7 @@ import { ChartTooltipBox } from "@/components/charts/ChartTooltip";
 import { Badge } from "@/components/ui/Badge";
 import { ResultActions } from "@/components/ui/ResultActions";
 
-type Unit = "g" | "ml" | "개";
+type Unit = UnitKind;
 
 type Row = {
   id: number;
@@ -32,16 +37,12 @@ type Row = {
   unit: Unit;
 };
 
-const unitBaseLabel: Record<Unit, string> = {
-  g: "100g당",
-  ml: "100ml당",
-  개: "1개당",
-};
+const unitBaseLabel = UNIT_BASE;
 
 const unitShort: Record<Unit, string> = {
-  g: "/100g",
-  ml: "/100ml",
-  개: "/1개",
+  g: UNIT_BASE.g.short,
+  ml: UNIT_BASE.ml.short,
+  count: UNIT_BASE.count.short,
 };
 
 let nextId = 4;
@@ -58,28 +59,23 @@ export default function UnitPriceCalculator() {
   const colors = chartColors(theme === "dark");
 
   const computed = useMemo(() => {
-    const values = rows.map((row) => {
-      const price = toNumber(row.price);
-      const amount = toNumber(row.amount);
-      const unitPrice =
-        price > 0 && amount > 0
-          ? row.unit === "개"
-            ? price / amount
-            : (price / amount) * 100
-          : null;
-      return { row, unitPrice };
-    });
+    const comparison = compareUnitPrices(
+      rows.map((row) => ({
+        row,
+        price: toNumber(row.price),
+        amount: toNumber(row.amount),
+        unit: row.unit,
+      })),
+    );
 
-    const bestByUnit = new Map<Unit, number>();
-    for (const { row, unitPrice } of values) {
-      if (unitPrice === null) continue;
-      const current = bestByUnit.get(row.unit);
-      if (current === undefined || unitPrice < current) {
-        bestByUnit.set(row.unit, unitPrice);
-      }
-    }
+    const bestByUnit = new Map<Unit, number>(
+      Object.entries(comparison.bestByUnit).map(([unit, price]) => [
+        unit as Unit,
+        price as number,
+      ]),
+    );
 
-    return { values, bestByUnit };
+    return { values: comparison.rows, ranked: comparison.ranked, bestByUnit };
   }, [rows]);
 
   function updateRow(id: number, patch: Partial<Row>) {
@@ -105,19 +101,15 @@ export default function UnitPriceCalculator() {
     setRows((prev) => (prev.length > 2 ? prev.filter((row) => row.id !== id) : prev));
   }
 
-  const ranked = computed.values
-    .filter(
-      (entry): entry is { row: Row; unitPrice: number } => entry.unitPrice !== null,
-    )
-    .sort((a, b) => a.unitPrice - b.unitPrice);
+  const ranked = computed.ranked;
 
-  const chartData = ranked.map(({ row, unitPrice }, index) => ({
-    name: row.name || `상품 ${index + 1}`,
-    label: `${decimal(unitPrice, row.unit === "개" ? 0 : 1)}원${unitShort[row.unit]}`,
+  const chartData = ranked.map(({ item, unitPrice }, index) => ({
+    name: item.row.name || `상품 ${index + 1}`,
+    label: `${decimal(unitPrice, item.unit === "count" ? 0 : 1)}원${unitShort[item.unit]}`,
     unitPrice,
-    unit: row.unit,
+    unit: item.unit,
     color:
-      computed.bestByUnit.get(row.unit) === unitPrice ? colors.brand : colors.zinc,
+      computed.bestByUnit.get(item.unit) === unitPrice ? colors.brand : colors.zinc,
   }));
 
   const summary =
@@ -126,8 +118,8 @@ export default function UnitPriceCalculator() {
       : [
           "[실속허브] 단위가격 비교 결과",
           ...ranked.map(
-            ({ row, unitPrice }, index) =>
-              `${index + 1}. ${row.name || "이름 없음"} — ${won(unitPrice)}/${unitBaseLabel[row.unit]}`,
+            ({ item, unitPrice }, index) =>
+              `${index + 1}. ${item.row.name || "이름 없음"} — ${won(unitPrice)}/${unitBaseLabel[item.unit].label}`,
           ),
         ].join("\n");
 
@@ -136,7 +128,8 @@ export default function UnitPriceCalculator() {
   return (
     <div className="space-y-5">
       <div className="space-y-2.5">
-        {computed.values.map(({ row, unitPrice }, index) => {
+        {computed.values.map(({ item, unitPrice }, index) => {
+          const row = item.row;
           const best =
             unitPrice !== null && computed.bestByUnit.get(row.unit) === unitPrice;
           return (
@@ -210,13 +203,13 @@ export default function UnitPriceCalculator() {
                   >
                     <option value="g">g</option>
                     <option value="ml">ml</option>
-                    <option value="개">개</option>
+                    <option value="count">개</option>
                   </select>
                 </label>
 
                 <div className="col-span-1 flex flex-col items-end justify-center gap-1 rounded-xl bg-zinc-50 px-3 py-2 sm:col-span-2 sm:bg-transparent sm:px-0 sm:py-0 dark:bg-zinc-800/50 sm:dark:bg-transparent">
                   <span className="text-[10.5px] font-semibold text-zinc-400">
-                    {unitBaseLabel[row.unit]}
+                    {unitBaseLabel[row.unit].label}
                   </span>
                   <span
                     className={cn(
@@ -228,7 +221,7 @@ export default function UnitPriceCalculator() {
                   >
                     {unitPrice === null
                       ? "-"
-                      : `${decimal(unitPrice, row.unit === "개" ? 0 : 1)}원`}
+                      : `${decimal(unitPrice, row.unit === "count" ? 0 : 1)}원`}
                   </span>
                 </div>
 
@@ -302,7 +295,7 @@ export default function UnitPriceCalculator() {
                         dark={theme === "dark"}
                         formatter={(value, entry) => {
                           const unit = (entry.payload?.unit as Unit) ?? "g";
-                          return `${decimal(value, unit === "개" ? 0 : 1)}원${unitShort[unit]}`;
+                          return `${decimal(value, unit === "count" ? 0 : 1)}원${unitShort[unit]}`;
                         }}
                       />
                     }
@@ -340,7 +333,8 @@ export default function UnitPriceCalculator() {
             </p>
           ) : (
             <ol className="mt-3 space-y-1.5">
-              {ranked.map(({ row, unitPrice }, index) => {
+              {ranked.map(({ item, unitPrice }, index) => {
+                const row = item.row;
                 const best = computed.bestByUnit.get(row.unit) === unitPrice;
                 return (
                   <li
@@ -363,13 +357,13 @@ export default function UnitPriceCalculator() {
                     <span className="min-w-0 flex-1 truncate text-[12.5px] text-zinc-200">
                       {row.name || "이름 없음"}
                       <span className="ml-1 text-[10.5px] text-zinc-500">
-                        {row.unit}
+                        {row.unit === "count" ? "개" : row.unit}
                       </span>
                     </span>
                     <span className="shrink-0 text-right text-[12.5px] font-bold tabular-nums">
-                      {decimal(unitPrice, row.unit === "개" ? 0 : 1)}원
+                      {decimal(unitPrice, row.unit === "count" ? 0 : 1)}원
                       <span className="ml-1 text-[10px] font-normal text-zinc-400">
-                        {unitBaseLabel[row.unit]}
+                        {unitBaseLabel[row.unit].label}
                       </span>
                     </span>
                     {best && index > 0 ? (

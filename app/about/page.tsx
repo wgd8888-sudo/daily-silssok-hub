@@ -6,6 +6,7 @@ import {
   Gift,
   Landmark,
   ShieldCheck,
+  Sparkles,
   Tag,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
@@ -13,7 +14,7 @@ import { Badge } from "@/components/ui/Badge";
 export const metadata: Metadata = {
   title: "사이트 소개",
   description:
-    "실속허브는 공공기관 퀴즈·설문 경품, 정부 지원금, 생활 계산기, 생필품 체크리스트를 한곳에 모은 생활 정보 사이트입니다. 데이터 기준과 운영 원칙을 안내합니다.",
+    "실속허브는 공공기관 퀴즈·설문 경품, 정부 지원금, 생활 계산기, AI 구독 요금 비교, 생필품 체크리스트를 한곳에 모은 생활 정보 사이트입니다. 데이터 기준과 운영 원칙을 안내합니다.",
   alternates: { canonical: "/about" },
 };
 
@@ -37,6 +38,12 @@ const features = [
     Icon: Tag,
     title: "핫딜 체크리스트",
     body: "생필품 결제 전에 확인할 점검 항목을 제공합니다.",
+  },
+  {
+    Icon: Sparkles,
+    title: "AI 구독·API 요금 비교",
+    body: "구글·클로드·챗GPT와 CLI 가성비 구독을 월 비용·한도·API 키·공유 여부로 비교합니다.",
+    wide: true,
   },
 ];
 
@@ -64,10 +71,14 @@ export default function AboutPage() {
             무엇을 제공하나요
           </h2>
           <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-            {features.map(({ Icon, title, body }) => (
+            {features.map(({ Icon, title, body, wide }) => (
               <li
                 key={title}
-                className="rounded-2xl border border-zinc-200/70 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/30"
+                className={
+                  wide
+                    ? "rounded-2xl border border-zinc-200/70 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/30 sm:col-span-2"
+                    : "rounded-2xl border border-zinc-200/70 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-800/30"
+                }
               >
                 <span className="grid h-8 w-8 place-items-center rounded-xl bg-white text-brand-600 ring-1 ring-inset ring-zinc-200/70 dark:bg-zinc-900 dark:text-brand-300 dark:ring-zinc-700">
                   <Icon className="h-4 w-4" aria-hidden />
@@ -93,6 +104,12 @@ export default function AboutPage() {
             표시합니다. 경품·일정은 주최 기관 사정으로 변경되거나 조기 종료될 수
             있으므로, 응모 전 반드시 공식 페이지에서 다시 확인하세요.
           </p>
+          <p className="mt-2">
+            AI 구독 요금은 각 제공자의 공식 요금 페이지에서 확인한 값만 쓰고,
+            플랜마다 확인일과 출처 링크를 남깁니다. 한국 결제 화면의 부가세 포함
+            가격과 달러 정가를 구분해 적으며, 달러 상품의 원화 환산은 기준 환율을
+            함께 표시합니다.
+          </p>
         </section>
 
         <section>
@@ -105,6 +122,7 @@ export default function AboutPage() {
               "공식 공지에 없는 내용은 추정하지 않고 비워 둡니다.",
               "과장된 수익·당첨 보장 표현을 쓰지 않습니다.",
               "이용자의 입력값을 수집하지 않습니다.",
+              "요금·한도는 공식 페이지에서 확인한 값만 쓰고, 추정치를 사실처럼 적지 않습니다.",
               "이 사이트는 공공기관이 운영하는 공식 사이트가 아니며, 기관과 제휴 관계도 없습니다.",
             ].map((item) => (
               <li key={item} className="flex gap-2">

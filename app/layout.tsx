@@ -8,9 +8,10 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://daily-silssok-hub.vercel.app";
 
 const siteName = "실속허브";
-const defaultTitle = "실속허브 — 매일 챙기는 공공기관 경품·지원금·생활 계산기";
+const defaultTitle =
+  "실속허브 — 공공기관 경품·지원금·생활 계산기·AI 요금 비교";
 const defaultDescription =
-  "마감 임박 공공기관 퀴즈·설문 경품을 D-Day와 함께 모아 보여주고, 단위가격·예적금·연봉 실수령액 계산기와 지원금 가이드, 생필품 최저가 체크리스트를 한곳에서 제공합니다.";
+  "마감 임박 공공기관 퀴즈·설문 경품을 D-Day와 함께 모아 보여주고, 단위가격·예적금·연봉 실수령액 계산기와 지원금 가이드, AI 구독·API 요금 비교, 생필품 최저가 체크리스트를 한곳에서 제공합니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,6 +30,9 @@ export const metadata: Metadata = {
     "단위가격 계산기",
     "예적금 계산기",
     "연봉 실수령액 계산기",
+    "AI 구독 비교",
+    "ChatGPT 요금제",
+    "Claude 요금제",
     "앱테크",
     "생필품 최저가",
   ],
