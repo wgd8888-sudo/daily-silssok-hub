@@ -174,6 +174,7 @@ export default function SavingsCalculator() {
               <AnimatedNumber
                 value={result.netInterest}
                 format={(value) => won(value)}
+                duration={0.45}
                 className="mt-1 block text-[32px] font-extrabold leading-tight tracking-tight"
               />
               <p className="mt-1 text-[12.5px] text-zinc-400">
@@ -181,6 +182,7 @@ export default function SavingsCalculator() {
                 <AnimatedNumber
                   value={result.total}
                   format={(value) => won(value)}
+                  duration={0.45}
                   className="font-bold text-white"
                 />
               </p>

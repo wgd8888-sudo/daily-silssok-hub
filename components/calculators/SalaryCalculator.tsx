@@ -252,6 +252,7 @@ export default function SalaryCalculator() {
               <AnimatedNumber
                 value={result.monthlyNet}
                 format={(value) => won(value)}
+                duration={0.45}
                 className="mt-1 block text-[32px] font-extrabold leading-tight tracking-tight"
               />
               <p className="mt-1 text-[12.5px] text-zinc-400">
@@ -259,6 +260,7 @@ export default function SalaryCalculator() {
                 <AnimatedNumber
                   value={result.yearlyNet}
                   format={(value) => won(value)}
+                  duration={0.45}
                   className="font-bold text-white"
                 />
                 <span className="mx-1.5 text-zinc-600">·</span>

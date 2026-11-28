@@ -18,6 +18,7 @@ export function AnimatedNumber({
 }) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const formatRef = React.useRef(format);
+  const previousRef = React.useRef(0);
   const reduceMotion = useReducedMotion();
 
   formatRef.current = format;
@@ -31,12 +32,16 @@ export function AnimatedNumber({
     const node = ref.current;
     if (!node) return;
 
+    const from = previousRef.current;
+    previousRef.current = value;
+
     if (reduceMotion || !Number.isFinite(value)) {
       node.textContent = render(value);
       return;
     }
 
-    const controls = animate(0, value, {
+    // 값이 바뀔 때는 0이 아니라 직전 값에서 이어서 굴러가게 한다.
+    const controls = animate(from, value, {
       duration,
       ease: [0.22, 1, 0.36, 1],
       onUpdate(latest) {
