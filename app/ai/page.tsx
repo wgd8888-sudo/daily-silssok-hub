@@ -27,6 +27,7 @@ import {
   aiPlansData,
   formatMonthlyPrice,
   hasAnyAffiliate,
+  parseAiCalcQuery,
   planMonthlyKrw,
 } from "@/lib/ai";
 import { siteUrl } from "@/app/layout";
@@ -108,7 +109,26 @@ const faqs = [
   },
 ];
 
-export default function AiPage() {
+export default async function AiPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  // 공유 링크(?tokens=&rate=)로 들어오면 첫 화면부터 그 값으로 계산한다.
+  const params = await searchParams;
+  const initialCalc = parseAiCalcQuery(
+    new URLSearchParams(
+      Object.entries(params).flatMap(([key, value]) =>
+        value === undefined
+          ? []
+          : ([[key, Array.isArray(value) ? (value[0] ?? "") : value]] as [
+              string,
+              string,
+            ][]),
+      ),
+    ).toString(),
+  );
+
   const available = aiPlans.filter((plan) => plan.status === "available");
   const cheapest = available.reduce((best, plan) =>
     planMonthlyKrw(plan) < planMonthlyKrw(best) ? plan : best,
@@ -304,6 +324,7 @@ export default function AiPage() {
       <div id="ai-calc" className="scroll-mt-24">
         <AiCostCalculator
           plans={aiPlans.filter((plan) => plan.group === "bigtech")}
+          initialValues={initialCalc}
         />
       </div>
 

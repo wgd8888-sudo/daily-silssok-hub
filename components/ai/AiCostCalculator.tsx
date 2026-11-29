@@ -30,8 +30,8 @@ import {
   approxMonthlyKrw,
   buildAiCalcQuery,
   formatMonthlyPrice,
-  parseAiCalcQuery,
   planMonthlyKrw,
+  type AiCalcValues,
 } from "@/lib/ai";
 import {
   breakEvenTokensMillions,
@@ -50,12 +50,21 @@ import { ResultActions } from "@/components/ui/ResultActions";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 
-export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
+export default function AiCostCalculator({
+  plans,
+  initialValues,
+}: {
+  plans: AiPlan[];
+  /** 서버가 공유 링크 쿼리(?tokens=&rate=)에서 읽은 시작값 */
+  initialValues?: Partial<AiCalcValues>;
+}) {
   const { theme } = useTheme();
   const colors = chartColors(theme === "dark");
-  const [tokens, setTokens] = useState("20");
+  const [tokens, setTokens] = useState(
+    initialValues?.tokens ?? "20",
+  );
   const [unitPrice, setUnitPrice] = useState(
-    String(aiPlansData.apiBaselineUsdPerMillionTokens),
+    initialValues?.rate ?? String(aiPlansData.apiBaselineUsdPerMillionTokens),
   );
 
   const monthlyTokens = Math.max(0, toNumber(tokens));
@@ -63,14 +72,15 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
   const usdKrw = aiPlansData.fx.usdKrw;
 
   /**
-   * `?tokens=20&rate=3` 으로 들어오면 그 값으로 시작한다.
-   * 마운트 이후에만 읽으므로 서버 HTML 과 하이드레이션이 어긋나지 않는다.
+   * 다른 프리셋 링크로 클라이언트 이동하면 서버가 새 쿼리를 props 로 내려 준다.
+   * 그때만 계산기 값을 그 값으로 맞춘다.
    */
   useEffect(() => {
-    const parsed = parseAiCalcQuery(window.location.search);
-    if (parsed.tokens !== undefined) setTokens(parsed.tokens);
-    if (parsed.rate !== undefined) setUnitPrice(parsed.rate);
-  }, []);
+    if (initialValues?.tokens !== undefined) setTokens(initialValues.tokens);
+    if (initialValues?.rate !== undefined) setUnitPrice(initialValues.rate);
+    // initialValues 객체는 렌더마다 새로 만들어지므로 값만 의존성으로 본다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialValues?.tokens, initialValues?.rate]);
 
   /** 지금 값을 주소창에 반영해, 복사한 링크가 같은 계산을 열게 한다. */
   useEffect(() => {
