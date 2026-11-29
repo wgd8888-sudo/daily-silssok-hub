@@ -6,7 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://daily-silssok-hub.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://silssok.vercel.app";
 
 const siteName = "실속허브";
 const defaultTitle =

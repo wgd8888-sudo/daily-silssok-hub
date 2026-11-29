@@ -1,5 +1,7 @@
 # 실속허브 (daily-silssok-hub)
 
+**라이브 주소**: https://silssok.vercel.app (이전 주소 https://daily-silssok-hub.vercel.app 도 같은 배포를 가리킵니다)
+
 매일 갱신되는 **공공기관 퀴즈·설문 경품**, **생활 계산기 3종**, **AI 구독·API 요금 비교**, **정부·지자체 지원금 가이드**, **생필품 핫딜 체크리스트**를 한곳에 모은 Next.js 사이트입니다.
 
 - **비용 0원 구성**: Vercel Hobby(무료) + GitHub(무료). 유료 DB·외부 유료 API를 쓰지 않습니다.
