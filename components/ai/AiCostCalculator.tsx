@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -15,17 +15,22 @@ import {
 } from "recharts";
 import {
   Calculator,
+  Check,
   Coins,
   Gauge,
   Info,
+  Link2,
   TrendingDown,
   Wallet,
 } from "lucide-react";
 import type { AiPlan } from "@/lib/schemas";
 import {
+  AI_CALC_PRESETS,
   aiPlansData,
   approxMonthlyKrw,
+  buildAiCalcQuery,
   formatMonthlyPrice,
+  parseAiCalcQuery,
   planMonthlyKrw,
 } from "@/lib/ai";
 import {
@@ -43,6 +48,7 @@ import { ChartFrame } from "@/components/charts/ChartFrame";
 import { ChartTooltipBox } from "@/components/charts/ChartTooltip";
 import { ResultActions } from "@/components/ui/ResultActions";
 import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 
 export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
   const { theme } = useTheme();
@@ -55,6 +61,64 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
   const monthlyTokens = Math.max(0, toNumber(tokens));
   const usdPerMillion = Math.max(0, toNumber(unitPrice));
   const usdKrw = aiPlansData.fx.usdKrw;
+
+  /**
+   * `?tokens=20&rate=3` 으로 들어오면 그 값으로 시작한다.
+   * 마운트 이후에만 읽으므로 서버 HTML 과 하이드레이션이 어긋나지 않는다.
+   */
+  useEffect(() => {
+    const parsed = parseAiCalcQuery(window.location.search);
+    if (parsed.tokens !== undefined) setTokens(parsed.tokens);
+    if (parsed.rate !== undefined) setUnitPrice(parsed.rate);
+  }, []);
+
+  /** 지금 값을 주소창에 반영해, 복사한 링크가 같은 계산을 열게 한다. */
+  useEffect(() => {
+    if (!urlSyncReady.current) {
+      urlSyncReady.current = true;
+      return;
+    }
+    const query = buildAiCalcQuery({ tokens, rate: unitPrice });
+    const next = `${window.location.pathname}${query}${window.location.hash}`;
+    const current = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next !== current) {
+      window.history.replaceState(null, "", next);
+    }
+  }, [tokens, unitPrice]);
+
+  const [linkCopied, setLinkCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** 첫 마운트 직후에는 URL 을 덮어쓰지 않고, 사용자가 값을 바꿄 때만 반영한다. */
+  const urlSyncReady = useRef(false);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  async function copyShareLink() {
+    const url = `${window.location.origin}/ai${buildAiCalcQuery({
+      tokens,
+      rate: unitPrice,
+    })}#ai-calc`;
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = url;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      document.body.removeChild(area);
+    }
+    setLinkCopied(true);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setLinkCopied(false), 1800);
+  }
 
   const api = estimateApiCost({
     monthlyTokensMillions: monthlyTokens,
@@ -172,6 +236,40 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         {/* 입력 */}
         <div className="space-y-5 rounded-2xl border border-zinc-200/80 bg-zinc-50/50 p-4 dark:border-zinc-800 dark:bg-zinc-900/40 sm:p-5">
+          <div>
+            <p className="text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
+              사용량 프리셋
+            </p>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {AI_CALC_PRESETS.map((preset) => {
+                const active = monthlyTokens === preset.tokens;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => setTokens(String(preset.tokens))}
+                    aria-pressed={active}
+                    title={preset.description}
+                    className={cn(
+                      "rounded-xl border px-2.5 py-1.5 text-[11.5px] font-bold transition",
+                      active
+                        ? "border-brand-500 bg-brand-50 text-brand-700 shadow-sm dark:border-brand-400/60 dark:bg-brand-500/15 dark:text-brand-200"
+                        : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:text-white",
+                    )}
+                  >
+                    {preset.label}
+                    <span className="ml-1 text-[10px] font-semibold opacity-70">
+                      {preset.tokens}M
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-1.5 text-[10.5px] leading-relaxed text-zinc-400">
+              프리셋은 월 사용량만 바꾸고, API 단가·환율은 그대로 둡니다.
+            </p>
+          </div>
+
           <SliderField
             label="월 사용량"
             value={tokens}
@@ -260,12 +358,25 @@ export default function AiCostCalculator({ plans }: { plans: AiPlan[] }) {
                 </div>
               </dl>
 
-              <ResultActions
-                text={summary}
-                title="AI 구독 vs API 비용 비교"
-                variant="glass"
-                className="mt-4"
-              />
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <ResultActions
+                  text={summary}
+                  title="AI 구독 vs API 비용 비교"
+                  variant="glass"
+                />
+                <Button variant="glass" size="sm" onClick={copyShareLink}>
+                  {linkCopied ? (
+                    <Check className="h-4 w-4 text-brand-300" aria-hidden />
+                  ) : (
+                    <Link2 className="h-4 w-4" aria-hidden />
+                  )}
+                  {linkCopied ? "링크 복사됨" : "이 조건 링크 복사"}
+                </Button>
+              </div>
+              <p className="mt-2 text-[10.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                링크에는 지금 사용량·단가가 쿼리로 붙어, 받은 사람도 같은 계산을
+                바로 열습니다.
+              </p>
             </div>
           </div>
         </div>

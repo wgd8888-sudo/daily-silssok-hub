@@ -195,9 +195,21 @@ export const aiPlanSchema = z
     verifiedAt: isoDate,
     status: z.enum(["available", "ended"]),
     statusNote: z.string().trim().max(400).nullable(),
+    /** 제휴 링크. 제휴 승인 전에는 null 로 두고, 승인되면 URL 만 넣는다. */
+    affiliateUrl: httpsUrl.nullable().optional(),
+    /** 제휴 링크에 대가성 고지를 함께 붙여야 하는지 */
+    disclosureRequired: z.boolean().optional(),
   })
   .strict()
   .superRefine((plan, ctx) => {
+    if (plan.disclosureRequired && !plan.affiliateUrl) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["disclosureRequired"],
+        message:
+          "대가성 고지 대상이면 affiliateUrl 로 실제 링크를 함께 넣어야 합니다",
+      });
+    }
     if (plan.status === "ended" && !plan.statusNote) {
       ctx.addIssue({
         code: "custom",

@@ -21,12 +21,15 @@ import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
 import {
+  AI_CALC_PRESETS,
   AI_METHOD_NOTES,
   aiPlans,
   aiPlansData,
   formatMonthlyPrice,
+  hasAnyAffiliate,
   planMonthlyKrw,
 } from "@/lib/ai";
+import { siteUrl } from "@/app/layout";
 
 export const metadata: Metadata = {
   title: "AI 구독·API 요금 비교 — 구글·클로드·챗GPT·CLI 가성비",
@@ -42,6 +45,8 @@ export const metadata: Metadata = {
     "OpenCode Go",
     "GLM Coding Plan",
     "AI API 가격",
+    "AI 구독 vs API 계산기",
+    "토큰 비용 계산",
   ],
   alternates: { canonical: "/ai" },
   openGraph: {
@@ -129,11 +134,31 @@ export default function AiPage() {
     })),
   };
 
+  /** 계산기를 소프트웨어로 알리고, 예시 사용량 URL 을 함께 넘긴다. */
+  const calcJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "AI 구독 vs API 비용 계산기",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Web",
+    url: `${siteUrl}/ai?tokens=${AI_CALC_PRESETS[1].tokens}&rate=${aiPlansData.apiBaselineUsdPerMillionTokens}#ai-calc`,
+    description: `${aiPlans.length}개 AI 구독의 월 비용과 종량제 API 비용을 같은 사용량에서 비교해 손익분기를 계산합니다.`,
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "KRW" },
+    featureList: AI_CALC_PRESETS.map(
+      (preset) => `${preset.label} ${preset.tokens}백만 토큰 프리셋`,
+    ),
+  };
+
   return (
     <div className="space-y-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(calcJsonLd) }}
       />
 
       {/* 히어로 */}
@@ -161,7 +186,9 @@ export default function AiPage() {
             </Badge>
             <Badge tone="outline" className="bg-white/60 backdrop-blur dark:bg-white/5">
               <ShieldCheck className="h-3 w-3" aria-hidden />
-              제휴·추천 수수료 없음
+              {hasAnyAffiliate(aiPlans)
+                ? "제휴 링크에는 대가성 안내"
+                : "제휴·추천 수수료 없음"}
             </Badge>
           </div>
 
@@ -279,6 +306,37 @@ export default function AiPage() {
           plans={aiPlans.filter((plan) => plan.group === "bigtech")}
         />
       </div>
+
+      {/* 사용량 프리셋 바로가기 — 검색·공유용 정적 링크 */}
+      <nav
+        aria-label="AI 사용량 프리셋 바로가기"
+        className="rounded-3xl border border-zinc-200/80 bg-white p-5 shadow-[var(--shadow-card)] dark:border-zinc-800/80 dark:bg-zinc-900/50"
+      >
+        <p className="text-[13px] font-bold text-zinc-900 dark:text-white">
+          내 사용량이 비슷하다면, 이 링크로 바로 계산
+        </p>
+        <p className="mt-1 text-[12px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+          프리셋은 월 사용량만 채우고 단가는 기본 혼합 단가(${" "}
+          {aiPlansData.apiBaselineUsdPerMillionTokens}/100만 토큰)를 씁니다. 링크를
+          열면 그 조건 그대로 결과가 나옵니다.
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {AI_CALC_PRESETS.map((preset) => (
+            <li key={preset.id}>
+              <Link
+                href={`/ai?tokens=${preset.tokens}&rate=${aiPlansData.apiBaselineUsdPerMillionTokens}#ai-calc`}
+                className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-[12px] font-bold text-zinc-700 transition hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-brand-300"
+              >
+                {preset.label}
+                <span className="text-[10.5px] font-semibold text-zinc-400">
+                  {preset.tokens}M
+                </span>
+                <ArrowRight className="h-3 w-3" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {/* 기준과 출처 */}
       <section

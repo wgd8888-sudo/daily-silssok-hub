@@ -16,6 +16,10 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { PillTabs } from "@/components/ui/Tabs";
+import {
+  AffiliateBadge,
+  AffiliateDisclosure,
+} from "@/components/ai/AffiliateDisclosure";
 import { cn } from "@/lib/utils";
 import type { AiPlan } from "@/lib/schemas";
 import {
@@ -25,6 +29,7 @@ import {
   countPlansByUse,
   filterAiPlans,
   formatMonthlyPrice,
+  planCtaUrl,
   planMonthlyKrw,
   planUseLabels,
   sortAiPlans,
@@ -457,16 +462,25 @@ export default function AiPlansExplorer({ plans }: { plans: AiPlan[] }) {
                   {plan.verifiedAt} 확인
                 </p>
               </div>
-              <a
-                href={plan.officialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 text-[11.5px] font-bold text-zinc-700 transition hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-brand-300"
-              >
-                {plan.sourceLabel}
-                <ArrowUpRight className="h-3 w-3" aria-hidden />
-              </a>
+              <span className="inline-flex shrink-0 items-center gap-1.5">
+                <AffiliateBadge plan={plan} />
+                <a
+                  href={planCtaUrl(plan)}
+                  target="_blank"
+                  rel={
+                    planCtaUrl(plan) === plan.officialUrl
+                      ? "noopener noreferrer"
+                      : "sponsored noopener noreferrer"
+                  }
+                  className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-white px-2.5 py-1.5 text-[11.5px] font-bold text-zinc-700 transition hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-brand-300"
+                >
+                  {plan.sourceLabel}
+                  <ArrowUpRight className="h-3 w-3" aria-hidden />
+                </a>
+              </span>
             </div>
+
+            <AffiliateDisclosure plan={plan} className="mt-2" />
 
             {plan.statusNote ? (
               <p className="mt-3 rounded-xl border border-rose-200/70 bg-rose-50/70 px-2.5 py-2 text-[10.5px] leading-relaxed text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-300">

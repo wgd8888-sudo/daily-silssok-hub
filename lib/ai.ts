@@ -149,5 +149,155 @@ export const AI_METHOD_NOTES = [
   "한국 결제 화면이 원화이거나 부가세를 포함하면 그대로 적고, 달러 상품은 통화를 바꾸지 않았습니다.",
   "달러 상품의 원화 환산은 한국은행 매매기준율(2026-11-28, 1달러 1,336.5원)로 계산한 참고값이며 카드 수수료는 넣지 않았습니다.",
   "사용량 한도·프로모션은 제공자가 예고 없이 바꿀 수 있습니다. 결제 전 공식 페이지에서 다시 확인하세요.",
-  "이 사이트는 어떤 제공자와도 제휴 관계가 없으며, 링크로 수수료를 받지 않습니다.",
+  "현재 표시 중인 링크에는 제휴·추천 수수료가 없습니다. 제휴 링크가 생기면 해당 카드에 대가성 고지를 함께 표시합니다.",
 ] as const;
+
+/* ------------------------------------------------------------------ */
+/* 제휴·전환 슬롯                                                       */
+/* ------------------------------------------------------------------ */
+
+/**
+ * 제휴 링크 슬롯.
+ *
+ * 실제 링크(affiliateUrl)가 있고 대가성 고지(disclosureRequired)가 필요할 때만
+ * 열린다. 둘 중 하나라도 비어 있으면 null 이라 화면에는 아무것도 붙지 않는다.
+ */
+export type AffiliateSlot = {
+  url: string;
+  disclosureRequired: true;
+};
+
+export function affiliateSlot(plan: AiPlan): AffiliateSlot | null {
+  if (!plan.affiliateUrl) return null;
+  if (plan.disclosureRequired !== true) return null;
+  return { url: plan.affiliateUrl, disclosureRequired: true };
+}
+
+/** 카드의 요금제 버튼이 향할 곳. 제휴 슬롯이 열려 있으면 제휴 링크를 쓴다. */
+export function planCtaUrl(plan: AiPlan): string {
+  return affiliateSlot(plan)?.url ?? plan.officialUrl;
+}
+
+/** 한 플랜이라도 제휴 링크가 붙어 있는지 (안내 문구를 바꿀 때 쓴다) */
+export function hasAnyAffiliate(plans: AiPlan[]): boolean {
+  return plans.some((plan) => affiliateSlot(plan) !== null);
+}
+
+/* ------------------------------------------------------------------ */
+/* 구독 vs API 계산기 — 사용량 프리셋과 URL 공유                        */
+/* ------------------------------------------------------------------ */
+
+/** 계산기 입력 범위. 화면 슬라이더와 URL 검증이 같은 값을 쓴다. */
+export const AI_CALC_LIMITS = {
+  tokensMin: 0,
+  tokensMax: 300,
+  rateMin: 0,
+  rateMax: 15,
+} as const;
+
+export type AiCalcPreset = {
+  id: string;
+  label: string;
+  /** 월 사용량 (백만 토큰) */
+  tokens: number;
+  description: string;
+};
+
+/** 계산기 위에 놓는 대표 사용량 프리셋 */
+export const AI_CALC_PRESETS: readonly AiCalcPreset[] = [
+  {
+    id: "light",
+    label: "라이트 대화",
+    tokens: 5,
+    description: "하루 30분 안팎 채팅·요약",
+  },
+  {
+    id: "developer",
+    label: "일반 개발자",
+    tokens: 20,
+    description: "매일 코드·문서 작업",
+  },
+  {
+    id: "agent",
+    label: "헤비 코딩 에이전트",
+    tokens: 80,
+    description: "CLI 에이전트를 하루 종일",
+  },
+];
+
+export type AiCalcValues = { tokens: string; rate: string };
+
+/** 숫자 문자열을 범위 안으로 자르고 소수 자리만 남긴다. 잘못된 값은 null. */
+function clampNumber(
+  value: string | null | undefined,
+  min: number,
+  max: number,
+  decimals: number,
+): number | null {
+  if (value === null || value === undefined) return null;
+  const cleaned = value.replaceAll(",", "").trim();
+  if (cleaned === "") return null;
+  const parsed = Number(cleaned);
+  if (!Number.isFinite(parsed)) return null;
+  const clamped = Math.min(max, Math.max(min, parsed));
+  return Number(clamped.toFixed(decimals));
+}
+
+/**
+ * `?tokens=20&rate=3` 같은 쿼리를 계산기 입력값으로 바꾼다.
+ * 범위를 벗어난 값은 자르고, 읽을 수 없는 값은 버린다(기본값 유지).
+ */
+export function parseAiCalcQuery(
+  search: string,
+): Partial<AiCalcValues> {
+  const params = new URLSearchParams(
+    search.startsWith("?") ? search.slice(1) : search,
+  );
+  const result: Partial<AiCalcValues> = {};
+
+  const tokens = clampNumber(
+    params.get("tokens"),
+    AI_CALC_LIMITS.tokensMin,
+    AI_CALC_LIMITS.tokensMax,
+    1,
+  );
+  if (tokens !== null) result.tokens = String(tokens);
+
+  const rate = clampNumber(
+    params.get("rate"),
+    AI_CALC_LIMITS.rateMin,
+    AI_CALC_LIMITS.rateMax,
+    2,
+  );
+  if (rate !== null) result.rate = String(rate);
+
+  return result;
+}
+
+/**
+ * 계산기 입력값을 공유용 쿼리 문자열로 만든다.
+ * 둘 다 읽을 수 없으면 빈 문자열(=파라미터 없음)을 돌려준다.
+ */
+export function buildAiCalcQuery(values: {
+  tokens: string | number;
+  rate: string | number;
+}): string {
+  const parts: string[] = [];
+  const tokens = clampNumber(
+    String(values.tokens),
+    AI_CALC_LIMITS.tokensMin,
+    AI_CALC_LIMITS.tokensMax,
+    1,
+  );
+  if (tokens !== null) parts.push(`tokens=${tokens}`);
+
+  const rate = clampNumber(
+    String(values.rate),
+    AI_CALC_LIMITS.rateMin,
+    AI_CALC_LIMITS.rateMax,
+    2,
+  );
+  if (rate !== null) parts.push(`rate=${rate}`);
+
+  return parts.length > 0 ? `?${parts.join("&")}` : "";
+}

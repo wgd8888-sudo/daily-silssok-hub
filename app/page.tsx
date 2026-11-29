@@ -25,7 +25,13 @@ import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
 import { quizData, openQuizzes } from "@/lib/data";
 import { aiPlans, formatMonthlyPrice, planMonthlyKrw } from "@/lib/ai";
-import { daysUntil, formatKoreanDate, todayInKorea } from "@/lib/date";
+import {
+  dayLabel,
+  daysUntil,
+  formatKoreanDate,
+  todayInKorea,
+} from "@/lib/date";
+import { cn } from "@/lib/utils";
 
 export const revalidate = 1800;
 
@@ -83,12 +89,18 @@ const steps = [
 
 export default function HomePage() {
   const today = todayInKorea();
+  // 서버 렌더 시각을 그대로 내려 마감 타이머가 첫 화면부터 실제 값을 보여 주게 한다.
+  const serverNow = Date.now();
   const open = openQuizzes(quizData.items, today);
   const urgent = open.slice(0, 3);
   const closingThisWeek = open.filter(
     (item) => daysUntil(item.endDate, today) <= 7,
   ).length;
   const nearest = open[0] ?? null;
+  const nearestDday = nearest
+    ? dayLabel(daysUntil(nearest.endDate, today))
+    : null;
+  const dataUpdatedLabel = quizData.updatedAt.slice(5, 10).replace("-", ".");
 
   const aiAvailable = aiPlans.filter((plan) => plan.status === "available");
   const aiCheapest = aiAvailable.reduce((best, plan) =>
@@ -178,12 +190,14 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />
-                AI 요금제 {aiPlans.length}개 비교
+                AI 구독·API 요금 비교
               </div>
             </dl>
           </div>
 
           <HeroCountdown
+            today={today}
+            serverNow={serverNow}
             target={
               nearest
                 ? {
@@ -300,34 +314,41 @@ export default function HomePage() {
                 <Wallet className="h-3.5 w-3.5" aria-hidden />
                 오늘의 요약
               </div>
+              {/* 히어로와 겹치는 이벤트 건수·계산기 수 대신, 다른 화면에서만 보이는 값을 둔다. */}
               <dl className="relative mt-4 grid grid-cols-3 gap-2 text-center">
                 <div>
-                  <dd className="text-[22px] font-extrabold leading-none tabular-nums">
-                    {open.length}
+                  <dd
+                    className={cn(
+                      "text-[22px] font-extrabold leading-none tabular-nums",
+                      nearestDday?.tone === "urgent" && "text-rose-300",
+                    )}
+                  >
+                    {nearestDday?.text ?? "-"}
                   </dd>
                   <dt className="mt-1 text-[10.5px] font-medium text-zinc-400">
-                    진행중
-                  </dt>
-                </div>
-                <div>
-                  <dd className="text-[22px] font-extrabold leading-none tabular-nums text-rose-300">
-                    {closingThisWeek}
-                  </dd>
-                  <dt className="mt-1 text-[10.5px] font-medium text-zinc-400">
-                    7일 내 마감
+                    급한 마감
                   </dt>
                 </div>
                 <div>
                   <dd className="text-[22px] font-extrabold leading-none tabular-nums">
-                    3
+                    {aiPlans.length}
                   </dd>
                   <dt className="mt-1 text-[10.5px] font-medium text-zinc-400">
-                    계산기
+                    AI 요금제
+                  </dt>
+                </div>
+                <div>
+                  <dd className="text-[22px] font-extrabold leading-none tabular-nums">
+                    {dataUpdatedLabel}
+                  </dd>
+                  <dt className="mt-1 text-[10.5px] font-medium text-zinc-400">
+                    자료 갱신
                   </dt>
                 </div>
               </dl>
               <p className="relative mt-4 text-[11.5px] leading-relaxed text-zinc-400">
-                마감일이 지나면 자동으로 ‘마감’으로 바뀝니다.
+                자료는 30분마다 다시 확인하고, 마감일이 지나면 자동으로 ‘마감’으로
+                바뀝니다.
               </p>
             </div>
           </Reveal>

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T21:40:00+09:00",
+  "updatedAt": "2026-11-29T09:00:00+09:00",
   "verifiedAt": "2026-11-28",
   "note": "가격은 2026-11-28에 각 공식 요금 페이지에서 확인했습니다. 통화 표기를 그대로 적었고, 원화 환산이 필요한 달러 상품은 fx.usdKrw로만 환산합니다. 부가세 포함 여부는 각 플랜의 price.note에 적었습니다.",
   "fx": {
@@ -66,6 +66,8 @@
       "officialUrl": "https://one.google.com/about/google-ai-plans/",
       "sourceLabel": "Google One AI 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -118,6 +120,8 @@
       "officialUrl": "https://one.google.com/about/google-ai-plans/",
       "sourceLabel": "Google One AI 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -170,6 +174,8 @@
       "officialUrl": "https://one.google.com/about/google-ai-plans/",
       "sourceLabel": "Google One AI 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -227,6 +233,8 @@
       "officialUrl": "https://claude.com/pricing",
       "sourceLabel": "Claude 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -281,6 +289,8 @@
       "officialUrl": "https://claude.com/pricing",
       "sourceLabel": "Claude 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -335,6 +345,8 @@
       "officialUrl": "https://claude.com/pricing",
       "sourceLabel": "Claude 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -385,6 +397,8 @@
       "officialUrl": "https://chatgpt.com/pricing",
       "sourceLabel": "ChatGPT 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -438,6 +452,8 @@
       "officialUrl": "https://chatgpt.com/pricing",
       "sourceLabel": "ChatGPT 요금제·Pro 등급 안내",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -491,6 +507,8 @@
       "officialUrl": "https://chatgpt.com/pricing",
       "sourceLabel": "ChatGPT 요금제·Pro 등급 안내",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -545,6 +563,8 @@
       "officialUrl": "https://chatgpt.com/pricing",
       "sourceLabel": "ChatGPT 요금제·Pro 등급 안내",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -603,6 +623,8 @@
       "officialUrl": "https://opencode.ai/console/go",
       "sourceLabel": "OpenCode Go 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -661,6 +683,8 @@
       "officialUrl": "https://nano-gpt.com/pricing",
       "sourceLabel": "NanoGPT 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -714,6 +738,8 @@
       "officialUrl": "https://chutes.ai/pricing",
       "sourceLabel": "Chutes 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "ended",
       "statusNote": "chutes.ai/pricing 공지: 월 구독은 더 이상 판매하지 않으며 기존 구독은 결제 기간이 끝나면 갱신되지 않습니다."
     },
@@ -776,6 +802,8 @@
       "officialUrl": "https://z.ai/subscribe",
       "sourceLabel": "Z.AI GLM Coding Plan",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     },
@@ -827,6 +855,8 @@
       "officialUrl": "https://kiro.dev/pricing/",
       "sourceLabel": "Kiro 요금제",
       "verifiedAt": "2026-11-28",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
       "status": "available",
       "statusNote": null
     }

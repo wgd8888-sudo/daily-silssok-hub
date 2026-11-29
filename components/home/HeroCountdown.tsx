@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Flame, TimerReset } from "lucide-react";
-import { formatKoreanDate } from "@/lib/date";
+import { dayLabel, daysUntil, formatKoreanDate } from "@/lib/date";
 import { cn } from "@/lib/utils";
 
 type CountdownTarget = {
@@ -13,9 +13,18 @@ type CountdownTarget = {
   link: string;
 };
 
-function remainingTo(endDate: string) {
+type Remaining = {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  expired: boolean;
+};
+
+/** endDate 23:59:59(KST) 까지 남은 시간. now 는 epoch(ms). */
+export function remainingTo(endDate: string, now: number): Remaining {
   const target = Date.parse(`${endDate}T23:59:59+09:00`);
-  const diff = Math.max(0, target - Date.now());
+  const diff = Math.max(0, target - now);
   const totalSeconds = Math.floor(diff / 1000);
   return {
     days: Math.floor(totalSeconds / 86400),
@@ -28,18 +37,31 @@ function remainingTo(endDate: string) {
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
+const ddayTone: Record<ReturnType<typeof dayLabel>["tone"], string> = {
+  urgent: "bg-rose-500/10 text-rose-600 ring-rose-500/20 dark:text-rose-300",
+  soon: "bg-amber-400/10 text-amber-700 ring-amber-400/25 dark:text-amber-300",
+  normal:
+    "bg-zinc-100 text-zinc-600 ring-zinc-200/80 dark:bg-zinc-800/80 dark:text-zinc-300 dark:ring-zinc-700/60",
+  closed:
+    "bg-zinc-100 text-zinc-500 ring-zinc-200/80 dark:bg-zinc-800/80 dark:text-zinc-400 dark:ring-zinc-700/60",
+};
+
 export default function HeroCountdown({
   target,
+  today,
+  serverNow,
 }: {
   target: CountdownTarget | null;
+  /** 서버에서 계산한 한국 기준 오늘 날짜 (하이드레이션 불일치 방지) */
+  today: string;
+  /** 서버 렌더 시각의 epoch(ms). 첫 화면부터 실제 남은 시간을 보여 준다. */
+  serverNow: number;
 }) {
-  const [time, setTime] = React.useState<ReturnType<typeof remainingTo> | null>(
-    null,
-  );
+  const [now, setNow] = React.useState(serverNow);
 
   React.useEffect(() => {
     if (!target) return;
-    const tick = () => setTime(remainingTo(target.endDate));
+    const tick = () => setNow(Date.now());
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
@@ -56,12 +78,15 @@ export default function HeroCountdown({
     );
   }
 
-  const days = time?.days ?? 0;
+  // SSR 시점에도 serverNow 로 계산한 실제 시간이 들어가므로 `--` 가 깜빡이지 않는다.
+  const time = remainingTo(target.endDate, now);
+  const dday = dayLabel(daysUntil(target.endDate, today));
+  const days = time.days;
   const blocks = [
-    { label: "일", value: time ? String(days) : "--" },
-    { label: "시간", value: time ? pad(time.hours) : "--" },
-    { label: "분", value: time ? pad(time.minutes) : "--" },
-    { label: "초", value: time ? pad(time.seconds) : "--" },
+    { label: "일", value: String(days) },
+    { label: "시간", value: pad(time.hours) },
+    { label: "분", value: pad(time.minutes) },
+    { label: "초", value: pad(time.seconds) },
   ];
 
   return (
@@ -77,9 +102,19 @@ export default function HeroCountdown({
         </span>
       </div>
 
-      <p className="mt-4 text-[11.5px] font-semibold text-zinc-500 dark:text-zinc-400">
-        {target.host}
-      </p>
+      <div className="mt-4 flex items-center justify-between gap-2">
+        <p className="text-[11.5px] font-semibold text-zinc-500 dark:text-zinc-400">
+          {target.host}
+        </p>
+        <span
+          className={cn(
+            "inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-extrabold tabular-nums ring-1 ring-inset",
+            ddayTone[dday.tone],
+          )}
+        >
+          {dday.text}
+        </span>
+      </div>
       <h2 className="mt-1 text-[15.5px] font-bold leading-snug text-zinc-900 dark:text-white">
         {target.title}
       </h2>

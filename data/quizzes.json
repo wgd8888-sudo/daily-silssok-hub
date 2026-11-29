@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T09:00:00+09:00",
+  "updatedAt": "2026-11-29T09:00:00+09:00",
   "note": "이 파일만 갱신하면 /quiz 페이지가 그대로 반영됩니다. 마감일(endDate)이 지난 항목은 자동으로 '마감'으로 표시됩니다.",
   "items": [
     {
@@ -138,6 +138,60 @@
       "linkLabel": "공식 공지 보기",
       "sourceLink": "https://www.goodprice.go.kr/cmnt/boardInfo.do?bbsId=BBSCTT_00101&bbscttSn=68",
       "tags": ["설문", "모바일 상품권", "중앙부처", "마감 여유"]
+    },
+    {
+      "id": "airkorea-dust-season-quiz-2026",
+      "title": "제8차 미세먼지 계절관리제 QUIZ EVENT",
+      "host": "기후에너지환경부",
+      "hostType": "중앙부처",
+      "category": "퀴즈",
+      "prize": "네이버페이 포인트 5,000원",
+      "prizeType": "네이버페이",
+      "prizeAmount": 5000,
+      "winners": 30,
+      "entryType": "영상 시청 + 유튜브 댓글",
+      "estimatedMinutes": 5,
+      "startDate": "2026-11-23",
+      "endDate": "2026-12-06",
+      "announceDate": "2026-12-11",
+      "eligibility": "누구나 (기후에너지환경부 유튜브 영상 댓글로 참여)",
+      "summary": "겨울철 미세먼지 저감 대책을 알리는 광고영상을 보고 빈칸 퀴즈의 정답과 응원 메시지를 영상 댓글로 남기는 이벤트입니다. 추첨으로 30명에게 네이버페이 포인트 5,000원을 줍니다.",
+      "howTo": [
+        "미세먼지 종합포털 공지에 연결된 기후에너지환경부 유튜브 영상을 시청합니다.",
+        "영상 속 빈칸 퀴즈의 정답을 확인합니다.",
+        "영상 댓글에 퀴즈 정답과 맑은 하늘을 위한 응원 메시지를 남깁니다."
+      ],
+      "link": "https://www.airkorea.or.kr/portal/web/board/10/7391/?pMENU_NO=165",
+      "linkLabel": "공식 공지 보기",
+      "sourceLink": "https://www.airkorea.or.kr/portal/web/board/10/7391/?pMENU_NO=165",
+      "tags": ["퀴즈", "네이버페이", "중앙부처", "유튜브 댓글"]
+    },
+    {
+      "id": "gyeonggi-newsletter-hot-quiz-2026",
+      "title": "나의 경기도 핫 구독자 현상 수배 퀴즈",
+      "host": "경기도",
+      "hostType": "지자체",
+      "category": "퀴즈",
+      "prize": "네이버페이 포인트 5,000원",
+      "prizeType": "네이버페이",
+      "prizeAmount": 5000,
+      "winners": 200,
+      "entryType": "주간 초성 퀴즈 (네이버폼 제출)",
+      "estimatedMinutes": 7,
+      "startDate": "2026-11-24",
+      "endDate": "2026-12-21",
+      "announceDate": "2026-12-30",
+      "eligibility": "‘나의 경기도 핫’ 뉴스레터 구독자 누구나",
+      "summary": "뉴스레터 웹진 본문에서 색이 다른 글자를 모아 초성 암호를 풀고 네이버폼으로 제출하는 4주 퀴즈입니다. 매주 50명씩 총 200명에게 네이버페이 포인트 5,000원을 줍니다.",
+      "howTo": [
+        "‘나의 경기도 핫’ 뉴스레터를 구독합니다.",
+        "지난 호 웹진 본문에서 반짝이는 글자를 모읍니다.",
+        "모은 글자로 초성 암호를 풀어 네이버폼으로 정답을 제출합니다."
+      ],
+      "link": "https://www.gg.go.kr/cont/myggd_hot/user/event26.do",
+      "linkLabel": "이벤트 안내 보기",
+      "sourceLink": "https://www.gg.go.kr/cont/myggd_hot/user/event26.do",
+      "tags": ["퀴즈", "네이버페이", "경기도", "매주 추첨"]
     }
   ]
 }
