@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import {
+  PICKLE_HOME_URL,
+  PICKLE_INVITE_LINKS,
+  PICKLE_TIPS,
+} from "./pickle";
+
+/**
+ * 피클 소개 카드의 초대 링크 가드레일.
+ *
+ * 링크는 외부로 나가는 유일한 버튼이라, 도메인이 바뀌거나 하나가 빠지면
+ * 방문자가 빈 화면을 만난다. 화면을 고칠 때 여기서 먼저 막는다.
+ */
+describe("피클 초대 링크", () => {
+  it("두 개의 링크를 모두 갖고 있다", () => {
+    expect(PICKLE_INVITE_LINKS).toHaveLength(2);
+  });
+
+  it("https 로 시작하는 pickle.com 초대 주소다", () => {
+    for (const link of PICKLE_INVITE_LINKS) {
+      const url = new URL(link.url);
+      expect(url.protocol).toBe("https:");
+      expect(url.hostname).toBe("pickle.com");
+      expect(url.pathname.startsWith("/i/")).toBe(true);
+    }
+  });
+
+  it("링크 주소와 id 가 서로 겹치지 않는다", () => {
+    const urls = new Set(PICKLE_INVITE_LINKS.map((link) => link.url));
+    const ids = new Set(PICKLE_INVITE_LINKS.map((link) => link.id));
+    expect(urls.size).toBe(PICKLE_INVITE_LINKS.length);
+    expect(ids.size).toBe(PICKLE_INVITE_LINKS.length);
+  });
+
+  it("홈 주소도 https 다", () => {
+    expect(new URL(PICKLE_HOME_URL).protocol).toBe("https:");
+  });
+
+  it("활용 팁은 제목과 설명을 함께 갖는다", () => {
+    expect(PICKLE_TIPS.length).toBeGreaterThanOrEqual(3);
+    for (const tip of PICKLE_TIPS) {
+      expect(tip.title.trim().length).toBeGreaterThan(0);
+      expect(tip.body.trim().length).toBeGreaterThan(0);
+    }
+  });
+});

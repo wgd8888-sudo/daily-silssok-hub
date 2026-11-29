@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import AiPlansExplorer from "@/components/ai/AiPlansExplorer";
 import AiCostCalculator from "@/components/ai/AiCostCalculator";
+import { PickleInviteSection } from "@/components/ai/PickleInviteSection";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
@@ -48,6 +49,9 @@ export const metadata: Metadata = {
     "AI API 가격",
     "AI 구독 vs API 계산기",
     "토큰 비용 계산",
+    "피클 초대 링크",
+    "무료 AI 개인 비서",
+    "Pickle 초대",
   ],
   alternates: { canonical: "/ai" },
   openGraph: {
@@ -245,6 +249,17 @@ export default async function AiPage({
               <Coins className="h-4 w-4" aria-hidden />
               구독 vs API 계산
             </Link>
+            <Link
+              href="#pickle"
+              className={buttonClass({
+                variant: "outline",
+                size: "lg",
+                className: "bg-white/70 backdrop-blur dark:bg-white/5",
+              })}
+            >
+              <Sparkles className="h-4 w-4" aria-hidden />
+              무료 AI 비서 피클
+            </Link>
           </div>
 
           <dl className="mt-8 grid max-w-2xl grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -275,6 +290,9 @@ export default async function AiPage({
           </dl>
         </div>
       </section>
+
+      {/* 무료 AI 개인 비서 피클 — 구독료를 쓰지 않는 선택지 */}
+      <PickleInviteSection />
 
       {/* 빠른 선택 가이드 */}
       <section aria-labelledby="quick-title" className="space-y-4">

@@ -20,6 +20,7 @@ import {
 import QuizCard from "@/components/QuizCard";
 import HeroCountdown from "@/components/home/HeroCountdown";
 import { BentoCard } from "@/components/home/BentoCard";
+import { PickleInviteBanner } from "@/components/ai/PickleInviteSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
@@ -445,6 +446,9 @@ export default function HomePage() {
           </dl>
         </div>
       </section>
+
+      {/* 무료 AI 개인 비서 피클 추천 */}
+      <PickleInviteBanner />
 
       {/* 마감 임박 이벤트 */}
       <section aria-labelledby="urgent-title" className="space-y-4">
