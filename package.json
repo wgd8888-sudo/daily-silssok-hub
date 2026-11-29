@@ -13,6 +13,7 @@
     "verify": "vitest run && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-data.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^14.14.0",
     "lucide-react": "^1.83.0",
