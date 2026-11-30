@@ -32,6 +32,7 @@ import {
   planMonthlyKrw,
 } from "@/lib/ai";
 import { siteUrl } from "@/app/layout";
+import { faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "AI 구독·API 요금 비교 — 구글·클로드·챗GPT·CLI 가성비",
@@ -148,15 +149,7 @@ export default async function AiPage({
     ).entries(),
   );
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.q,
-      acceptedAnswer: { "@type": "Answer", text: faq.a },
-    })),
-  };
+  const faqJsonLd = faqPageJsonLd(faqs);
 
   /** 계산기를 소프트웨어로 알리고, 예시 사용량 URL 을 함께 넘긴다. */
   const calcJsonLd = {

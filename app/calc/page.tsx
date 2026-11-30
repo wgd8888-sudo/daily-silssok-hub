@@ -5,6 +5,7 @@ import SavingsCalculator from "@/components/calculators/SavingsCalculator";
 import SalaryCalculator from "@/components/calculators/SalaryCalculator";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
+import { faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "생활 계산기 3종 — 단위가격·예적금·연봉 실수령액",
@@ -79,8 +80,15 @@ const accentBox = {
 };
 
 export default function CalcPage() {
+  // 화면 아래 FAQ 섹션과 같은 문답으로 FAQ 리치 결과용 구조화 데이터를 만든다.
+  const faqJsonLd = faqPageJsonLd(faqs);
+
   return (
     <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <header className="relative overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white p-6 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:p-8">
         <div aria-hidden className="mesh absolute inset-0 opacity-70" />
         <div className="relative max-w-3xl">
