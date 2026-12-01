@@ -7,6 +7,7 @@ import {
   Calculator,
   Gift,
   Landmark,
+  Printer,
   Sparkles,
   Tag,
   Wallet,
@@ -21,6 +22,7 @@ const nav = [
   { href: "/ai", label: "AI 요금제", shortLabel: "AI", Icon: Sparkles },
   { href: "/benefits", label: "지원금 가이드", shortLabel: "지원금", Icon: Landmark },
   { href: "/deals", label: "핫딜 큐레이션", shortLabel: "핫딜", Icon: Tag },
+  { href: "/3d", label: "3D 도안", shortLabel: "3D", Icon: Printer },
 ];
 
 export default function SiteHeader() {

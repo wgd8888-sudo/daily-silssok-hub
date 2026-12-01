@@ -134,6 +134,24 @@
         "featured": true
       },
       {
+        "id": "three-d-tray",
+        "category": "생활/생필품",
+        "title": "정수기 물받이 3D 도안 무료 출력",
+        "hook": "받침이 깨졌거나 물자국이 싫을 때, 무료 도안을 받아 1개만 출력하면 2~5천원대입니다. 출력 대행 주문 방법과 사이즈 재는 법을 정리했어요.",
+        "emoji": "🖨️",
+        "tags": [
+          "무료 도안",
+          "1개부터"
+        ],
+        "criteria": null,
+        "price": null,
+        "store": "실속허브",
+        "searchQuery": null,
+        "href": "/3d",
+        "partnerUrl": null,
+        "featured": false
+      },
+      {
         "id": "water-2l-24",
         "category": "식품/건강",
         "title": "생수 2L 24병",

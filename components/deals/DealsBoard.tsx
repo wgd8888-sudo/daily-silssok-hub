@@ -2,7 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Info, Search, SlidersHorizontal, X } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Info,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
 import DealCard from "@/components/deals/DealCard";
 import {
   countByCategory,
@@ -22,11 +29,19 @@ import { cn } from "@/lib/utils";
 /**
  * /deals 의 필터·검색·정렬 보드.
  *
- * 목록이 11개 안팎이라 필터는 전부 브라우저에서 돌린다(서버 왕복 없음).
+ * 목록이 13개 안팎이라 필터는 전부 브라우저에서 돌린다(서버 왕복 없음).
  * 클릭 수만 `/api/stats/clicks` 에서 한 번 받아 '인기순'과 카드의 화재 배지에
  * 쓴다. 집계 저장소가 없거나 실패해도 화면은 그대로 동작하고, 인기순은
  * 추천순과 같은 순서가 된다.
+ *
+ * 스크롤을 줄이기 위해 **처음에는 6장만** 보여 주고, 나머지는 `더보기` 로
+ * 펼친다. 카테고리·검색어·정렬을 바꾸면 다시 6장으로 접힌다(필터를 바꿨는데
+ * 이전에 펼친 상태가 남아 있으면 결과가 3개뿐인데도 길게 느껴진다).
  */
+
+/** 처음 보여 주는 카드 수 — 데스크톱 2줄, 모바일은 화면 두 장 남짓 */
+const INITIAL_VISIBLE = 6;
+
 export default function DealsBoard({
   items,
   disclosure,
@@ -43,6 +58,7 @@ export default function DealsBoard({
   );
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<DealSort>("추천순");
+  const [limit, setLimit] = useState(INITIAL_VISIBLE);
   const [counts, setCounts] = useState<DealClickCounts>({});
   const reduceMotion = useReducedMotion();
 
@@ -76,39 +92,51 @@ export default function DealsBoard({
     () => sortDeals(filterDeals(items, { category, query }), sort, counts),
     [items, category, query, sort, counts],
   );
+  const shown = visible.slice(0, limit);
+  const hiddenCount = Math.max(visible.length - shown.length, 0);
   const hasPriceData = items.some((item) => item.price !== null);
   const filtering = category !== DEAL_ALL_CATEGORY || query.trim().length > 0;
 
+  function changeCategory(next: DealCategoryFilter) {
+    setCategory(next);
+    setLimit(INITIAL_VISIBLE);
+  }
+
+  function changeQuery(next: string) {
+    setQuery(next);
+    setLimit(INITIAL_VISIBLE);
+  }
+
   return (
-    <section aria-labelledby="curation-title" className="space-y-4">
+    <section aria-labelledby="curation-title" className="space-y-3">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <h2
             id="curation-title"
-            className="text-[17px] font-extrabold tracking-tight text-zinc-900 dark:text-white"
+            className="text-[15px] font-extrabold tracking-tight text-zinc-900 dark:text-white"
           >
             오늘의 딜 큐레이션
           </h2>
-          <p className="mt-1 text-[12px] text-zinc-500 dark:text-zinc-400">
-            {updatedAt.replaceAll("-", ".")} 기준 · 카드의 기준가보다 싸면 사고,
-            아니면 넘기세요.
+          <p className="mt-0.5 text-[11.5px] text-zinc-500 dark:text-zinc-400">
+            {updatedAt.replaceAll("-", ".")} 기준 · 기준가보다 싸면 사고, 아니면
+            넘기세요.
           </p>
         </div>
         <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-bold tabular-nums text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-          {visible.length} / {items.length}
+          {visible.length}개
         </span>
       </div>
 
-      {/* 대가성 고지 — 카드가 시작되기 전에 항상 보이게 둔다. */}
+      {/* 대가성 고지 — 카드가 시작되기 전에 컴팩트하게 한 줄로 둔다. */}
       <p
         role="note"
-        className="flex gap-2 rounded-2xl border border-amber-300/70 bg-amber-50/80 px-3 py-2.5 text-[11px] leading-relaxed text-amber-900 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-200"
+        className="flex items-start gap-1.5 rounded-xl border border-amber-300/70 bg-amber-50/80 px-2.5 py-1.5 text-[10.5px] leading-snug text-amber-900 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-200"
       >
-        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+        <Info className="mt-px h-3 w-3 shrink-0" aria-hidden />
         <span>{disclosure}</span>
       </p>
 
-      <div className="space-y-2.5 md:sticky md:top-16 md:z-30 md:-mx-1 md:rounded-2xl md:bg-zinc-50 md:px-1 md:py-2 dark:md:bg-zinc-950">
+      <div className="space-y-2 md:sticky md:top-16 md:z-30 md:-mx-1 md:rounded-2xl md:bg-zinc-50 md:px-1 md:py-2 dark:md:bg-zinc-950">
         <div
           role="group"
           aria-label="카테고리 필터"
@@ -121,7 +149,7 @@ export default function DealsBoard({
                 key={option}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setCategory(option)}
+                onClick={() => changeCategory(option)}
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-bold transition-colors",
                   active
@@ -160,14 +188,14 @@ export default function DealsBoard({
               inputMode="search"
               autoComplete="off"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => changeQuery(event.target.value)}
               placeholder="화장지, 생수, 무료 같은 단어로 찾기"
               className="field h-10 pl-9 pr-8 text-[12.5px] font-semibold"
             />
             {query ? (
               <button
                 type="button"
-                onClick={() => setQuery("")}
+                onClick={() => changeQuery("")}
                 aria-label="검색어 지우기"
                 className="absolute right-2 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800"
               >
@@ -187,7 +215,10 @@ export default function DealsBoard({
             <select
               id="deal-sort"
               value={sort}
-              onChange={(event) => setSort(event.target.value as DealSort)}
+              onChange={(event) => {
+                setSort(event.target.value as DealSort);
+                setLimit(INITIAL_VISIBLE);
+              }}
               className="field h-10 appearance-none pl-8 pr-7 text-[12.5px] font-bold"
             >
               {DEAL_SORTS.map((option) => (
@@ -212,7 +243,7 @@ export default function DealsBoard({
       ) : null}
 
       <p aria-live="polite" className="sr-only">
-        {visible.length}개 딜이 표시됩니다.
+        {visible.length}개 딜 중 {shown.length}개가 표시됩니다.
       </p>
 
       {visible.length === 0 ? (
@@ -226,8 +257,8 @@ export default function DealsBoard({
           <button
             type="button"
             onClick={() => {
-              setCategory(DEAL_ALL_CATEGORY);
-              setQuery("");
+              changeCategory(DEAL_ALL_CATEGORY);
+              changeQuery("");
             }}
             className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-zinc-900 px-3.5 py-2 text-[12.5px] font-bold text-white dark:bg-white dark:text-zinc-900"
           >
@@ -235,26 +266,55 @@ export default function DealsBoard({
           </button>
         </div>
       ) : (
-        <motion.ul layout className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((deal) => (
-              <motion.li
-                key={deal.id}
-                layout={!reduceMotion}
-                initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full"
-              >
-                <DealCard
-                  deal={deal}
-                  clicks={counts[dealClickSlug(deal.id)] ?? 0}
-                />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
+        <>
+          <motion.ul layout className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {shown.map((deal) => (
+                <motion.li
+                  key={deal.id}
+                  layout={!reduceMotion}
+                  initial={
+                    reduceMotion ? false : { opacity: 0, y: 10, scale: 0.98 }
+                  }
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full"
+                >
+                  <DealCard
+                    deal={deal}
+                    clicks={counts[dealClickSlug(deal.id)] ?? 0}
+                  />
+                </motion.li>
+              ))}
+            </AnimatePresence>
+          </motion.ul>
+
+          {/* 더보기 / 접기 — 6장을 넘는 카드는 여기서 한 번에 펼친다. */}
+          {hiddenCount > 0 || limit > INITIAL_VISIBLE ? (
+            <div className="flex justify-center pt-1">
+              {hiddenCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setLimit(visible.length)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-[12.5px] font-bold text-zinc-700 shadow-sm transition hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+                >
+                  딜 {hiddenCount}개 더보기
+                  <ChevronDown className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setLimit(INITIAL_VISIBLE)}
+                  className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-[12.5px] font-bold text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+                >
+                  접기
+                  <ChevronUp className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              )}
+            </div>
+          ) : null}
+        </>
       )}
 
       {filtering ? (
