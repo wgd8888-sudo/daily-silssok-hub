@@ -472,16 +472,17 @@ export function minimumWageForDate(dateIso: string): MinimumWage | null {
   );
 }
 
-/** 오늘(한국 시간)에 적용되는 최저임금 시급. 고시가 없으면 가장 최근 값. */
-function defaultMinimumWageHourly(): number {
+/** 오늘(한국 시간)에 적용되는 최저임금. 아직 고시 이전이면 null. */
+export function currentMinimumWage(): MinimumWage | null {
   const todayIso = new Date(Date.now() + 9 * 60 * 60 * 1000)
     .toISOString()
     .slice(0, 10);
-  return (
-    minimumWageForDate(todayIso)?.hourly ??
-    MINIMUM_WAGES[0]?.hourly ??
-    0
-  );
+  return minimumWageForDate(todayIso);
+}
+
+/** 오늘(한국 시간)에 적용되는 최저임금 시급. 고시가 없으면 가장 최근 값. */
+function defaultMinimumWageHourly(): number {
+  return currentMinimumWage()?.hourly ?? MINIMUM_WAGES[0]?.hourly ?? 0;
 }
 
 export type PartTimeInput = {

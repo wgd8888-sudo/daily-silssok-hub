@@ -13,6 +13,7 @@ import { toNumber, won } from "@/lib/format";
 import {
   calcPartTimePay,
   calcSalary,
+  currentMinimumWage,
   MINIMUM_WAGES,
   WEEKS_PER_MONTH,
 } from "@/lib/calculators";
@@ -25,10 +26,16 @@ import { ResultActions } from "@/components/ui/ResultActions";
 type Year = `${number}`;
 type PayView = "gross" | "net";
 
-const yearOptions = MINIMUM_WAGES.map((wage) => ({
-  value: String(wage.year) as Year,
-  label: `${wage.year}년`,
-}));
+/** 오래된 연도부터 보여 준다(2026 → 2027). */
+const yearOptions = [...MINIMUM_WAGES]
+  .sort((a, b) => a.year - b.year)
+  .map((wage) => ({
+    value: String(wage.year) as Year,
+    label: `${wage.year}년`,
+  }));
+
+/** 처음 열었을 때는 오늘 기준으로 적용되는 연도를 고른다(2026-12 이면 2026년). */
+const initialWage = currentMinimumWage() ?? MINIMUM_WAGES[0];
 
 const viewOptions: { value: PayView; label: string }[] = [
   { value: "gross", label: "세전" },
@@ -43,8 +50,8 @@ const viewOptions: { value: PayView; label: string }[] = [
  * 넘는지까지 한 화면에서 보여 준다. 모든 계산은 브라우저 안에서만 한다.
  */
 export default function PartTimePayCalculator() {
-  const [year, setYear] = useState<Year>(String(MINIMUM_WAGES[0].year) as Year);
-  const [hourly, setHourly] = useState(String(MINIMUM_WAGES[0].hourly));
+  const [year, setYear] = useState<Year>(String(initialWage.year) as Year);
+  const [hourly, setHourly] = useState(String(initialWage.hourly));
   const [weeklyHours, setWeeklyHours] = useState("20");
   const [overtime, setOvertime] = useState("0");
   const [view, setView] = useState<PayView>("gross");

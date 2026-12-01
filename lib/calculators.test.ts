@@ -6,6 +6,7 @@ import {
   calcSavings,
   comparePlanVsApi,
   compareUnitPrices,
+  currentMinimumWage,
   earnedIncomeDeduction,
   earnedIncomeTaxCredit,
   estimateApiCost,
@@ -456,6 +457,13 @@ describe("연도별 최저임금", () => {
   it("연도가 바뀌는 날에 새 고시가 적용된다", () => {
     expect(minimumWageForDate("2026-12-31")?.year).toBe(2026);
     expect(minimumWageForDate("2027-01-01")?.year).toBe(2027);
+  });
+
+  it("오늘 기준 최저임금은 날짜 기준 함수와 같은 값을 준다", () => {
+    const today = new Date(Date.now() + 9 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+    expect(currentMinimumWage()).toEqual(minimumWageForDate(today));
   });
 
   it("고시보다 이전 날짜이거나 형식이 틀리면 null", () => {
