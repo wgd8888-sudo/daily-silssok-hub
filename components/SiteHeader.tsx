@@ -20,7 +20,7 @@ const nav = [
   { href: "/calc", label: "생활 계산기", shortLabel: "계산기", Icon: Calculator },
   { href: "/ai", label: "AI 요금제", shortLabel: "AI", Icon: Sparkles },
   { href: "/benefits", label: "지원금 가이드", shortLabel: "지원금", Icon: Landmark },
-  { href: "/deals", label: "핫딜 체크리스트", shortLabel: "핫딜", Icon: Tag },
+  { href: "/deals", label: "핫딜 큐레이션", shortLabel: "핫딜", Icon: Tag },
 ];
 
 export default function SiteHeader() {

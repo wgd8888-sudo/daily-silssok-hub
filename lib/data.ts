@@ -2,6 +2,7 @@ import quizzesRaw from "@/data/quizzes.json";
 import benefitsRaw from "@/data/benefits.json";
 import dealsRaw from "@/data/deals.json";
 import { daysUntil } from "@/lib/date";
+import type { CuratedDeal } from "@/lib/deals";
 
 export type PrizeType = "네이버페이" | "모바일 상품권" | "커피·기프티콘" | string;
 
@@ -59,6 +60,13 @@ export const benefitsData = benefitsRaw as { updatedAt: string; items: BenefitIt
 export const dealsData = dealsRaw as {
   updatedAt: string;
   intro: string;
+  curated: {
+    updatedAt: string;
+    note?: string;
+    /** 제휴 카드 영역의 대가성 문구 — 화면에서 그대로 보여 준다. */
+    disclosure: string;
+    items: CuratedDeal[];
+  };
   groups: DealChecklistGroup[];
   examples: { label: string; price: number; amount: number; unit: string }[];
 };

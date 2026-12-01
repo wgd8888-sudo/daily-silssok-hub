@@ -6,7 +6,7 @@ const links = [
   { href: "/calc", label: "생활 계산기 4종" },
   { href: "/ai", label: "AI 구독·API 비교" },
   { href: "/benefits", label: "지원금 가이드" },
-  { href: "/deals", label: "핫딜 체크리스트" },
+  { href: "/deals", label: "핫딜 큐레이션" },
 ];
 
 const siteLinks = [

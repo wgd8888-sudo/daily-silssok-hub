@@ -15,7 +15,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
-import { aiPlanFileSchema, quizFileSchema } from "../lib/schemas.ts";
+import { aiPlanFileSchema, quizFileSchema, dealFileSchema } from "../lib/schemas.ts";
+import { dealTargetUrl } from "../lib/deals.ts";
 
 const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const DATA_DIR = join(ROOT, "data");
@@ -112,7 +113,13 @@ function checkUrlFormat(relativePath: string, value: unknown) {
       fail(`${relativePath} ${path}: IP 주소 링크는 공식 출처로 쓸 수 없습니다`);
     }
     const host = parsed.hostname.replace(/^www\./, "");
-    if (FORBIDDEN_HOSTS.some((bad) => host === bad || host.endsWith(`.${bad}`))) {
+    // 제휴 링크(partnerUrl·affiliateUrl)는 단축 도메인을 쓰는 것이 정상이라
+    // 공식 출처 검사에서만 빼고, https 형식은 그대로 확인한다.
+    const isPartnerSlot = /(?:^|\.)(?:partnerUrl|affiliateUrl)$/.test(path);
+    if (
+      !isPartnerSlot &&
+      FORBIDDEN_HOSTS.some((bad) => host === bad || host.endsWith(`.${bad}`))
+    ) {
       fail(`${relativePath} ${path}: 단축·제휴 링크는 공식 출처가 아닙니다 (${host})`);
     }
   }
@@ -249,6 +256,43 @@ if (!aiFile) {
     for (const plan of data.plans) {
       checkFreshness(`data/ai-plans.json ${plan.id}`, plan.verifiedAt);
     }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+
+const dealsFile = parsed.get("data/deals.json");
+if (!dealsFile) {
+  fail("data/deals.json 이 없습니다");
+} else {
+  const data = validateWith(dealFileSchema, dealsFile, "data/deals.json");
+  if (data) {
+    notes.push(
+      `data/deals.json: 큐레이션 카드 ${data.curated.items.length}건 통과`,
+    );
+    checkFreshness("data/deals.json(파일)", data.updatedAt);
+    checkFreshness("data/deals.json(큐레이션)", data.curated.updatedAt);
+
+    let withPartner = 0;
+    let fallbackSearch = 0;
+    let internal = 0;
+    let priced = 0;
+    for (const item of data.curated.items) {
+      // 카드가 향할 주소가 하나도 없으면 방문자는 빈 버튼을 만난다.
+      if (!dealTargetUrl(item, "https://silssok.vercel.app")) {
+        fail(`data/deals.json ${item.id}: 연결할 주소가 없습니다`);
+      }
+      if (item.partnerUrl) withPartner += 1;
+      else if (item.href) internal += 1;
+      else fallbackSearch += 1;
+      if (item.price) {
+        priced += 1;
+        checkFreshness(`data/deals.json ${item.id} 가격`, item.price.checkedAt);
+      }
+    }
+    notes.push(
+      `data/deals.json: 제휴 링크 ${withPartner}건 · 쿠팡 검색 대체 ${fallbackSearch}건 · 사이트 안 카드 ${internal}건 · 확인 가격 ${priced}건`,
+    );
   }
 }
 

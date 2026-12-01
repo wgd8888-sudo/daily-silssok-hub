@@ -1,11 +1,20 @@
 import { NextResponse, after } from "next/server";
 import { recordClick } from "@/lib/clicks";
+import { dealsData } from "@/lib/data";
+import { dealTargetUrl, findDealByClickSlug } from "@/lib/deals";
 import { findPickleInvite } from "@/lib/pickle";
 
 /**
- * 피클 초대 링크 클릭 집계용 리다이렉트.
+ * 클릭 집계용 리다이렉트.
  *
- * 버튼은 외부 초대 주소 대신 `/go/pickle-1` 같은 이 경로를 가리킨다.
+ * 두 종류의 링크가 이 경로를 거친다.
+ *  - `/go/pickle-1` … 피클 초대 링크
+ *  - `/go/deal-paper-30roll` … /deals 큐레이션 카드
+ *
+ * 카드는 언제나 이 경로를 가리키므로, 제휴 링크(`partnerUrl`)를 채우지 않은
+ * 상태에서도 클릭 수가 쌓이고, 나중에 URL 만 넣으면 같은 카드가 그대로 수익
+ * 링크가 된다(HTML·데이터 수정 없이).
+ *
  * 이 핸들러는 두 가지 일만 한다.
  *  1) 목적지로 307 리다이렉트 (항상, 어떤 경우에도)
  *  2) 응답을 보낸 뒤 카운터 +1 (lib/clicks.ts, 실패해도 조용히 넘어간다)
@@ -20,20 +29,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ slug: string }> },
-) {
-  const { slug } = await params;
-  const invite = findPickleInvite(slug);
-
-  if (!invite) {
-    return NextResponse.json(
-      { error: "unknown_link", message: "없는 초대 링크입니다." },
-      { status: 404, headers: { "Cache-Control": "no-store" } },
-    );
-  }
-
+function redirectTo(url: string, slug: string) {
   // 응답을 보낸 뒤에 집계한다. 이 호출이 실패해도 아래 리다이렉트는 그대로 나간다.
   try {
     after(async () => {
@@ -43,8 +39,39 @@ export async function GET(
     // 집계는 부가 기능이므로 리다이렉트를 막지 않는다.
   }
 
-  const response = NextResponse.redirect(invite.url, 307);
+  const response = NextResponse.redirect(url, 307);
   response.headers.set("Cache-Control", "no-store, max-age=0");
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
   return response;
+}
+
+function notFound(message: string) {
+  return NextResponse.json(
+    { error: "unknown_link", message },
+    { status: 404, headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+export async function GET(
+  request: Request,
+  { params }: { params: Promise<{ slug: string }> },
+) {
+  const { slug } = await params;
+
+  const invite = findPickleInvite(slug);
+  if (invite) {
+    return redirectTo(invite.url, slug);
+  }
+
+  const deal = findDealByClickSlug(dealsData.curated.items, slug);
+  if (deal) {
+    // origin 은 내부 카드(`/quiz`)를 절대 주소로 바꿀 때만 쓴다.
+    const target = dealTargetUrl(deal, new URL(request.url).origin);
+    if (!target) {
+      return notFound("이 딜 카드에는 아직 연결된 주소가 없습니다.");
+    }
+    return redirectTo(target.url, slug);
+  }
+
+  return notFound("없는 링크입니다.");
 }

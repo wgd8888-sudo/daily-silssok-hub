@@ -1,21 +1,31 @@
 import { NextResponse } from "next/server";
 import { readClickCounts } from "@/lib/clicks";
+import { dealsData } from "@/lib/data";
+import { dealClickSlug } from "@/lib/deals";
 import { PICKLE_INVITE_LINKS } from "@/lib/pickle";
 
 /**
  * 클릭 수 조회 — `GET /api/stats/clicks`
  *
  * 집계 결과를 눈으로 확인하는 가장 가벼운 창구다. 외부에 공개해도 되는 숫자만
- * 담고(초대장 이름·클릭 수·마지막 집계 시각), 주소·키는 절대 넣지 않는다.
+ * 담고(링크 이름·클릭 수·마지막 집계 시각), 주소·키는 절대 넣지 않는다.
  * Supabase 환경변수가 아직 없으면 200 + configured:false 로 답해, 배포 직후에도
  * "아직 설정 전"임을 바로 알 수 있게 한다.
+ *
+ * `clicks` 는 피클 초대(기존 형식 그대로), `deals` 는 /deals 카드의 클릭 수다.
+ * /deals 페이지는 `deals` 를 읽어 '인기순' 정렬에만 쓴다(방문자에게는 5회
+ * 이상일 때만 숫자를 보여 준다).
  */
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const counts = await readClickCounts(PICKLE_INVITE_LINKS.map((link) => link.slug));
+  const dealSlugs = dealsData.curated.items.map((item) => dealClickSlug(item.id));
+  const counts = await readClickCounts([
+    ...PICKLE_INVITE_LINKS.map((link) => link.slug),
+    ...dealSlugs,
+  ]);
 
   if (counts === null) {
     return NextResponse.json(
@@ -26,20 +36,43 @@ export async function GET() {
           "클릭 집계 저장소가 아직 연결되지 않았습니다(SILSSOK_SUPABASE_URL / SILSSOK_SUPABASE_ANON_KEY).",
         clicks: [],
         total: 0,
+        deals: [],
+        dealTotal: 0,
       },
       { status: 200, headers: { "Cache-Control": "no-store" } },
     );
   }
 
-  const clicks = counts.map((count) => {
-    const invite = PICKLE_INVITE_LINKS.find((link) => link.slug === count.slug);
-    return {
-      slug: count.slug,
-      label: invite?.label ?? count.slug,
-      count: count.count,
-      updatedAt: count.updatedAt,
-    };
-  });
+  const clicks = counts
+    .filter((count) => !count.slug.startsWith("deal-"))
+    .flatMap((count) => {
+      const invite = PICKLE_INVITE_LINKS.find((link) => link.slug === count.slug);
+      if (!invite) return [];
+      return [
+        {
+          slug: count.slug,
+          label: invite.label,
+          count: count.count,
+          updatedAt: count.updatedAt,
+        },
+      ];
+    });
+
+  const deals = counts
+    .filter((count) => count.slug.startsWith("deal-"))
+    .flatMap((count) => {
+      const id = count.slug.slice("deal-".length);
+      const deal = dealsData.curated.items.find((item) => item.id === id);
+      if (!deal) return [];
+      return [
+        {
+          slug: count.slug,
+          label: deal.title,
+          count: count.count,
+          updatedAt: count.updatedAt,
+        },
+      ];
+    });
 
   return NextResponse.json(
     {
@@ -47,6 +80,8 @@ export async function GET() {
       configured: true,
       total: clicks.reduce((sum, click) => sum + click.count, 0),
       clicks,
+      dealTotal: deals.reduce((sum, click) => sum + click.count, 0),
+      deals,
     },
     { status: 200, headers: { "Cache-Control": "no-store" } },
   );

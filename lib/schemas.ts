@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DEAL_CATEGORIES, PARTNER_URL_HOSTS } from "./deals.ts";
 
 /**
  * 데이터 파일 검증 스키마.
@@ -289,7 +290,207 @@ export const aiPlanFileSchema = z
     }
   });
 
+/* ------------------------------------------------------------------ */
+/* /deals 핫딜 큐레이션                                                 */
+/* ------------------------------------------------------------------ */
+
+/** 카드에 보이는 구매 기준가 — "롤 1개당 300원 이하" */
+const dealCriteriaSchema = z
+  .object({
+    unitLabel: z.string().trim().min(1).max(20),
+    buyBelow: z.number().int().positive().max(10_000_000),
+  })
+  .strict();
+
+/** 확인한 가격. 정가(list)가 없으면 할인율을 계산하지 않는다. */
+const dealPriceSchema = z
+  .object({
+    now: z.number().int().positive().max(10_000_000),
+    list: z.number().int().positive().max(10_000_000).nullable(),
+    checkedAt: isoDate,
+  })
+  .strict();
+
+/** 사이트 안 페이지 주소(`/quiz`, `/calc#unit-price`)만 내부 링크로 인정한다. */
+const dealInternalHref = z
+  .string()
+  .trim()
+  .max(80)
+  .regex(
+    /^\/[a-z0-9][a-z0-9\-/]*(?:#[a-z0-9\-]+)?$/,
+    "사이트 안 경로(/quiz 같은 형식)여야 합니다",
+  );
+
+export const dealItemSchema = z
+  .object({
+    id: slug,
+    category: z.enum(DEAL_CATEGORIES),
+    title: z.string().trim().min(4).max(60),
+    /** 카드 한 줄 요약 — "왜 지금 사야 하는지" */
+    hook: z.string().trim().min(10).max(160),
+    emoji: z.string().trim().min(1).max(8),
+    tags: z.array(z.string().trim().min(1).max(14)).max(4),
+    criteria: dealCriteriaSchema.nullable(),
+    price: dealPriceSchema.nullable(),
+    store: z.enum(["쿠팡", "실속허브"]),
+    /** 제휴 링크가 없을 때 넘길 쿠팡 검색어 */
+    searchQuery: z.string().trim().min(2).max(60).nullable(),
+    /** 사이트 안 페이지 (무료 혜택 카드) */
+    href: dealInternalHref.nullable(),
+    /** 쿠팡 파트너스 링크 슬롯 — 지금은 모두 null */
+    partnerUrl: httpsUrl.nullable(),
+    featured: z.boolean(),
+  })
+  .strict()
+  .superRefine((item, ctx) => {
+    const internal = item.store === "실속허브";
+
+    if (internal) {
+      if (!item.href) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["href"],
+          message: "사이트 안 카드는 href 가 있어야 합니다",
+        });
+      }
+      if (item.searchQuery) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["searchQuery"],
+          message: "사이트 안 카드에는 쿠팡 검색어를 넣지 않습니다",
+        });
+      }
+      if (item.partnerUrl) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["partnerUrl"],
+          message: "사이트 안 카드에는 제휴 링크를 넣지 않습니다",
+        });
+      }
+      if (item.price) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["price"],
+          message: "사이트 안 카드에는 가격을 넣지 않습니다(가격은 /quiz 데이터가 원본)",
+        });
+      }
+    } else {
+      if (item.href) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["href"],
+          message: "쿠팡 카드에는 사이트 안 경로를 넣지 않습니다",
+        });
+      }
+      if (!item.searchQuery) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["searchQuery"],
+          message:
+            "쿠팡 카드는 제휴 링크가 없을 때 쓸 검색어(searchQuery)가 있어야 합니다",
+        });
+      }
+    }
+
+    // 제휴 링크는 쿠팡 파트너스 단축 도메인만 인정한다(임의 URL 금지).
+    if (item.partnerUrl) {
+      try {
+        const host = new URL(item.partnerUrl).hostname.replace(/^www\./, "");
+        if (!PARTNER_URL_HOSTS.some((allowed) => host === allowed)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["partnerUrl"],
+            message: `쿠팡 파트너스 링크 도메인이 아닙니다: ${host}`,
+          });
+        }
+      } catch {
+        // httpsUrl 에서 이미 걸러진다.
+      }
+    }
+
+    if (item.price && item.price.list !== null && item.price.list < item.price.now) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["price", "list"],
+        message: "정가(list)가 판매가(now)보다 낮습니다",
+      });
+    }
+
+    // `/go/deal-<id>` 슬러그가 클릭 집계 형식(최대 40자)을 넘지 않게 한다.
+    if (`deal-${item.id}`.length > 40) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["id"],
+        message: "id 가 길어 /go/deal-<id> 슬러그가 40자를 넘습니다",
+      });
+    }
+  });
+
+export const dealCuratedSchema = z
+  .object({
+    updatedAt: isoDate,
+    note: z.string().trim().max(400).optional(),
+    /** 제휴 카드 영역에 항상 보이는 대가성 문구 */
+    disclosure: z.string().trim().min(20).max(200),
+    items: z.array(dealItemSchema).min(3),
+  })
+  .strict()
+  .superRefine((curated, ctx) => {
+    // 쿠팡 파트너스 규정상 필요한 문구가 빠지면 배포하지 않는다.
+    for (const phrase of ["쿠팡 파트너스", "수수료"]) {
+      if (!curated.disclosure.includes(phrase)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["disclosure"],
+          message: `대가성 문구에 "${phrase}" 가 들어가야 합니다`,
+        });
+      }
+    }
+
+    const ids = new Set<string>();
+    for (const [index, item] of curated.items.entries()) {
+      if (ids.has(item.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items", index, "id"],
+          message: `중복된 id 입니다: ${item.id}`,
+        });
+      }
+      ids.add(item.id);
+    }
+  });
+
+const dealChecklistGroupSchema = z
+  .object({
+    id: slug,
+    title: shortText,
+    description: shortText,
+    items: stringList(1, 8),
+  })
+  .strict();
+
+const dealExampleSchema = z
+  .object({
+    label: shortText,
+    price: z.number().positive().max(10_000_000),
+    amount: z.number().positive().max(1_000_000),
+    unit: z.enum(["ml", "개", "g"]),
+  })
+  .strict();
+
+export const dealFileSchema = z
+  .object({
+    updatedAt: isoDateTime,
+    intro: z.string().trim().min(20).max(400),
+    curated: dealCuratedSchema,
+    groups: z.array(dealChecklistGroupSchema).min(1),
+    examples: z.array(dealExampleSchema).min(1),
+  })
+  .strict();
+
 export type QuizFile = z.infer<typeof quizFileSchema>;
 export type QuizItem = z.infer<typeof quizItemSchema>;
 export type AiPlanFile = z.infer<typeof aiPlanFileSchema>;
 export type AiPlan = z.infer<typeof aiPlanSchema>;
+export type DealFile = z.infer<typeof dealFileSchema>;
+export type DealItem = z.infer<typeof dealItemSchema>;

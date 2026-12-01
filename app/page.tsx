@@ -304,11 +304,11 @@ export default function HomePage() {
               accent="amber"
               icon={<Tag className="h-5 w-5" aria-hidden />}
               eyebrow="Deals"
-              title="핫딜 체크리스트"
-              description="생필품 결제 전에 확인할 단위가격·배송비·쿠폰 점검표."
+              title="핫딜 큐레이션"
+              description="기준가로 고르는 생활 필수템과 결제 전 단위가격·배송비 점검표."
               footer={
                 <span className="inline-flex items-center gap-1.5">
-                  결제 전 4단계 점검
+                  카테고리별 딜 카드
                 </span>
               }
             />
