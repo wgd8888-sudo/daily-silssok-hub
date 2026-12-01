@@ -98,7 +98,7 @@
         },
         "price": {
           "now": 6420,
-          "list": 6420,
+          "list": null,
           "checkedAt": "2026-12-01"
         },
         "store": "쿠팡",
