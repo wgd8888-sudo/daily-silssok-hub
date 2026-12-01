@@ -80,9 +80,10 @@ export default function QuizBoard({
   const openCount = items.filter(
     (item) => daysUntil(item.endDate, today) >= 0,
   ).length;
-  const filteredUrgent = filtered.filter(
-    (item) => daysUntil(item.endDate, today) <= 3,
-  ).length;
+  const filteredUrgent = filtered.filter((item) => {
+    const days = daysUntil(item.endDate, today);
+    return days >= 0 && days <= 3;
+  }).length;
   const hasFilter =
     status !== "open" || host !== "all" || prizeType !== "all" || query !== "";
 
