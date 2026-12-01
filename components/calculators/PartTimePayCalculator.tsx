@@ -101,7 +101,7 @@ export default function PartTimePayCalculator() {
     {
       label: "주휴수당",
       value: result.weeklyHolidayPay,
-      color: "bg-teal-500",
+      color: "bg-amber-400",
     },
     {
       label: "연장근로",
@@ -264,7 +264,7 @@ export default function PartTimePayCalculator() {
                     <Coins className="h-3 w-3" aria-hidden />
                     주휴수당(주)
                   </dt>
-                  <dd className="mt-0.5 font-bold tabular-nums text-teal-300">
+                  <dd className="mt-0.5 font-bold tabular-nums text-amber-300">
                     {result.holidayEligible ? won(result.weeklyHolidayPay) : "대상 아님"}
                   </dd>
                 </div>
@@ -331,7 +331,7 @@ export default function PartTimePayCalculator() {
               주급 구성
             </p>
             <div
-              className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
+              className="mt-2 flex h-3.5 w-full gap-0.5 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
               role="img"
               aria-label={`주급 구성: ${segments
                 .map((segment) => `${segment.label} ${won(segment.value)}`)
