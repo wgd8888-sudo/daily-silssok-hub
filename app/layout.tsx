@@ -67,6 +67,13 @@ export const metadata: Metadata = {
     },
   },
   category: "finance",
+  // 검색엔진 소유 확인용 메타태그 (구글 서치 콘솔·네이버 서치어드바이저)
+  verification: {
+    google: "_N1IBBr8SjyMcZqM45cycmnAFiYSdcgvKbaI2W5sbUg",
+    other: {
+      "naver-site-verification": "8dc1ef34e6bf94032b40738d282430edc17752f1",
+    },
+  },
 };
 
 export const viewport: Viewport = {
