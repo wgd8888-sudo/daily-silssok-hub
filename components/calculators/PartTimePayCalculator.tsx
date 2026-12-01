@@ -312,7 +312,9 @@ export default function PartTimePayCalculator() {
                   ? "시급을 입력하면 최저임금과 비교해 드립니다."
                   : result.belowMinimumWage
                     ? `${minimumWage.year}년 최저임금보다 ${Math.abs(result.wageGapPct).toFixed(1)}% 낮습니다.`
-                    : `${minimumWage.year}년 최저임금보다 ${result.wageGapPct.toFixed(1)}% 높습니다.`}
+                    : Math.abs(result.wageGapPct) < 0.05
+                      ? `${minimumWage.year}년 최저임금과 같은 시급입니다.`
+                      : `${minimumWage.year}년 최저임금보다 ${result.wageGapPct.toFixed(1)}% 높습니다.`}
               </p>
 
               <ResultActions
