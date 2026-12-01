@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-01T15:20:00+09:00",
+  "updatedAt": "2026-12-01T17:45:00+09:00",
   "intro": "인스타 프로필에서 넘어온 분들이 바로 쓸 수 있게, 생필품·식품·가전·무료 혜택을 '지금 살 기준'과 함께 모았습니다. 카드의 기준가보다 싸면 사고, 아니면 넘기면 됩니다.",
   "curated": {
     "updatedAt": "2026-12-01",
-    "note": "가격과 제휴 링크는 확인한 것만 적습니다. 실제 쿠팡 파트너스 링크(partnerUrl)를 넣기 전에는 카드가 쿠팡 검색 결과로 연결됩니다.",
+    "note": "가격과 제휴 링크는 2026-12-01에 쿠팡 파트너스 링크 생성 화면에서 확인한 판매가·정가와 단축 URL만 적었습니다. 할인율은 정가 대비 실제 판매가로 계산합니다.",
     "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
     "items": [
       {
@@ -20,11 +20,15 @@
           "unitLabel": "1롤(30m)당",
           "buyBelow": 380
         },
-        "price": null,
+        "price": {
+          "now": 10730,
+          "list": 15000,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "3겹 화장지 30롤",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IvCn5NJI",
         "featured": true
       },
       {
@@ -41,11 +45,15 @@
           "unitLabel": "100ml당",
           "buyBelow": 300
         },
-        "price": null,
+        "price": {
+          "now": 17820,
+          "list": 41600,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "세탁세제 리필 4L",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IxW7beVM",
         "featured": false
       },
       {
@@ -62,12 +70,68 @@
           "unitLabel": "1L당",
           "buyBelow": 3500
         },
-        "price": null,
+        "price": {
+          "now": 4280,
+          "list": 8600,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "주방세제 리필 1.2L",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IyMdChIy",
         "featured": false
+      },
+      {
+        "id": "water-purifier-tray",
+        "category": "생활/생필품",
+        "title": "정수기 물받이 실리콘 트레이",
+        "hook": "정수기 물받이가 없거나 깨졌을 때 대신 놓는 슬림 트레이입니다. 정품 물받침이 1만5천원대인데 이건 6천원대라, 물기만 잡히면 이쪽이 실속입니다.",
+        "emoji": "💧",
+        "tags": [
+          "정수기 호환",
+          "슬림형",
+          "배송비 확인"
+        ],
+        "criteria": {
+          "unitLabel": "1개",
+          "buyBelow": 8000
+        },
+        "price": {
+          "now": 6420,
+          "list": 6420,
+          "checkedAt": "2026-12-01"
+        },
+        "store": "쿠팡",
+        "searchQuery": "정수기 물받이 트레이",
+        "href": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IGygKNYi",
+        "featured": false
+      },
+      {
+        "id": "diatomite-tray",
+        "category": "생활/생필품",
+        "title": "규조토 트레이 2장 (정수기 물받이)",
+        "hook": "물기를 바로 빨아들이는 규조토 트레이 22cm 두 장입니다. 정수기·싱크대 옆 컵 자리에 깔면 물자국이 남지 않습니다. 1장당 4,900원이면 살 만해요.",
+        "emoji": "🪨",
+        "tags": [
+          "규조토",
+          "2장 세트",
+          "물자국 방지"
+        ],
+        "criteria": {
+          "unitLabel": "1장당",
+          "buyBelow": 5000
+        },
+        "price": {
+          "now": 9800,
+          "list": 26000,
+          "checkedAt": "2026-12-01"
+        },
+        "store": "쿠팡",
+        "searchQuery": "규조토 트레이 정수기",
+        "href": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IHJrzUaG",
+        "featured": true
       },
       {
         "id": "water-2l-24",
@@ -83,11 +147,15 @@
           "unitLabel": "1병(2L)당",
           "buyBelow": 550
         },
-        "price": null,
+        "price": {
+          "now": 11090,
+          "list": 19960,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "생수 2L 24병",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IzFX1jHw",
         "featured": true
       },
       {
@@ -104,11 +172,15 @@
           "unitLabel": "1봉당",
           "buyBelow": 550
         },
-        "price": null,
+        "price": {
+          "now": 15700,
+          "list": 22900,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "하루견과 30봉",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IAOvk8Jw",
         "featured": false
       },
       {
@@ -125,11 +197,15 @@
           "unitLabel": "1회분당",
           "buyBelow": 1200
         },
-        "price": null,
+        "price": {
+          "now": 22860,
+          "list": 58000,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "단백질 쉐이크 30회분",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IBRU6f7Y",
         "featured": false
       },
       {
@@ -146,11 +222,15 @@
           "unitLabel": "1개",
           "buyBelow": 20000
         },
-        "price": null,
+        "price": {
+          "now": 12220,
+          "list": 50800,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "보조배터리 10000mAh PD 20W",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7ICMpcH3k",
         "featured": false
       },
       {
@@ -167,11 +247,15 @@
           "unitLabel": "1개당",
           "buyBelow": 3500
         },
-        "price": null,
+        "price": {
+          "now": 6830,
+          "list": 29700,
+          "checkedAt": "2026-12-01"
+        },
         "store": "쿠팡",
         "searchQuery": "USB-C to C 케이블 100W 3개",
         "href": null,
-        "partnerUrl": null,
+        "partnerUrl": "https://link.coupang.com/a/i7IE0nafeK",
         "featured": false
       },
       {

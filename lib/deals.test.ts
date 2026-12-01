@@ -16,6 +16,7 @@ import {
   findDealByClickSlug,
   matchesDealQuery,
   parseDealClickSlug,
+  PARTNER_URL_HOSTS,
   sortDeals,
   type CuratedDeal,
 } from "./deals";
@@ -84,8 +85,15 @@ describe("큐레이션 데이터", () => {
     expect(data.curated.disclosure).toContain("제공받습니다");
   });
 
-  it("제휴 링크는 아직 비어 있어 임의 URL 이 없다", () => {
-    expect(items.filter((item) => item.partnerUrl !== null)).toHaveLength(0);
+  it("제휴 링크는 쿠팡 파트너스 단축 링크만 쓴다 (임의 URL 금지)", () => {
+    // 2026-12-01 파트너스 링크 생성 화면에서 확인한 단축 URL 만 채웠다.
+    // 링크가 비어 있지 않다면 반드시 link.coupang.com / coupa.ng 여야 한다.
+    for (const item of items) {
+      if (item.partnerUrl === null) continue;
+      const url = new URL(item.partnerUrl);
+      expect(url.protocol).toBe("https:");
+      expect(PARTNER_URL_HOSTS).toContain(url.hostname.replace(/^www\./, ""));
+    }
   });
 
   it("가격을 적은 카드는 확인일이 있다", () => {
