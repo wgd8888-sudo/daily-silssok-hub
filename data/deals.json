@@ -10,10 +10,16 @@
         "id": "paper-30roll",
         "category": "생활/생필품",
         "title": "3겹 화장지 30롤",
-        "hook": "롤 1개당 300원 아래로 내려오면 그때 결제하세요. 장바구니에 담아 두고 단가만 보면 됩니다.",
+        "hook": "롤 길이(30m)를 확인하고 1롤당 380원 아래면 그때 결제하세요. 장바구니에 담아 두고 단가만 보면 됩니다.",
         "emoji": "🧻",
-        "tags": ["3겹", "무료배송 기준"],
-        "criteria": { "unitLabel": "롤 1개당", "buyBelow": 300 },
+        "tags": [
+          "3겹",
+          "무료배송 기준"
+        ],
+        "criteria": {
+          "unitLabel": "1롤(30m)당",
+          "buyBelow": 380
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "3겹 화장지 30롤",
@@ -25,10 +31,16 @@
         "id": "laundry-refill",
         "category": "생활/생필품",
         "title": "세탁세제 리필 4L",
-        "hook": "묶음 상품보다 리필이 100ml당 단가가 낮습니다. 대용량 한 통보다 4L 리필 두 개가 유리할 때가 많아요.",
+        "hook": "리필이 묶음보다 100ml당 단가가 낮습니다. 100ml당 300원 아래면 저렴한 편이에요. 4L 리필 두 개가 유리할 때가 많아요.",
         "emoji": "🧴",
-        "tags": ["리필", "고농축"],
-        "criteria": { "unitLabel": "100ml당", "buyBelow": 400 },
+        "tags": [
+          "리필",
+          "고농축"
+        ],
+        "criteria": {
+          "unitLabel": "100ml당",
+          "buyBelow": 300
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "세탁세제 리필 4L",
@@ -40,10 +52,16 @@
         "id": "dish-soap",
         "category": "생활/생필품",
         "title": "주방세제 리필 1.2L",
-        "hook": "1L당 3,000원 이하면 마트 정가보다 쌉니다. 2개 묶음은 낱개 단가를 다시 계산해 보세요.",
+        "hook": "1L당 3,500원 이하면 마트 정가보다 싼 편입니다. 2개 묶음은 낱개 단가를 다시 계산해 보세요.",
         "emoji": "🫧",
-        "tags": ["리필", "묶음 단가 확인"],
-        "criteria": { "unitLabel": "1L당", "buyBelow": 3000 },
+        "tags": [
+          "리필",
+          "묶음 단가 확인"
+        ],
+        "criteria": {
+          "unitLabel": "1L당",
+          "buyBelow": 3500
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "주방세제 리필 1.2L",
@@ -55,10 +73,16 @@
         "id": "water-2l-24",
         "category": "식품/건강",
         "title": "생수 2L 24병",
-        "hook": "병당 250원 이하에 무료배송이 붙으면 편의점 가격의 4분의 1 수준입니다. 무거운 물은 배송비가 핵심이에요.",
+        "hook": "2L 24병은 병당 500원대가 흔합니다. 550원 아래에 무료배송까지 붙으면 사는 게 맞아요.",
         "emoji": "💧",
-        "tags": ["무료배송 필수", "2L 24병"],
-        "criteria": { "unitLabel": "1병(2L)당", "buyBelow": 250 },
+        "tags": [
+          "무료배송 필수",
+          "2L 24병"
+        ],
+        "criteria": {
+          "unitLabel": "1병(2L)당",
+          "buyBelow": 550
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "생수 2L 24병",
@@ -70,10 +94,16 @@
         "id": "nuts-30pack",
         "category": "식품/건강",
         "title": "하루견과 30봉",
-        "hook": "봉당 500원대면 편의점 낱개보다 40% 이상 쌉니다. 견과 비중과 소금 첨가 여부를 먼저 보세요.",
+        "hook": "봉당 550원 이하면 편의점 낱개보다 쌉니다. 견과 비중과 소금 첨가 여부를 먼저 보세요.",
         "emoji": "🥜",
-        "tags": ["30봉", "소금 무첨가 우선"],
-        "criteria": { "unitLabel": "1봉당", "buyBelow": 550 },
+        "tags": [
+          "30봉",
+          "소금 무첨가 우선"
+        ],
+        "criteria": {
+          "unitLabel": "1봉당",
+          "buyBelow": 550
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "하루견과 30봉",
@@ -85,10 +115,16 @@
         "id": "protein-shake",
         "category": "식품/건강",
         "title": "단백질 쉐이크 20~30회분",
-        "hook": "1회분 700원 아래면 단백질바보다 쌉니다. 유통기한이 6개월 이상 남았는지 꼭 확인하세요.",
+        "hook": "1회분 1,200원 아래면 단백질바보다 쌉니다. 유통기한이 6개월 이상 남았는지 꼭 확인하세요.",
         "emoji": "🥛",
-        "tags": ["1회분 단가", "유통기한 확인"],
-        "criteria": { "unitLabel": "1회분당", "buyBelow": 700 },
+        "tags": [
+          "1회분 단가",
+          "유통기한 확인"
+        ],
+        "criteria": {
+          "unitLabel": "1회분당",
+          "buyBelow": 1200
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "단백질 쉐이크 30회분",
@@ -102,8 +138,14 @@
         "title": "보조배터리 10,000mAh",
         "hook": "PD 20W 표기와 KC 인증이 있고 2만 원 아래면 출퇴근용으로 충분합니다. 용량만 크고 충전이 느린 제품이 흔해요.",
         "emoji": "🔋",
-        "tags": ["PD 20W", "KC 인증"],
-        "criteria": { "unitLabel": "1개", "buyBelow": 20000 },
+        "tags": [
+          "PD 20W",
+          "KC 인증"
+        ],
+        "criteria": {
+          "unitLabel": "1개",
+          "buyBelow": 20000
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "보조배터리 10000mAh PD 20W",
@@ -115,10 +157,16 @@
         "id": "usbc-cable-3",
         "category": "디지털/가전",
         "title": "USB-C 케이블 3개입",
-        "hook": "개당 3,000원 아래에 100W 표기가 있으면 노트북 충전까지 됩니다. '충전 전용'인지 데이터 전송도 되는지 보세요.",
+        "hook": "개당 3,500원 아래에 100W 표기가 있으면 노트북 충전까지 됩니다. '충전 전용'인지 데이터 전송도 되는지 보세요.",
         "emoji": "🔌",
-        "tags": ["100W", "3개입"],
-        "criteria": { "unitLabel": "1개당", "buyBelow": 3000 },
+        "tags": [
+          "100W",
+          "3개입"
+        ],
+        "criteria": {
+          "unitLabel": "1개당",
+          "buyBelow": 3500
+        },
         "price": null,
         "store": "쿠팡",
         "searchQuery": "USB-C to C 케이블 100W 3개",
@@ -132,7 +180,10 @@
         "title": "공공기관 퀴즈로 네이버페이 받기",
         "hook": "1분이면 응모가 끝나고 경품은 네이버페이·상품권입니다. 오늘 마감이 가까운 순서로 정렬해 두었어요.",
         "emoji": "🎁",
-        "tags": ["무료", "1분"],
+        "tags": [
+          "무료",
+          "1분"
+        ],
         "criteria": null,
         "price": null,
         "store": "실속허브",
@@ -147,7 +198,10 @@
         "title": "놓치기 쉬운 지원금·환급금",
         "hook": "지역화폐 인센티브부터 에너지바우처까지 신청 순서대로 정리했습니다. 대부분 온라인으로 신청할 수 있어요.",
         "emoji": "🏛️",
-        "tags": ["무료", "신청 순서"],
+        "tags": [
+          "무료",
+          "신청 순서"
+        ],
         "criteria": null,
         "price": null,
         "store": "실속허브",
@@ -162,7 +216,10 @@
         "title": "결제 전 단위가격 30초 계산",
         "hook": "용량이 다르면 가격표만으로 비교할 수 없습니다. 100g·100ml·1개당 단가를 바로 계산해 보세요.",
         "emoji": "🧮",
-        "tags": ["계산기", "30초"],
+        "tags": [
+          "계산기",
+          "30초"
+        ],
         "criteria": null,
         "price": null,
         "store": "실속허브",
@@ -217,8 +274,23 @@
     }
   ],
   "examples": [
-    { "label": "세제 A (2.5L · 8,900원)", "price": 8900, "amount": 2500, "unit": "ml" },
-    { "label": "세제 B (4L · 12,900원)", "price": 12900, "amount": 4000, "unit": "ml" },
-    { "label": "휴지 A (30롤 · 17,900원)", "price": 17900, "amount": 30, "unit": "개" }
+    {
+      "label": "세제 A (2.5L · 8,900원)",
+      "price": 8900,
+      "amount": 2500,
+      "unit": "ml"
+    },
+    {
+      "label": "세제 B (4L · 12,900원)",
+      "price": 12900,
+      "amount": 4000,
+      "unit": "ml"
+    },
+    {
+      "label": "휴지 A (30롤 · 17,900원)",
+      "price": 17900,
+      "amount": 30,
+      "unit": "개"
+    }
   ]
 }
