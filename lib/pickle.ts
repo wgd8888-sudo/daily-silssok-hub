@@ -2,7 +2,9 @@
  * 무료 AI 개인 비서 피클(Pickle) 소개에 쓰는 값.
  *
  * 초대 링크는 사람마다 발급되는 고유 주소라서, 한쪽이 막혀도 다른 쪽으로
- * 들어올 수 있도록 두 개를 함께 둔다. 화면에서는 항상 새 탭으로 연다.
+ * 들어올 수 있도록 여러 개를 함께 둔다. 화면에서는 항상 새 탭으로 연다.
+ * 셋 다 같은 피클로 들어가는 초대장이므로 순서에 뜻은 없고, 위에서부터
+ * 차례로 보여 준다.
  */
 export type PickleInviteLink = {
   id: string;
@@ -16,13 +18,18 @@ export const PICKLE_HOME_URL = "https://pickle.com";
 export const PICKLE_INVITE_LINKS: PickleInviteLink[] = [
   {
     id: "invite-1",
-    label: "초대 링크 1로 시작",
+    label: "1번 초대장으로 시작",
     url: "https://pickle.com/i/TJ9RDYFJZYVG",
   },
   {
     id: "invite-2",
-    label: "초대 링크 2로 시작",
+    label: "2번 초대장으로 시작",
     url: "https://pickle.com/i/B7V5WY2RG62Y",
+  },
+  {
+    id: "invite-3",
+    label: "3번 초대장으로 시작",
+    url: "https://pickle.com/i/Z9MJQMQSLPWR",
   },
 ];
 

@@ -12,8 +12,16 @@ import {
  * 방문자가 빈 화면을 만난다. 화면을 고칠 때 여기서 먼저 막는다.
  */
 describe("피클 초대 링크", () => {
-  it("두 개의 링크를 모두 갖고 있다", () => {
-    expect(PICKLE_INVITE_LINKS).toHaveLength(2);
+  it("세 개의 링크를 모두 갖고 있다", () => {
+    expect(PICKLE_INVITE_LINKS).toHaveLength(3);
+  });
+
+  it("번호 순서대로 나온다", () => {
+    expect(PICKLE_INVITE_LINKS.map((link) => link.id)).toEqual([
+      "invite-1",
+      "invite-2",
+      "invite-3",
+    ]);
   });
 
   it("https 로 시작하는 pickle.com 초대 주소다", () => {

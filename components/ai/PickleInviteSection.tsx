@@ -24,7 +24,7 @@ const inviteLinks = PICKLE_INVITE_LINKS;
  * 무료 AI 개인 비서 피클(Pickle) 소개 게시물.
  *
  * `/ai` 요금 비교 페이지에서 "돈을 쓰지 않고 AI를 쓰는 길"로 이어지는 자리에 둔다.
- * 초대 링크는 새 탭으로 열고, 두 링크를 모두 노출해 한쪽이 막혀도 들어올 수 있게 한다.
+ * 초대 링크는 새 탭으로 열고, 세 링크를 모두 노출해 한쪽이 막혀도 들어올 수 있게 한다.
  */
 export function PickleInviteSection() {
   return (
@@ -105,7 +105,7 @@ export function PickleInviteSection() {
               초대 링크
             </p>
             <p className="mt-2 text-[15px] font-extrabold leading-snug">
-              아래 두 링크 중 아무거나 눌러도
+              아래 세 링크 중 아무거나 눌러도
               <br />
               같은 피클 초대장으로 갑니다
             </p>
@@ -165,7 +165,7 @@ export function PickleInviteSection() {
 
 /**
  * 홈 화면용 짧은 추천 배너.
- * 설명은 /ai 의 게시물로 넘기고, 여기서는 두 초대 링크를 바로 누를 수 있게 한다.
+ * 설명은 /ai 의 게시물로 넘기고, 여기서는 세 초대 링크를 바로 누를 수 있게 한다.
  */
 export function PickleInviteBanner() {
   return (
