@@ -108,7 +108,7 @@ export default function DealsBoard({
         <span>{disclosure}</span>
       </p>
 
-      <div className="space-y-2.5 md:sticky md:top-16 md:z-30 md:-mx-1 md:rounded-2xl md:bg-zinc-50/90 md:px-1 md:py-2 md:backdrop-blur-xl dark:md:bg-zinc-950/90">
+      <div className="space-y-2.5 md:sticky md:top-16 md:z-30 md:-mx-1 md:rounded-2xl md:bg-zinc-50 md:px-1 md:py-2 dark:md:bg-zinc-950">
         <div
           role="group"
           aria-label="카테고리 필터"
@@ -202,14 +202,14 @@ export default function DealsBoard({
             />
           </div>
         </div>
-
-        {!hasPriceData ? (
-          <p className="text-[10.5px] leading-relaxed text-zinc-400 dark:text-zinc-500">
-            실제 판매가·할인율은 쿠팡 파트너스 링크를 연결하면 카드에 표시됩니다.
-            지금은 확인된 ‘사는 기준’만 보여 드려요.
-          </p>
-        ) : null}
       </div>
+
+      {!hasPriceData ? (
+        <p className="text-[10.5px] leading-relaxed text-zinc-400 dark:text-zinc-500">
+          실제 판매가·할인율은 쿠팡 파트너스 링크를 연결하면 카드에 표시됩니다.
+          지금은 확인된 ‘사는 기준’만 보여 드려요.
+        </p>
+      ) : null}
 
       <p aria-live="polite" className="sr-only">
         {visible.length}개 딜이 표시됩니다.
