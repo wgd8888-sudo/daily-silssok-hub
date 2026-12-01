@@ -7,6 +7,7 @@ const links = [
   { href: "/ai", label: "AI 구독·API 비교" },
   { href: "/benefits", label: "지원금 가이드" },
   { href: "/deals", label: "핫딜 큐레이션" },
+  { href: "/3d", label: "3D 도안·출력 대행" },
 ];
 
 const siteLinks = [
@@ -29,9 +30,9 @@ export default function SiteFooter() {
           </div>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
             공공기관 퀴즈·설문 경품, 정부·지자체 지원금, 생활 계산기, AI 구독
-            요금 비교, 생필품 최저가 체크리스트를 한곳에 모은 생활 정보
-            사이트입니다. 데이터는 공개된 공식 공지와 요금 페이지를 기준으로
-            정리합니다.
+            요금 비교, 생필품 최저가 체크리스트, 무료 3D 도안과 출력 대행까지
+            한곳에 모은 생활 정보 사이트입니다. 데이터는 공개된 공식 공지와 요금
+            페이지를 기준으로 정리합니다.
           </p>
           <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-zinc-200/80 bg-zinc-50 px-3 py-1.5 text-[11px] font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
             <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
