@@ -1,7 +1,72 @@
 {
-  "updatedAt": "2026-11-30T09:45:00+09:00",
+  "updatedAt": "2026-12-01T09:40:00+09:00",
   "note": "이 파일만 갱신하면 /quiz 페이지가 그대로 반영됩니다. 마감일(endDate)이 지난 항목은 자동으로 '마감'으로 표시됩니다.",
   "items": [
+    {
+      "id": "koreapost-newyear-stamp-quiz-2026",
+      "title": "한국우표포털 연하우표 발행 기념 이벤트",
+      "host": "한국우편사업진흥원",
+      "hostType": "공공기관",
+      "category": "퀴즈",
+      "prize": "치킨 교환권·커피 교환권",
+      "prizeType": "커피·기프티콘",
+      "prizeAmount": 0,
+      "winners": 50,
+      "entryType": "1문항 퀴즈",
+      "estimatedMinutes": 2,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-06",
+      "announceDate": "2026-12-07",
+      "eligibility": "국민 누구나 (1인 1회)",
+      "summary": "2027년 정미년(丁未年) 연하우표 발행을 기념해 우표 속 동물을 맞히는 퀴즈입니다. 정답자 중 추첨으로 50명에게 치킨 교환권 5명분, 커피 교환권 45명분을 모바일 교환권으로 보냅니다.",
+      "howTo": [
+        "모두의 광장(소통24) 이벤트 공지에서 연하우표 이미지를 확인합니다.",
+        "'우표 속 동물'의 정답을 입력하고 개인정보 수집·이용에 동의합니다.",
+        "제출하면 응모가 끝납니다. 연락처를 잘못 적으면 경품이 재발송되지 않습니다."
+      ],
+      "link": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=b61a38e15e7744c68ef2e494be4ffbab",
+      "linkLabel": "이벤트 응모하기",
+      "sourceLink": "https://modu.go.kr/front/qustnrNew/qustnrNewFrontView.do?menu_id=421&qustnr_id=b61a38e15e7744c68ef2e494be4ffbab",
+      "tags": [
+        "퀴즈",
+        "커피",
+        "2분",
+        "로그인 필요",
+        "연말"
+      ]
+    },
+    {
+      "id": "krice-listening-quiz-2026",
+      "title": "2026 쌀력고사 듣기평가 이벤트",
+      "host": "한국쌀산업연합회",
+      "hostType": "공공기관",
+      "category": "퀴즈",
+      "prize": "네이버페이 포인트 5천 원권",
+      "prizeType": "네이버페이",
+      "prizeAmount": 5000,
+      "winners": 1000,
+      "entryType": "랩 영상 + 4문항 퀴즈",
+      "estimatedMinutes": 3,
+      "startDate": "2026-11-23",
+      "endDate": "2026-12-14",
+      "announceDate": "2026-12-17",
+      "eligibility": "누구나 (휴대전화번호 1인 1회)",
+      "summary": "광고 영상(랩)을 들으며 쌀 관련 4문항을 풀면 응모되는 이벤트입니다. 정답자 중 추첨으로 1,000명에게 네이버페이 포인트 5천 원권을 개별 발송합니다. 휴대전화번호만 입력하면 되고 구글 로그인은 필요 없습니다.",
+      "howTo": [
+        "응시 폼을 열고 광고 영상(랩)을 봅니다.",
+        "영상 속 내용으로 4문항 정답을 고르고 '응모할게요'를 선택합니다.",
+        "휴대전화번호와 개인정보 수집·이용에 동의하고 제출합니다. (1인 1회)"
+      ],
+      "link": "https://docs.google.com/forms/d/e/1FAIpQLScVgzYVYTmpSyla-bxb2UA_U5S-Ai56IBkhIax4LRGH6ChbVA/viewform",
+      "linkLabel": "응시 폼 열기",
+      "sourceLink": "https://docs.google.com/forms/d/e/1FAIpQLScVgzYVYTmpSyla-bxb2UA_U5S-Ai56IBkhIax4LRGH6ChbVA/viewform",
+      "tags": [
+        "퀴즈",
+        "네이버페이",
+        "3분",
+        "로그인 없음"
+      ]
+    },
     {
       "id": "jeju-tour-bigdata-survey-2-2026",
       "title": "제주관광빅데이터플랫폼 사용자 2차 만족도 조사",

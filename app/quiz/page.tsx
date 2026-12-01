@@ -2,22 +2,25 @@ import type { Metadata } from "next";
 import {
   CalendarClock,
   Gift,
-  Info,
+  HelpCircle,
   ShieldCheck,
   Timer,
   Trophy,
 } from "lucide-react";
 import QuizBoard from "@/components/QuizBoard";
+import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { quizData, openQuizzes } from "@/lib/data";
 import { daysUntil, todayInKorea } from "@/lib/date";
+import { quizFaqs } from "@/lib/quiz-faq";
+import { faqPageJsonLd } from "@/lib/seo";
 
 export const revalidate = 1800;
 
 export const metadata: Metadata = {
   title: "공공기관 퀴즈·설문 경품 모음 (마감일 D-Day)",
   description:
-    "경기도·제주관광공사·한국전력·행정안전부 등 공공기관이 진행하는 퀴즈와 설문 이벤트를 마감일 D-Day, 경품, 참여 방법과 함께 정리했습니다. 마감 지난 이벤트는 자동으로 표시됩니다.",
+    "경기도·제주관광공사·한국전력·행정안전부 등 공공기관이 진행하는 퀴즈와 설문 이벤트를 마감일 D-Day, 경품, 참여 방법과 함께 정리했습니다. 경품 수령 방법과 중복 응모 규정 같은 자주 묻는 질문도 함께 확인하세요.",
   alternates: { canonical: "/quiz" },
   openGraph: {
     url: "/quiz",
@@ -33,11 +36,6 @@ function formatUpdatedAt(iso: string): string {
 }
 
 const tips = [
-  {
-    Icon: Info,
-    title: "추첨 방식이 대부분입니다",
-    body: "설문·퀴즈 참여가 곧 당첨을 뜻하지 않습니다. 응모 수와 경품 수를 함께 보세요.",
-  },
   {
     Icon: ShieldCheck,
     title: "연락처를 정확히 입력하세요",
@@ -56,6 +54,8 @@ export default function QuizPage() {
   const closingThisWeek = open.filter(
     (item) => daysUntil(item.endDate, today) <= 7,
   ).length;
+  // 화면 아래 자주 묻는 질문과 같은 문답으로 FAQ 리치 결과용 구조화 데이터를 만든다.
+  const faqJsonLd = faqPageJsonLd(quizFaqs);
 
   const stats = [
     { label: "진행중 이벤트", value: `${open.length}건`, Icon: Gift, tone: "text-brand-600 dark:text-brand-400" },
@@ -65,6 +65,10 @@ export default function QuizPage() {
 
   return (
     <div className="space-y-7">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <header className="relative overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white p-6 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:p-8">
         <div aria-hidden className="mesh absolute inset-0 opacity-70" />
         <div className="relative">
@@ -111,7 +115,7 @@ export default function QuizPage() {
         <h2 className="text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white">
           참여 전 확인할 점
         </h2>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2">
           {tips.map(({ Icon, title, body }) => (
             <div
               key={title}
@@ -127,6 +131,37 @@ export default function QuizPage() {
                 {body}
               </p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-title" className="space-y-3">
+        <h2
+          id="faq-title"
+          className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-300">
+            <HelpCircle className="h-4 w-4" aria-hidden />
+          </span>
+          공공기관 퀴즈·설문, 자주 묻는 질문
+        </h2>
+        <div className="space-y-2">
+          {quizFaqs.map((faq, index) => (
+            <Accordion
+              key={faq.q}
+              title={
+                <span className="text-[13.5px]">
+                  <span className="mr-1.5 text-brand-600 dark:text-brand-400">Q.</span>
+                  {faq.q}
+                </span>
+              }
+              defaultOpen={index === 0}
+              className="bg-white dark:bg-zinc-900/60"
+            >
+              <p className="text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {faq.a}
+              </p>
+            </Accordion>
           ))}
         </div>
       </section>
