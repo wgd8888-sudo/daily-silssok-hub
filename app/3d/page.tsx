@@ -348,7 +348,41 @@ export default function ThreeDPage() {
           주문할 때 소재를 꼭 확인하세요.
         </p>
 
-        <div className="mt-3 overflow-x-auto">
+        {/* 모바일: 카드로 — 표를 가로로 밀지 않아도 되게 */}
+        <ul className="mt-3 grid gap-2 sm:hidden">
+          {MATERIAL_GUIDE.map((entry) => (
+            <li
+              key={entry.name}
+              className="rounded-2xl border border-zinc-200/80 bg-zinc-50/60 p-3 dark:border-zinc-800 dark:bg-zinc-800/30"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[13px] font-extrabold text-zinc-900 dark:text-white">
+                  {entry.name}
+                </span>
+                <span
+                  className={cn(
+                    "inline-flex rounded-md px-1.5 py-0.5 text-[10.5px] font-extrabold",
+                    entry.water === "추천"
+                      ? "bg-brand-500/10 text-brand-700 dark:text-brand-300"
+                      : entry.water === "보통"
+                        ? "bg-zinc-200/70 text-zinc-600 dark:bg-zinc-700 dark:text-zinc-200"
+                        : "bg-rose-500/10 text-rose-600 dark:text-rose-300",
+                  )}
+                >
+                  물 {entry.water}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400">
+                내열 {entry.heat} · {entry.price}
+              </p>
+              <p className="mt-1 text-[11.5px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {entry.comment}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-3 hidden overflow-x-auto sm:block">
           <table className="w-full min-w-[520px] border-collapse text-[12px]">
             <caption className="sr-only">물이 닿는 물건의 소재별 비교</caption>
             <thead>
