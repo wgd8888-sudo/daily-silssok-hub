@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   breakEvenTokensMillions,
+  calcPartTimePay,
   calcSalary,
   calcSavings,
   comparePlanVsApi,
@@ -10,7 +11,10 @@ import {
   estimateApiCost,
   incomeTax,
   isSamePrice,
+  MINIMUM_WAGES,
+  minimumWageForDate,
   unitPrice,
+  WEEKS_PER_MONTH,
   type UnitPriceInput,
 } from "./calculators";
 
@@ -339,5 +343,124 @@ describe("AI 구독 vs API 비용", () => {
     expect(cost.usd).toBe(0);
     expect(cost.krw).toBe(0);
     expect(breakEvenTokensMillions(0, 3, fx)).toBeNull();
+  });
+});
+
+describe("최저임금 알바 급여·주휴수당", () => {
+  const base = { hourlyWage: 10_320, weeklyHours: 20 };
+
+  it("주 20시간이면 주휴 4시간이 붙는다", () => {
+    const result = calcPartTimePay(base);
+    expect(result.holidayEligible).toBe(true);
+    expect(result.weeklyHolidayHours).toBeCloseTo(4, 6);
+    expect(result.weeklyBasePay).toBeCloseTo(206_400, 6);
+    expect(result.weeklyHolidayPay).toBeCloseTo(41_280, 6);
+    expect(result.weeklyPay).toBeCloseTo(247_680, 6);
+    expect(result.monthlyPay).toBeCloseTo(247_680 * WEEKS_PER_MONTH, 6);
+  });
+
+  it("주 15시간 미만이면 주휴수당이 없다", () => {
+    const result = calcPartTimePay({ hourlyWage: 10_320, weeklyHours: 10 });
+    expect(result.holidayEligible).toBe(false);
+    expect(result.weeklyHolidayHours).toBe(0);
+    expect(result.weeklyHolidayPay).toBe(0);
+    expect(result.weeklyPay).toBeCloseTo(103_200, 6);
+  });
+
+  it("주 15시간 경계는 포함이다", () => {
+    const result = calcPartTimePay({ hourlyWage: 10_000, weeklyHours: 15 });
+    expect(result.holidayEligible).toBe(true);
+    expect(result.weeklyHolidayHours).toBeCloseTo(3, 6);
+  });
+
+  it("주휴 시간은 8시간을 넘지 않는다", () => {
+    expect(calcPartTimePay({ hourlyWage: 10_320, weeklyHours: 40 }).weeklyHolidayHours).toBe(8);
+    // 소정근로가 40시간을 넘겨도 주휴 인정 시간은 8시간이 상한이다.
+    expect(calcPartTimePay({ hourlyWage: 10_320, weeklyHours: 52 }).weeklyHolidayHours).toBe(8);
+  });
+
+  it("연장근로는 1.5배로 더하고 주휴 산정에는 넣지 않는다", () => {
+    const result = calcPartTimePay({
+      ...base,
+      weeklyOvertimeHours: 5,
+    });
+    expect(result.weeklyHolidayHours).toBeCloseTo(4, 6);
+    expect(result.weeklyOvertimePay).toBeCloseTo(5 * 10_320 * 1.5, 6);
+    expect(result.weeklyPay).toBeCloseTo(247_680 + 77_400, 6);
+  });
+
+  it("주휴수당을 빼고 계산할 수도 있다", () => {
+    const result = calcPartTimePay({ ...base, includeHolidayPay: false });
+    expect(result.holidayEligible).toBe(false);
+    expect(result.weeklyPay).toBeCloseTo(206_400, 6);
+  });
+
+  it("주 40시간 최저임금 월급은 고시된 2,156,880원과 1% 안에서 맞는다", () => {
+    const result = calcPartTimePay({ hourlyWage: 10_320, weeklyHours: 40 });
+    expect(result.monthlyPay).toBeGreaterThan(2_156_880 * 0.99);
+    expect(result.monthlyPay).toBeLessThan(2_156_880 * 1.01);
+  });
+
+  it("최저임금보다 낮은 시급을 표시한다", () => {
+    const low = calcPartTimePay({
+      hourlyWage: 10_000,
+      weeklyHours: 20,
+      minimumWageHourly: 10_320,
+    });
+    expect(low.belowMinimumWage).toBe(true);
+    expect(low.wageGapPct).toBeCloseTo((10_000 / 10_320 - 1) * 100, 6);
+
+    const ok = calcPartTimePay({
+      hourlyWage: 12_000,
+      weeklyHours: 20,
+      minimumWageHourly: 10_320,
+    });
+    expect(ok.belowMinimumWage).toBe(false);
+    expect(ok.wageGapPct).toBeGreaterThan(0);
+  });
+
+  it("같은 근무시간을 최저임금으로 채운 월 급여를 함께 준다", () => {
+    const result = calcPartTimePay({
+      hourlyWage: 9_000,
+      weeklyHours: 20,
+      minimumWageHourly: 10_320,
+    });
+    expect(result.minimumMonthlyPay).toBeCloseTo(10_320 * 24 * WEEKS_PER_MONTH, 6);
+  });
+
+  it.each([
+    { hourlyWage: Number.NaN, weeklyHours: 20 },
+    { hourlyWage: -1_000, weeklyHours: 20 },
+    { hourlyWage: 10_320, weeklyHours: 0 },
+    { hourlyWage: 10_320, weeklyHours: -4 },
+    { hourlyWage: Number.POSITIVE_INFINITY, weeklyHours: 20 },
+  ])("잘못된 입력(%j)에도 예외 없이 0으로 계산한다", (input) => {
+    const result = calcPartTimePay(input);
+    expect(Number.isFinite(result.weeklyPay)).toBe(true);
+    expect(result.weeklyPay).toBe(0);
+    expect(result.monthlyPay).toBe(0);
+    expect(result.belowMinimumWage).toBe(false);
+  });
+});
+
+describe("연도별 최저임금", () => {
+  it("2026년과 2027년 고시값을 시간급·일급·월급으로 함께 갖고 있다", () => {
+    for (const wage of MINIMUM_WAGES) {
+      expect(wage.daily8).toBe(wage.hourly * 8);
+      expect(wage.monthly209).toBe(wage.hourly * 209);
+    }
+    expect(minimumWageForDate("2026-06-01")).toMatchObject({ year: 2026, hourly: 10_320 });
+    expect(minimumWageForDate("2027-06-01")).toMatchObject({ year: 2027, hourly: 10_700 });
+  });
+
+  it("연도가 바뀌는 날에 새 고시가 적용된다", () => {
+    expect(minimumWageForDate("2026-12-31")?.year).toBe(2026);
+    expect(minimumWageForDate("2027-01-01")?.year).toBe(2027);
+  });
+
+  it("고시보다 이전 날짜이거나 형식이 틀리면 null", () => {
+    expect(minimumWageForDate("2025-12-31")).toBeNull();
+    expect(minimumWageForDate("2026-13-01")).toBeNull();
+    expect(minimumWageForDate("")).toBeNull();
   });
 });

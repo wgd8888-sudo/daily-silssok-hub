@@ -90,9 +90,9 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <li className="flex gap-2">
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
             <span>
-              사이트는 Google AdSense 등 제3자 광고 사업자의 광고를 게재할 수
-              있습니다. 이 경우 광고 사업자는 이용자의 이전 방문 기록을 기반으로
-              맞춤형 광고를 표시하기 위해 쿠키를 사용할 수 있습니다.
+              사이트는 Google AdSense, Adsterra, Monetag 등 제3자 광고 사업자의 광고를
+              게재할 수 있습니다. 이 경우 광고 사업자는 이용자의 이전 방문 기록을
+              기반으로 맞춤형 광고를 표시하기 위해 쿠키를 사용할 수 있습니다.
             </span>
           </li>
           <li className="flex gap-2">
@@ -108,6 +108,14 @@ const sections: { title: string; body: React.ReactNode }[] = [
                 Google 광고 정책 안내
               </a>
               에서 확인할 수 있습니다.
+            </span>
+          </li>
+          <li className="flex gap-2">
+            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-brand-500" />
+            <span>
+              피클 초대 링크의 클릭 수는 누가 눌렀는지 알 수 있는 정보(IP·쿠키·계정
+              정보) 없이 총 횟수만 집계합니다. 이 숫자는 어떤 초대장이 도움이
+              되었는지 확인하는 용도로만 씁니다.
             </span>
           </li>
           <li className="flex gap-2">

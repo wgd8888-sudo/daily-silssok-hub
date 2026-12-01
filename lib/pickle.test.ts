@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  findPickleInvite,
   PICKLE_HOME_URL,
   PICKLE_INVITE_LINKS,
   PICKLE_TIPS,
+  pickleGoPath,
 } from "./pickle";
 
 /**
@@ -42,6 +44,28 @@ describe("피클 초대 링크", () => {
 
   it("홈 주소도 https 다", () => {
     expect(new URL(PICKLE_HOME_URL).protocol).toBe("https:");
+  });
+
+  it("각 초대장은 클릭 집계 경로(/go/<slug>)를 갖는다", () => {
+    expect(PICKLE_INVITE_LINKS.map((link) => link.slug)).toEqual([
+      "pickle-1",
+      "pickle-2",
+      "pickle-3",
+    ]);
+    for (const link of PICKLE_INVITE_LINKS) {
+      expect(pickleGoPath(link.slug)).toBe(`/go/${link.slug}`);
+    }
+  });
+
+  it("slug 로 목적지 초대 주소를 찾는다", () => {
+    expect(findPickleInvite("pickle-1")?.url).toBe(
+      "https://pickle.com/i/TJ9RDYFJZYVG",
+    );
+    expect(findPickleInvite("pickle-3")?.url).toBe(
+      "https://pickle.com/i/Z9MJQMQSLPWR",
+    );
+    expect(findPickleInvite("pickle-9")).toBeUndefined();
+    expect(findPickleInvite("")).toBeUndefined();
   });
 
   it("활용 팁은 제목과 설명을 함께 갖는다", () => {

@@ -2,7 +2,7 @@
 
 **라이브 주소**: https://silssok.vercel.app (이전 주소 https://daily-silssok-hub.vercel.app 도 같은 배포를 가리킵니다)
 
-매일 갱신되는 **공공기관 퀴즈·설문 경품**, **생활 계산기 3종**, **AI 구독·API 요금 비교**, **정부·지자체 지원금 가이드**, **생필품 핫딜 체크리스트**를 한곳에 모은 Next.js 사이트입니다.
+매일 갱신되는 **공공기관 퀴즈·설문 경품**, **생활 계산기 4종**, **AI 구독·API 요금 비교**, **정부·지자체 지원금 가이드**, **생필품 핫딜 체크리스트**를 한곳에 모은 Next.js 사이트입니다.
 
 - **비용 0원 구성**: Vercel Hobby(무료) + GitHub(무료). 유료 DB·외부 유료 API를 쓰지 않습니다.
 - **정적 렌더링 + ISR**: `/`, `/quiz` 페이지는 `revalidate = 1800`(30분)으로 갱신되어 D-Day가 최신 상태로 유지됩니다.
@@ -37,12 +37,14 @@
 | --- | --- |
 | `/` | 오늘의 마감 임박 이벤트, 인기 계산기, 카테고리 카드 |
 | `/quiz` | 공공기관 퀴즈·설문 목록 (D-Day, 주최·경품 필터, 진행중/마감 필터, 검색) |
-| `/calc` | 단위가격 비교 · 예적금 실수령액 · 연봉 실수령액 계산기 (클라이언트 계산) |
+| `/calc` | 단위가격 비교 · 예적금 실수령액 · 연봉 실수령액 · 최저임금 알바 급여(주휴수당) 계산기 (클라이언트 계산) |
 | `/ai` | AI 구독·API 요금 비교 (용도 필터·월 비용 정렬·구독 vs API 계산기) + 무료 AI 개인 비서 피클 초대 링크 |
 | `/benefits` | 정부24·지역화폐·착한가격업소·에너지바우처·청년정책 가이드 |
 | `/deals` | 생필품 결제 전 4단계 체크리스트 + 단위가격 계산 예시 |
 | `/about` | 사이트 소개·데이터 기준·운영 원칙 |
 | `/privacy` | 개인정보처리방침 (쿠키·광고 고지 포함) |
+| `/go/pickle-1`·`-2`·`-3` | 피클 초대 링크 클릭 집계 후 307 리다이렉트 (`noindex`, `no-store`) |
+| `/api/stats/clicks` | 초대 링크별 클릭 수 JSON (초대장 이름·횟수·마지막 집계 시각) |
 | `/sitemap.xml`, `/robots.txt` | 검색엔진용 자동 생성 |
 
 ## AI 요금제 데이터 갱신 방법
@@ -68,7 +70,7 @@ NEXT_DIST_DIR=.next-check npm run build
 
 `npm run verify`가 검사하는 것:
 
-1. **계산 함수 단위 테스트** — `lib/calculators.ts`의 단위가격·예적금(예금/적금)·연봉 실수령액·AI 구독 vs API 손익분기. 경계값(0, 음수, NaN, 기간 0, 부양가족 0) 포함.
+1. **계산 함수 단위 테스트** — `lib/calculators.ts`의 단위가격·예적금(예금/적금)·연봉 실수령액·최저임금 알바 급여(주휴수당)·AI 구독 vs API 손익분기. 경계값(0, 음수, NaN, 기간 0, 부양가족 0, 주 15시간 경계) 포함. 클릭 집계(`lib/clicks.ts`)와 광고 슬롯 설정(`lib/ads.ts`)도 같은 테스트에 들어 있습니다.
 2. **스키마 검증** — `data/quizzes.json`과 `data/ai-plans.json`의 필수 필드, `YYYY-MM-DD` 날짜, https 링크, 공지에 없는 값의 `null` 규칙, 중복 id, 날짜 순서.
 3. **무결성** — `data/` 전체의 공식 링크 형식(https·단축 URL 금지), AI 제공자별 공식 도메인.
 4. **개인정보** — 이메일·휴대전화·주민등록번호·운영자 이름 0건.
@@ -121,10 +123,46 @@ npm run start    # 프로덕션 서버
 
 기본 빌드 산출물은 `.next` 입니다. 다른 폴더로 빌드해야 할 때는 `NEXT_DIST_DIR=.next-verify npm run build` 처럼 환경변수를 줍니다(기본값은 `.next`).
 
+## 환경변수 (모두 선택)
+
+값이 없으면 해당 기능만 조용히 꺼집니다. 사이트 동작에는 영향이 없습니다.
+Vercel → Project → Settings → Environment Variables (Production) 에 넣고 Redeploy 합니다.
+
+### 1. 피클 초대 링크 클릭 집계
+
+| 변수 | 설명 |
+| --- | --- |
+| `SILSSOK_SUPABASE_URL` | 개인 Supabase 주소 (`https://api-supabase.hycom.synology.me`) |
+| `SILSSOK_SUPABASE_ANON_KEY` | 위 Supabase 의 anon 키 |
+
+`/go/<slug>` 가 목적지로 307 리다이렉트하면서 기존 `api_unified_cache` 테이블의
+`silssok:click:<slug>` 행 `raw.count` 를 +1 합니다. 새 테이블·유료 플랜 없이
+지금 쓰는 테이블에 접두사가 붙은 행만 더합니다.
+
+- 집계는 응답을 보낸 뒤(`after`)에 돌아서, Supabase 가 느리거나 죽어도 리다이렉트는
+  그대로 나갑니다(요청 타임아웃 1.5초, 실패 시 조용히 건너뜀).
+- 읽고-더해서-쓰기 방식이라 같은 순간의 두 클릭이 한 번으로 겹칠 수 있습니다(참고용 수치).
+- 현재 값: `GET /api/stats/clicks`
+- 변수가 없으면 `{"ok":false,"configured":false,...}` 를 돌려줍니다.
+
+### 2. 광고 슬롯 (`components/ads/AdSlot.tsx`)
+
+| 변수 | 네트워크 |
+| --- | --- |
+| `NEXT_PUBLIC_ADSTERRA_NATIVE_URL`, `NEXT_PUBLIC_ADSTERRA_CONTAINER_ID` | Adsterra 네이티브 배너 |
+| `NEXT_PUBLIC_ADSENSE_CLIENT`, `NEXT_PUBLIC_ADSENSE_SLOT` | Google AdSense |
+| `NEXT_PUBLIC_MONETAG_TAG` (존 ID), `NEXT_PUBLIC_MONETAG_SCRIPT` (선택) | Monetag |
+
+- 값이 하나도 없으면 슬롯을 **렌더링하지 않습니다**(빈 박스·여백 없음). 코드 수정 없이
+  환경변수만 넣고 다시 배포하면 그 자리에 광고가 붙습니다.
+- 여러 네트워크가 동시에 설정되면 Adsterra → AdSense → Monetag 순으로 하나만 씁니다.
+- 형식이 틀린 값(퍼블리셔 ID 오타, http 주소)은 무시합니다(`lib/ads.ts`).
+- Monetag 태그는 오버레이형이라 자리(box) 없이 스크립트만 삽입합니다.
+
 ## 배포 (Vercel 무료)
 
 1. Vercel에서 이 저장소를 Import 합니다.
-2. Framework는 Next.js로 자동 인식됩니다. 환경변수는 필수 항목이 없습니다.
+2. Framework는 Next.js로 자동 인식됩니다. 환경변수는 필수 항목이 없습니다(위 "환경변수" 절 참고).
 3. 배포 후 임시 도메인(`*.vercel.app`)이 발급됩니다.
 4. 개인 도메인을 연결하면 `NEXT_PUBLIC_SITE_URL` 환경변수에 실제 도메인을 넣어 주세요. (sitemap·OG URL에 사용)
 

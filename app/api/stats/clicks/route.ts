@@ -1,0 +1,53 @@
+import { NextResponse } from "next/server";
+import { readClickCounts } from "@/lib/clicks";
+import { PICKLE_INVITE_LINKS } from "@/lib/pickle";
+
+/**
+ * 클릭 수 조회 — `GET /api/stats/clicks`
+ *
+ * 집계 결과를 눈으로 확인하는 가장 가벼운 창구다. 외부에 공개해도 되는 숫자만
+ * 담고(초대장 이름·클릭 수·마지막 집계 시각), 주소·키는 절대 넣지 않는다.
+ * Supabase 환경변수가 아직 없으면 200 + configured:false 로 답해, 배포 직후에도
+ * "아직 설정 전"임을 바로 알 수 있게 한다.
+ */
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const counts = await readClickCounts(PICKLE_INVITE_LINKS.map((link) => link.slug));
+
+  if (counts === null) {
+    return NextResponse.json(
+      {
+        ok: false,
+        configured: false,
+        message:
+          "클릭 집계 저장소가 아직 연결되지 않았습니다(SILSSOK_SUPABASE_URL / SILSSOK_SUPABASE_ANON_KEY).",
+        clicks: [],
+        total: 0,
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+
+  const clicks = counts.map((count) => {
+    const invite = PICKLE_INVITE_LINKS.find((link) => link.slug === count.slug);
+    return {
+      slug: count.slug,
+      label: invite?.label ?? count.slug,
+      count: count.count,
+      updatedAt: count.updatedAt,
+    };
+  });
+
+  return NextResponse.json(
+    {
+      ok: true,
+      configured: true,
+      total: clicks.reduce((sum, click) => sum + click.count, 0),
+      clicks,
+    },
+    { status: 200, headers: { "Cache-Control": "no-store" } },
+  );
+}

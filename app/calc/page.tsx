@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { Calculator, HelpCircle, LineChart, PiggyBank, Receipt, Sparkles } from "lucide-react";
+import { BadgeCheck, Calculator, Clock, HelpCircle, LineChart, PiggyBank, Receipt, Sparkles } from "lucide-react";
 import UnitPriceCalculator from "@/components/calculators/UnitPriceCalculator";
 import SavingsCalculator from "@/components/calculators/SavingsCalculator";
 import SalaryCalculator from "@/components/calculators/SalaryCalculator";
+import PartTimePayCalculator from "@/components/calculators/PartTimePayCalculator";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "생활 계산기 3종 — 단위가격·예적금·연봉 실수령액",
+  title: "생활 계산기 4종 — 단위가격·예적금·연봉 실수령액·알바 급여",
   description:
-    "마트 단위가격 비교, 예적금 세후 이자, 연봉 실수령액을 바로 계산하세요. 회원가입 없이 입력만 하면 즉시 결과가 나오는 무료 생활 계산기입니다.",
+    "마트 단위가격 비교, 예적금 세후 이자, 연봉 실수령액, 최저임금 알바 급여와 주휴수당까지 바로 계산하세요. 회원가입 없이 입력만 하면 즉시 결과가 나오는 무료 생활 계산기입니다.",
   alternates: { canonical: "/calc" },
   openGraph: {
     url: "/calc",
-    title: "생활 계산기 3종 — 단위가격·예적금·연봉 실수령액",
+    title: "생활 계산기 4종 — 단위가격·예적금·연봉 실수령액·알바 급여",
     description:
-      "단위가격 비교, 예적금 실수령액, 연봉 실수령액을 실시간 차트와 함께 한 페이지에서 바로 계산합니다.",
+      "단위가격 비교, 예적금 실수령액, 연봉 실수령액, 2026·2027 최저임금 알바 급여·주휴수당을 실시간 계산과 함께 한 페이지에서 바로 계산합니다.",
   },
 };
 
@@ -54,9 +56,32 @@ const calculators = [
     accent: "violet" as const,
     Component: SalaryCalculator,
   },
+  {
+    id: "part-time",
+    number: "04",
+    title: "최저임금 알바 급여·주휴수당 계산기",
+    subtitle: "2026 · 2027 최저임금으로 주급·월급과 주휴수당",
+    description:
+      "시급과 주 근무시간을 넣으면 주휴수당, 연장근로 수당, 월·연 예상 급여를 계산합니다. 2026년(10,320원)과 2027년(10,700원) 최저임금을 기준으로 내 시급이 미달인지도 바로 확인할 수 있습니다.",
+    Icon: Clock,
+    accent: "amber" as const,
+    Component: PartTimePayCalculator,
+  },
 ];
 
 const faqs = [
+  {
+    q: "주휴수당은 어떤 경우에 받나요?",
+    a: "주 15시간 이상 근무하고 그 주의 소정근로일을 개근하면 주휴수당이 발생합니다(근로기준법 제55조). 금액은 주 소정근로시간/5(최대 8시간) × 시급으로 계산하며, 아르바이트 급여 계산기의 주휴수당 항목에서 바로 확인할 수 있습니다.",
+  },
+  {
+    q: "2026년 최저임금과 2027년 최저임금은 얼마인가요?",
+    a: "2026년은 시간급 10,320원(월 2,156,880원), 2027년은 시간급 10,700원(월 2,236,300원)입니다. 두 값 모두 고용노동부 고시이며, 계산기 상단에서 연도를 바꿔 내 시급과 비교할 수 있습니다.",
+  },
+  {
+    q: "세후 금액은 어떻게 계산하나요?",
+    a: "알바 급여 계산기의 '세후(간이)'는 연 예상 급여에 4대보험과 근로소득세 간이세액을 적용한 추정치입니다. 실제 공제는 3.3% 원천징수 여부, 4대보험 가입 여부, 부양가족 수에 따라 달라집니다.",
+  },
   {
     q: "계산 결과가 실제 금액과 다른 이유는?",
     a: "세금과 보험료는 소득·가구 구성·금융상품 조건에 따라 달라집니다. 이 사이트의 계산기는 공개된 세율과 요율을 기준으로 한 간이 추정이며, 정확한 금액은 급여명세서나 금융사 안내를 확인하세요.",
@@ -77,6 +102,8 @@ const accentBox = {
   sky: "bg-sky-50 text-sky-700 ring-sky-200/70 dark:bg-sky-500/10 dark:text-sky-300 dark:ring-sky-500/25",
   violet:
     "bg-violet-50 text-violet-700 ring-violet-200/70 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/25",
+  amber:
+    "bg-amber-50 text-amber-700 ring-amber-200/70 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-500/25",
 };
 
 export default function CalcPage() {
@@ -94,15 +121,15 @@ export default function CalcPage() {
         <div className="relative max-w-3xl">
           <Badge tone="brand" className="bg-white/70 backdrop-blur dark:bg-white/10">
             <Calculator className="h-3 w-3" aria-hidden />
-            생활 계산기 3종
+            생활 계산기 4종
           </Badge>
           <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-[34px] dark:text-white">
-            계산 3번이면 <span className="text-gradient">결제 전에 손해를 막습니다</span>
+            계산 4번이면 <span className="text-gradient">결제 전에 손해를 막습니다</span>
           </h1>
           <p className="mt-3 text-[14px] leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-300">
             마트에서 단위가격을 비교하고, 예적금 세후 이자를 확인하고, 연봉
-            실수령액으로 월 현금흐름을 가늠하세요. 모두 설치·로그인 없이 이 페이지에서
-            바로 계산됩니다.
+            실수령액으로 월 현금흐름을 가늠하고, 알바 시급으로 주휴수당까지 계산하세요.
+            모두 설치·로그인 없이 이 페이지에서 바로 계산됩니다.
           </p>
 
           <nav aria-label="계산기 바로가기" className="mt-5 flex flex-wrap gap-2">
@@ -117,8 +144,15 @@ export default function CalcPage() {
               </a>
             ))}
           </nav>
+
+          <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11.5px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200/70 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/25">
+            <BadgeCheck className="h-3 w-3" aria-hidden />
+            신규 · 2026·2027 최저임금 반영 알바 급여 계산기
+          </p>
         </div>
       </header>
+
+      <AdSlot />
 
       {calculators.map(({ id, number, title, subtitle, description, Icon, accent, Component }) => (
         <section

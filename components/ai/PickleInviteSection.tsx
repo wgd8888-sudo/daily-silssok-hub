@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
-import { PICKLE_INVITE_LINKS, PICKLE_TIPS } from "@/lib/pickle";
+import { PICKLE_INVITE_LINKS, PICKLE_TIPS, pickleGoPath } from "@/lib/pickle";
 
 /** 팁 순서대로 붙는 아이콘 — lib/pickle.ts 의 PICKLE_TIPS 와 같은 순서다. */
 const tipIcons = [Gift, Search, CalendarCheck, Mail, Calculator];
@@ -118,7 +118,7 @@ export function PickleInviteSection() {
               {inviteLinks.map((link, index) => (
                 <a
                   key={link.id}
-                  href={link.url}
+                  href={pickleGoPath(link.slug)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={buttonClass({
@@ -206,7 +206,7 @@ export function PickleInviteBanner() {
           {inviteLinks.map((link, index) => (
             <a
               key={link.id}
-              href={link.url}
+              href={pickleGoPath(link.slug)}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClass({

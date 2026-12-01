@@ -3,7 +3,7 @@ import { ArrowUpRight, Wallet } from "lucide-react";
 
 const links = [
   { href: "/quiz", label: "공공기관 퀴즈·경품" },
-  { href: "/calc", label: "생활 계산기 3종" },
+  { href: "/calc", label: "생활 계산기 4종" },
   { href: "/ai", label: "AI 구독·API 비교" },
   { href: "/benefits", label: "지원금 가이드" },
   { href: "/deals", label: "핫딜 체크리스트" },

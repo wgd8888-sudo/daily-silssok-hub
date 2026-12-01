@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Sparkles,
   Tag,
+  Timer,
   Wallet,
 } from "lucide-react";
 import QuizCard from "@/components/QuizCard";
@@ -64,6 +65,14 @@ const calculators = [
     Icon: LineChart,
     accent:
       "from-violet-500/15 to-indigo-500/5 text-violet-700 dark:text-violet-300",
+  },
+  {
+    href: "/calc#part-time",
+    title: "알바 급여·주휴수당",
+    description: "2026·2027 최저임금 기준 주급·월급",
+    Icon: Timer,
+    accent:
+      "from-amber-500/15 to-orange-500/5 text-amber-700 dark:text-amber-300",
   },
 ];
 
@@ -187,7 +196,7 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Calculator className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />
-                계산기 3종 제공
+                계산기 4종 제공
               </div>
               <div className="flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />
@@ -263,8 +272,8 @@ export default function HomePage() {
               accent="violet"
               icon={<Calculator className="h-5 w-5" aria-hidden />}
               eyebrow="Calculator"
-              title="생활 계산기 3종"
-              description="단위가격·예적금·연봉 실수령액을 슬라이더로 움직이며 실시간 차트로 확인합니다."
+              title="생활 계산기 4종"
+              description="단위가격·예적금·연봉 실수령액·알바 급여까지, 슬라이더를 움직이며 실시간 차트로 확인합니다."
               footer={
                 <span className="inline-flex items-center gap-1.5 text-violet-700 dark:text-violet-300">
                   설치·로그인 없이 즉시 계산
