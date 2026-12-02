@@ -4,10 +4,14 @@ import {
   ArrowUpRight,
   BadgeCheck,
   CircleCheck,
+  HelpCircle,
   Landmark,
   ListChecks,
 } from "lucide-react";
 import { benefitsData } from "@/lib/data";
+import { benefitsFaqs } from "@/lib/benefits-faq";
+import { faqPageJsonLd } from "@/lib/seo";
+import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { buttonClass } from "@/components/ui/Button";
@@ -26,8 +30,15 @@ export const metadata: Metadata = {
 };
 
 export default function BenefitsPage() {
+  // 화면 아래 자주 묻는 질문과 같은 문답으로 FAQ 리치 결과용 구조화 데이터를 만든다.
+  const faqJsonLd = faqPageJsonLd(benefitsFaqs);
+
   return (
     <div className="space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <header className="relative overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white p-6 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:p-8">
         <div aria-hidden className="mesh absolute inset-0 opacity-70" />
         <div className="relative max-w-3xl">
@@ -134,6 +145,40 @@ export default function BenefitsPage() {
           </Reveal>
         ))}
       </div>
+
+      <section aria-labelledby="faq-title" className="space-y-3">
+        <h2
+          id="faq-title"
+          className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-zinc-300">
+            <HelpCircle className="h-4 w-4" aria-hidden />
+          </span>
+          지원금 확인·신청, 자주 묻는 질문
+        </h2>
+        <p className="text-[12.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+          금액과 기간은 공고마다 다르니, 아래 기준으로 공고문을 한 번 더 확인하세요.
+        </p>
+        <div className="space-y-2">
+          {benefitsFaqs.map((faq, index) => (
+            <Accordion
+              key={faq.q}
+              title={
+                <span className="text-[13.5px]">
+                  <span className="mr-1.5 text-brand-600 dark:text-brand-400">Q.</span>
+                  {faq.q}
+                </span>
+              }
+              defaultOpen={index === 0}
+              className="bg-white dark:bg-zinc-900/60"
+            >
+              <p className="text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {faq.a}
+              </p>
+            </Accordion>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

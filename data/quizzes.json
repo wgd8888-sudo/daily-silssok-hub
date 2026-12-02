@@ -1,7 +1,40 @@
 {
-  "updatedAt": "2026-12-01T09:40:00+09:00",
+  "updatedAt": "2026-12-02T09:40:00+09:00",
   "note": "이 파일만 갱신하면 /quiz 페이지가 그대로 반영됩니다. 마감일(endDate)이 지난 항목은 자동으로 '마감'으로 표시됩니다.",
   "items": [
+    {
+      "id": "kdca-health-talk-2026",
+      "title": "국민 제안 캠페인 건강 궁금증 톡(Talk) 이벤트",
+      "host": "질병관리청",
+      "hostType": "중앙부처",
+      "category": "설문",
+      "prize": "모바일 커피 쿠폰 2만원권",
+      "prizeType": "커피·기프티콘",
+      "prizeAmount": 20000,
+      "winners": 50,
+      "entryType": "주관식 제안 설문",
+      "estimatedMinutes": 5,
+      "startDate": "2026-11-25",
+      "endDate": "2026-12-09",
+      "announceDate": "2026-12-16",
+      "eligibility": "국민 누구나 (회원가입 없이 참여)",
+      "summary": "국가건강정보포털이 일상에서 궁금했던 건강·질병 정보를 국민에게 직접 묻는 제안 캠페인입니다. 궁금한 주제와 그 이유, 더 알고 싶은 내용을 적어 내면 전문가 검토를 거쳐 새 건강정보 콘텐츠로 만들어 갑니다. 참여자 중 50명을 추첨해 모바일 커피 쿠폰 2만원권을 보냅니다.",
+      "howTo": [
+        "국가건강정보포털 공지의 이벤트 링크나 QR코드로 설문에 들어갑니다.",
+        "개인정보 수집·이용에 동의하고 이메일 주소를 입력합니다.",
+        "궁금한 건강·질병 정보와 그 이유, 구체적으로 알고 싶은 내용을 적어 제출합니다."
+      ],
+      "link": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/notice/noticeView.do?notice_sn=281",
+      "linkLabel": "이벤트 공지 보기",
+      "sourceLink": "https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/notice/noticeView.do?notice_sn=281",
+      "tags": [
+        "설문",
+        "커피",
+        "5분",
+        "로그인 불필요",
+        "건강"
+      ]
+    },
     {
       "id": "koreapost-newyear-stamp-quiz-2026",
       "title": "한국우표포털 연하우표 발행 기념 이벤트",

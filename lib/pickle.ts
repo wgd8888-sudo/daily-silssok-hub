@@ -3,7 +3,7 @@
  *
  * 초대 링크는 사람마다 발급되는 고유 주소라서, 한쪽이 막혀도 다른 쪽으로
  * 들어올 수 있도록 여러 개를 함께 둔다. 화면에서는 항상 새 탭으로 연다.
- * 셋 다 같은 피클로 들어가는 초대장이므로 순서에 뜻은 없고, 위에서부터
+ * 넷 다 같은 피클로 들어가는 초대장이므로 순서에 뜻은 없고, 위에서부터
  * 차례로 보여 준다.
  *
  * 버튼이 가리키는 주소는 외부 초대 주소가 아니라 사이트 안의 `/go/<slug>` 다.
@@ -50,6 +50,12 @@ export const PICKLE_INVITE_LINKS: PickleInviteLink[] = [
     label: "3번 초대장으로 시작",
     slug: "pickle-3",
     url: "https://pickle.com/i/Z9MJQMQSLPWR",
+  },
+  {
+    id: "invite-4",
+    label: "4번 초대장으로 시작",
+    slug: "pickle-4",
+    url: "https://pickle.com/i/RGMZNBLV5MZK",
   },
 ];
 
