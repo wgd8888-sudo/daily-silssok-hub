@@ -56,9 +56,9 @@ export const metadata: Metadata = {
     description: defaultDescription,
   },
   twitter: {
+    // 카드 형태만 정한다. 제목·설명·이미지는 페이지 메타데이터(og)를 그대로 쓰도록
+    // 여기서 값을 박지 않는다(서브페이지에서 사이트 대표 제목이 뜨는 것을 막는다).
     card: "summary_large_image",
-    title: defaultTitle,
-    description: defaultDescription,
   },
   robots: {
     index: true,
