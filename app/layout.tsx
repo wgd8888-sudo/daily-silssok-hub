@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -148,6 +149,8 @@ export default function RootLayout({
         </ThemeProvider>
         {/* Vercel Web Analytics: 쿠키 없이 방문자·페이지뷰만 집계한다(Hobby 무료). */}
         <Analytics />
+        {/* Vercel Speed Insights: 실제 방문자의 Core Web Vitals(LCP·INP·CLS)를 모은다. */}
+        <SpeedInsights />
       </body>
     </html>
   );

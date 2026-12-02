@@ -1,9 +1,17 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/app/layout";
+import { PAGE_LAST_MODIFIED } from "@/lib/sitemap-dates";
 
+/**
+ * 사이트맵. `lastmod` 는 `lib/sitemap-dates.ts` 의 URL별 실제 수정일을 쓴다.
+ * (빌드 시각을 전부 똑같이 넣으면 크롤러가 변경 여부를 구분하지 못한다.)
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-  const routes: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
+  const routes: {
+    path: keyof typeof PAGE_LAST_MODIFIED;
+    priority: number;
+    changeFrequency: "daily" | "weekly" | "monthly";
+  }[] = [
     { path: "/", priority: 1, changeFrequency: "daily" },
     { path: "/quiz", priority: 0.9, changeFrequency: "daily" },
     { path: "/calc", priority: 0.9, changeFrequency: "weekly" },
@@ -17,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route) => ({
     url: `${siteUrl}${route.path === "/" ? "" : route.path}`,
-    lastModified,
+    lastModified: PAGE_LAST_MODIFIED[route.path],
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));

@@ -28,7 +28,6 @@ import {
   aiPlansData,
   formatMonthlyPrice,
   hasAnyAffiliate,
-  parseAiCalcQuery,
   planMonthlyKrw,
 } from "@/lib/ai";
 import { siteUrl } from "@/app/layout";
@@ -114,26 +113,11 @@ const faqs = [
   },
 ];
 
-export default async function AiPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  // 공유 링크(?tokens=&rate=)로 들어오면 첫 화면부터 그 값으로 계산한다.
-  const params = await searchParams;
-  const initialCalc = parseAiCalcQuery(
-    new URLSearchParams(
-      Object.entries(params).flatMap(([key, value]) =>
-        value === undefined
-          ? []
-          : ([[key, Array.isArray(value) ? (value[0] ?? "") : value]] as [
-              string,
-              string,
-            ][]),
-      ),
-    ).toString(),
-  );
-
+export default function AiPage() {
+  // 이 페이지는 검색어 파라미터를 서버에서 읽지 않는다.
+  // 들어온 ?tokens=&rate= 는 계산기(클라이언트)가 마운트 때 주소창에서 읽으므로,
+  // 본문 전체를 정적 HTML로 미리 만들어 CDN 캐시(x-vercel-cache: HIT)에 그대로
+  // 실을 수 있다.
   const available = aiPlans.filter((plan) => plan.status === "available");
   const cheapest = available.reduce((best, plan) =>
     planMonthlyKrw(plan) < planMonthlyKrw(best) ? plan : best,
@@ -150,6 +134,7 @@ export default async function AiPage({
   );
 
   const faqJsonLd = faqPageJsonLd(faqs);
+  const bigtechPlans = aiPlans.filter((plan) => plan.group === "bigtech");
 
   /** 계산기를 소프트웨어로 알리고, 예시 사용량 URL 을 함께 넘긴다. */
   const calcJsonLd = {
@@ -333,10 +318,7 @@ export default async function AiPage({
       </div>
 
       <div id="ai-calc" className="scroll-mt-24">
-        <AiCostCalculator
-          plans={aiPlans.filter((plan) => plan.group === "bigtech")}
-          initialValues={initialCalc}
-        />
+        <AiCostCalculator plans={bigtechPlans} />
       </div>
 
       {/* 사용량 프리셋 바로가기 — 검색·공유용 정적 링크 */}
@@ -355,7 +337,9 @@ export default async function AiPage({
         <ul className="mt-3 flex flex-wrap gap-2">
           {AI_CALC_PRESETS.map((preset) => (
             <li key={preset.id}>
-              <Link
+              {/* 프리셋은 정적 페이지의 공유 링크다. 새 문서로 이동해야 서버가
+                  준비한 정적 HTML과 함께 주소창 값을 계산기가 읽는다. */}
+              <a
                 href={`/ai?tokens=${preset.tokens}&rate=${aiPlansData.apiBaselineUsdPerMillionTokens}#ai-calc`}
                 className="inline-flex items-center gap-1 rounded-xl border border-zinc-200 bg-white px-3 py-2 text-[12px] font-bold text-zinc-700 transition hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:text-brand-300"
               >
@@ -364,7 +348,7 @@ export default async function AiPage({
                   {preset.tokens}M
                 </span>
                 <ArrowRight className="h-3 w-3" aria-hidden />
-              </Link>
+              </a>
             </li>
           ))}
         </ul>

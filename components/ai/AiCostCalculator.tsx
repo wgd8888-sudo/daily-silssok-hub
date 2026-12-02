@@ -30,8 +30,8 @@ import {
   approxMonthlyKrw,
   buildAiCalcQuery,
   formatMonthlyPrice,
+  parseAiCalcQuery,
   planMonthlyKrw,
-  type AiCalcValues,
 } from "@/lib/ai";
 import {
   breakEvenTokensMillions,
@@ -52,19 +52,14 @@ import { Button } from "@/components/ui/Button";
 
 export default function AiCostCalculator({
   plans,
-  initialValues,
 }: {
   plans: AiPlan[];
-  /** 서버가 공유 링크 쿼리(?tokens=&rate=)에서 읽은 시작값 */
-  initialValues?: Partial<AiCalcValues>;
 }) {
   const { theme } = useTheme();
   const colors = chartColors(theme === "dark");
-  const [tokens, setTokens] = useState(
-    initialValues?.tokens ?? "20",
-  );
+  const [tokens, setTokens] = useState("20");
   const [unitPrice, setUnitPrice] = useState(
-    initialValues?.rate ?? String(aiPlansData.apiBaselineUsdPerMillionTokens),
+    String(aiPlansData.apiBaselineUsdPerMillionTokens),
   );
 
   const monthlyTokens = Math.max(0, toNumber(tokens));
@@ -72,15 +67,19 @@ export default function AiCostCalculator({
   const usdKrw = aiPlansData.fx.usdKrw;
 
   /**
-   * 다른 프리셋 링크로 클라이언트 이동하면 서버가 새 쿼리를 props 로 내려 준다.
-   * 그때만 계산기 값을 그 값으로 맞춘다.
+   * 공유 링크(?tokens=&rate=)나 프리셋 링크로 들어오면 그 값에서 시작한다.
+   *
+   * 이 계산기를 쓰는 `/ai` 페이지는 정적 페이지라 서버가 쿼리를 읽지 못하므로,
+   * 주소창은 마운트 때 한 번만 읽는다. 프리셋 링크는 새 문서로 이동하므로
+   * 링크를 누를 때마다 이 효과가 다시 돈다.
    */
   useEffect(() => {
-    if (initialValues?.tokens !== undefined) setTokens(initialValues.tokens);
-    if (initialValues?.rate !== undefined) setUnitPrice(initialValues.rate);
-    // initialValues 객체는 렌더마다 새로 만들어지므로 값만 의존성으로 본다.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialValues?.tokens, initialValues?.rate]);
+    const search = window.location.search;
+    if (!search) return;
+    const parsed = parseAiCalcQuery(search);
+    if (parsed.tokens !== undefined) setTokens(parsed.tokens);
+    if (parsed.rate !== undefined) setUnitPrice(parsed.rate);
+  }, []);
 
   /** 지금 값을 주소창에 반영해, 복사한 링크가 같은 계산을 열게 한다. */
   useEffect(() => {
