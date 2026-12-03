@@ -285,7 +285,7 @@ export default async function QuizDetailPage({
             </h2>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {[
-                `마감일 ${formatKoreanDate(item.endDate)}(${detail.ddayText}) 확인`,
+                `마감일 ${formatKoreanDate(item.endDate)} (${detail.ddayText}) 확인`,
                 `경품 ${item.prize}${item.winners ? ` · ${item.winners.toLocaleString("ko-KR")}명` : ""}`,
                 `당첨 발표 ${item.announceDate ? formatKoreanDate(item.announceDate) : "공지 확인"}`,
                 `참여 조건 ${item.eligibility}`,

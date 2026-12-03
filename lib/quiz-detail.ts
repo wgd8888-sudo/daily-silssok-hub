@@ -471,7 +471,7 @@ export function buildQuizDetail(item: QuizItem, today: string): QuizDetail {
     charCount,
     seoTitle,
     seoDescription,
-    updatedAtLabel: `${formatDotDate(quizData.updatedAt.slice(0, 10))} 기준`,
+    updatedAtLabel: formatDotDate(quizData.updatedAt.slice(0, 10)),
   };
 }
 

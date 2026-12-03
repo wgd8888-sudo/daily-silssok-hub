@@ -69,7 +69,7 @@ export function RichParagraph({
   return (
     <p
       className={cn(
-        "text-[13.5px] leading-[1.85] text-zinc-600 dark:text-zinc-300 sm:text-[14px]",
+        "break-words text-[13.5px] leading-[1.85] text-zinc-600 [overflow-wrap:anywhere] dark:text-zinc-300 sm:text-[14px]",
         className,
       )}
     >
