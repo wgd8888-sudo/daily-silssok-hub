@@ -4,6 +4,7 @@
   "items": [
     {
       "id": "kdca-health-talk-2026",
+      "eventNo": 1,
       "title": "국민 제안 캠페인 건강 궁금증 톡(Talk) 이벤트",
       "host": "질병관리청",
       "hostType": "중앙부처",
@@ -37,6 +38,7 @@
     },
     {
       "id": "koreapost-newyear-stamp-quiz-2026",
+      "eventNo": 2,
       "title": "한국우표포털 연하우표 발행 기념 이벤트",
       "host": "한국우편사업진흥원",
       "hostType": "공공기관",
@@ -70,6 +72,7 @@
     },
     {
       "id": "krice-listening-quiz-2026",
+      "eventNo": 3,
       "title": "2026 쌀력고사 듣기평가 이벤트",
       "host": "한국쌀산업연합회",
       "hostType": "공공기관",
@@ -102,6 +105,7 @@
     },
     {
       "id": "jeju-tour-bigdata-survey-2-2026",
+      "eventNo": 4,
       "title": "제주관광빅데이터플랫폼 사용자 2차 만족도 조사",
       "host": "제주관광공사",
       "hostType": "공공기관",
@@ -129,6 +133,7 @@
     },
     {
       "id": "kepco-power-quiz-2026-11",
+      "eventNo": 5,
       "title": "전력을 다해 맞혀라! 전력퀴즈",
       "host": "한국전력공사",
       "hostType": "공공기관",
@@ -156,6 +161,7 @@
     },
     {
       "id": "seoul-youngtech-survey-2026",
+      "eventNo": 6,
       "title": "서울 영테크 홈페이지 만족도 조사",
       "host": "서울특별시",
       "hostType": "지자체",
@@ -183,6 +189,7 @@
     },
     {
       "id": "gyeonggi-newsportal-survey-2026",
+      "eventNo": 7,
       "title": "경기도뉴스포털 이용실태·만족도 조사",
       "host": "경기도",
       "hostType": "지자체",
@@ -211,6 +218,7 @@
     },
     {
       "id": "mois-goodprice-survey-2026",
+      "eventNo": 8,
       "title": "착한가격업소 및 홈페이지 이용자 만족도 조사",
       "host": "행정안전부",
       "hostType": "중앙부처",
@@ -239,6 +247,7 @@
     },
     {
       "id": "airkorea-dust-season-quiz-2026",
+      "eventNo": 9,
       "title": "제8차 미세먼지 계절관리제 QUIZ EVENT",
       "host": "기후에너지환경부",
       "hostType": "중앙부처",
@@ -266,6 +275,7 @@
     },
     {
       "id": "gyeonggi-newsletter-hot-quiz-2026",
+      "eventNo": 10,
       "title": "나의 경기도 핫 구독자 현상 수배 퀴즈",
       "host": "경기도",
       "hostType": "지자체",
@@ -293,6 +303,7 @@
     },
     {
       "id": "seoul-on-satisfaction-survey-2026",
+      "eventNo": 11,
       "title": "서울온 만족도 조사",
       "host": "서울특별시",
       "hostType": "지자체",
@@ -320,6 +331,7 @@
     },
     {
       "id": "nps-webzine-ox-quiz-2026-h2",
+      "eventNo": 12,
       "title": "내 곁에 국민연금 웹진 OX 퀴즈",
       "host": "국민연금공단",
       "hostType": "공공기관",

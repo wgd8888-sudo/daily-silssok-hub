@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
+  BookOpen,
   CalendarClock,
   Clock3,
   Flame,
@@ -12,6 +14,7 @@ import {
   Users,
 } from "lucide-react";
 import type { QuizItem } from "@/lib/data";
+import { eventCode } from "@/lib/data";
 import { dayLabel, daysUntil, formatDotDate, formatKoreanDate } from "@/lib/date";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -61,6 +64,13 @@ export default function QuizCard({
 
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-1.5">
+          <Link
+            href={`/quiz/${item.id}`}
+            aria-label={`${eventCode(item.eventNo)} ${item.title} 상세 안내`}
+            className="inline-flex items-center rounded-lg bg-brand-600 px-2 py-1 text-[11px] font-extrabold tabular-nums tracking-[0.06em] text-white transition hover:bg-brand-700 dark:bg-brand-500 dark:text-brand-950 dark:hover:bg-brand-400"
+          >
+            {eventCode(item.eventNo)}
+          </Link>
           <Badge tone="neutral">{item.hostType}</Badge>
           <Badge tone={item.category === "퀴즈" ? "violet" : "sky"}>
             {item.category}
@@ -85,7 +95,9 @@ export default function QuizCard({
           {item.host}
         </p>
         <h3 className="mt-1.5 text-[15px] font-bold leading-snug text-zinc-900 transition-colors group-hover:text-brand-700 dark:text-white dark:group-hover:text-brand-300">
-          {item.title}
+          <Link href={`/quiz/${item.id}`} className="outline-none focus-visible:underline">
+            {item.title}
+          </Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
           {item.summary}
@@ -163,7 +175,14 @@ export default function QuizCard({
         </p>
       </Accordion>
 
-      <div className="mt-auto">
+      <div className="mt-auto flex items-stretch gap-2">
+        <Link
+          href={`/quiz/${item.id}`}
+          className="inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-[12.5px] font-semibold text-zinc-600 transition hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-brand-500/40 dark:hover:text-brand-300"
+        >
+          <BookOpen className="h-3.5 w-3.5" aria-hidden />
+          상세 안내
+        </Link>
         <a
           href={item.link}
           target="_blank"
@@ -171,14 +190,16 @@ export default function QuizCard({
           aria-disabled={closed}
           tabIndex={closed ? -1 : undefined}
           className={cn(
-            "inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all",
+            "inline-flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-[12.5px] font-semibold transition-all",
             closed
               ? "cursor-not-allowed bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500"
               : "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-100",
           )}
         >
-          {closed ? "마감된 이벤트" : item.linkLabel}
-          {closed ? null : <ArrowUpRight className="h-4 w-4" aria-hidden />}
+          <span className="truncate">
+            {closed ? "마감된 이벤트" : item.linkLabel}
+          </span>
+          {closed ? null : <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />}
         </a>
       </div>
     </motion.article>

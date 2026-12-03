@@ -20,7 +20,7 @@ export const revalidate = 1800;
 export const metadata: Metadata = {
   title: "공공기관 퀴즈·설문 경품 모음 (마감일 D-Day)",
   description:
-    "경기도·제주관광공사·한국전력·행정안전부 등 공공기관이 진행하는 퀴즈와 설문 이벤트를 마감일 D-Day, 경품, 참여 방법과 함께 정리했습니다. 경품 수령 방법과 중복 응모 규정 같은 자주 묻는 질문도 함께 확인하세요.",
+    "경기도·제주관광공사·한국전력·행정안전부 등 공공기관이 진행하는 퀴즈와 설문 이벤트를 고유 번호와 마감일 D-Day, 경품, 참여 방법으로 정리했습니다. 이벤트마다 상세 안내 페이지와 공식 공지 링크를 함께 제공합니다.",
   alternates: { canonical: "/quiz" },
   openGraph: {
     url: "/quiz",
@@ -83,6 +83,10 @@ export default function QuizPage() {
             주최 기관이 공개한 공지를 기준으로 마감일, 경품, 참여 조건을
             정리했습니다. 현재 진행중인 이벤트는 {open.length}건이며, 마감일이
             지나면 자동으로 ‘마감’으로 바뀝니다.
+            <span className="mt-1 block text-[12.5px] text-zinc-500 dark:text-zinc-400">
+              카드의 고유 번호를 누르면 이벤트별 상세 안내(참여 방법·정답 확인
+              포인트·공식 링크)로 이동합니다.
+            </span>
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-zinc-500 backdrop-blur dark:border-zinc-700/70 dark:bg-white/5 dark:text-zinc-400">
             데이터 기준 {formatUpdatedAt(quizData.updatedAt)}

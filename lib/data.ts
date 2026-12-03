@@ -8,6 +8,8 @@ export type PrizeType = "네이버페이" | "모바일 상품권" | "커피·기
 
 export type QuizItem = {
   id: string;
+  /** 이벤트 고유 번호 — 화면에는 `#001` 로 보인다. */
+  eventNo: number;
   title: string;
   host: string;
   hostType: string;
@@ -56,6 +58,29 @@ export type DealChecklistGroup = {
 };
 
 export const quizData = quizzesRaw as QuizFile;
+
+/**
+ * 이벤트 고유 번호를 화면 표기(`#001`)로 바꾼다.
+ * 목록 카드·상세 페이지·요약 카드가 모두 이 함수를 써서 표기가 어긋나지 않게 한다.
+ */
+export function eventCode(eventNo: number): string {
+  return `#${String(eventNo).padStart(3, "0")}`;
+}
+
+/** 상세 페이지 주소(`/quiz/<id>`) */
+export function quizDetailPath(item: Pick<QuizItem, "id">): string {
+  return `/quiz/${item.id}`;
+}
+
+/** 주소의 id 로 이벤트를 찾는다. 없으면 null. */
+export function quizBySlug(slug: string): QuizItem | null {
+  return quizData.items.find((item) => item.id === slug) ?? null;
+}
+
+/** 고유 번호로 이벤트를 찾는다. 없으면 null. */
+export function quizByNo(eventNo: number): QuizItem | null {
+  return quizData.items.find((item) => item.eventNo === eventNo) ?? null;
+}
 export const benefitsData = benefitsRaw as { updatedAt: string; items: BenefitItem[] };
 export const dealsData = dealsRaw as {
   updatedAt: string;

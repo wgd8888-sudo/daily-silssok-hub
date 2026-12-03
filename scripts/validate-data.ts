@@ -229,7 +229,21 @@ if (!quizFile) {
 } else {
   const data = validateWith(quizFileSchema, quizFile, "data/quizzes.json");
   if (data) {
-    notes.push(`data/quizzes.json: 퀴즈·설문 ${data.items.length}건 통과`);
+    const numbers = data.items.map((item) => item.eventNo).sort((a, b) => a - b);
+    notes.push(
+      `data/quizzes.json: 퀴즈·설문 ${data.items.length}건 통과 (eventNo #${String(
+        numbers[0],
+      ).padStart(3, "0")}~#${String(numbers[numbers.length - 1]).padStart(
+        3,
+        "0",
+      )})`,
+    );
+    notes.push(
+      `data/quizzes.json: 상세 페이지 ${data.items.length}개 (${data.items
+        .map((item) => `/quiz/${item.id}`)
+        .slice(0, 3)
+        .join(", ")} …)`,
+    );
     checkFreshness("data/quizzes.json", data.updatedAt);
   }
 }

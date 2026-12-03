@@ -58,6 +58,15 @@ const stringList = (min = 1, max = 12) =>
 export const quizItemSchema = z
   .object({
     id: slug,
+    /**
+     * 이벤트 고유 번호. 화면에는 `#001` 처럼 보인다.
+     * 1부터 빠짐없이 이어지고 겹치지 않아야 한다(아래 superRefine).
+     */
+    eventNo: z
+      .number()
+      .int("eventNo 는 정수여야 합니다")
+      .positive("eventNo 는 1 이상이어야 합니다")
+      .max(9999, "eventNo 는 9999 이하로 유지하세요"),
     title: shortText,
     host: shortText,
     hostType: z.enum(["공공기관", "지자체", "중앙부처"]),
@@ -90,6 +99,7 @@ export const quizFileSchema = z
   .strict()
   .superRefine((file, ctx) => {
     const ids = new Set<string>();
+    const eventNos = new Set<number>();
     for (const [index, item] of file.items.entries()) {
       if (ids.has(item.id)) {
         ctx.addIssue({
@@ -99,6 +109,15 @@ export const quizFileSchema = z
         });
       }
       ids.add(item.id);
+
+      if (eventNos.has(item.eventNo)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items", index, "eventNo"],
+          message: `중복된 eventNo 입니다: ${item.eventNo}`,
+        });
+      }
+      eventNos.add(item.eventNo);
 
       if (item.endDate < item.startDate) {
         ctx.addIssue({
@@ -112,6 +131,27 @@ export const quizFileSchema = z
           code: "custom",
           path: ["items", index, "announceDate"],
           message: "announceDate 가 endDate 보다 빠릅니다",
+        });
+      }
+    }
+
+    // 번호는 1부터 빠짐없이 이어져야 한다. 새 이벤트는 마지막 번호 + 1 로 붙인다
+    // (번호가 비면 상세 페이지 주소와 목록 번호가 어긋난다).
+    for (let no = 1; no <= file.items.length; no += 1) {
+      if (!eventNos.has(no)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items"],
+          message: `eventNo ${no} 이 비어 있습니다. 1부터 ${file.items.length}까지 빠짐없이 부여하세요`,
+        });
+      }
+    }
+    for (const no of eventNos) {
+      if (no > file.items.length) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["items"],
+          message: `eventNo ${no} 이 항목 수(${file.items.length})보다 큽니다`,
         });
       }
     }

@@ -31,6 +31,24 @@ const CONTENT_UPDATED_AT = {
   "/benefits": "2026-12-02",
 } as const;
 
+/**
+ * `/quiz` 화면 구조를 바꾸거나 이벤트 상세 페이지를 새로 만들었을 때의 날짜.
+ * 데이터(`updatedAt`)는 공지 확인일이라, 화면을 고친 날과 다를 수 있다.
+ */
+export const QUIZ_SCREEN_UPDATED_AT = "2026-12-03";
+
+/**
+ * `/quiz/<id>` 상세 페이지별 `lastmod`.
+ * 이벤트 내용은 `data/quizzes.json` 에서 오므로 데이터 갱신일을 쓰고,
+ * 상세 페이지 자체를 새로 만든 날보다 빠르지 않게 맞춘다.
+ */
+export const QUIZ_DETAIL_LAST_MODIFIED: Record<string, string> = Object.fromEntries(
+  quizData.items.map((item) => [
+    `/quiz/${item.id}`,
+    latestDay(day(quizData.updatedAt), QUIZ_SCREEN_UPDATED_AT),
+  ]),
+);
+
 export const PAGE_LAST_MODIFIED = {
   "/": latestDay(
     day(quizData.updatedAt),
@@ -38,7 +56,7 @@ export const PAGE_LAST_MODIFIED = {
     day(benefitsData.updatedAt),
     day(aiPlansData.updatedAt),
   ),
-  "/quiz": day(quizData.updatedAt),
+  "/quiz": latestDay(day(quizData.updatedAt), QUIZ_SCREEN_UPDATED_AT),
   "/calc": CONTENT_UPDATED_AT["/calc"],
   "/ai": latestDay(CONTENT_UPDATED_AT["/ai"], day(aiPlansData.updatedAt)),
   "/benefits": latestDay(

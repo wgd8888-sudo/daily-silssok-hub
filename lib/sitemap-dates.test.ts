@@ -2,7 +2,13 @@ import { describe, expect, it } from "vitest";
 import { aiPlansData } from "./ai";
 import { dealsData, quizData } from "./data";
 import { THREE_D_VERIFIED_AT } from "./three-d";
-import { PAGE_LAST_MODIFIED, day, latestDay } from "./sitemap-dates";
+import {
+  PAGE_LAST_MODIFIED,
+  QUIZ_DETAIL_LAST_MODIFIED,
+  QUIZ_SCREEN_UPDATED_AT,
+  day,
+  latestDay,
+} from "./sitemap-dates";
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -33,7 +39,9 @@ describe("사이트맵 lastmod", () => {
   it("페이지마다 날짜가 같지 않고, 데이터 수정일을 그대로 쓴다", () => {
     const values = Object.values(PAGE_LAST_MODIFIED);
     expect(new Set(values).size).toBeGreaterThan(1);
-    expect(PAGE_LAST_MODIFIED["/quiz"]).toBe(day(quizData.updatedAt));
+    expect(PAGE_LAST_MODIFIED["/quiz"]).toBe(
+      latestDay(day(quizData.updatedAt), QUIZ_SCREEN_UPDATED_AT),
+    );
     expect(PAGE_LAST_MODIFIED["/deals"]).toBe(
       day(dealsData.curated.updatedAt),
     );
@@ -58,5 +66,18 @@ describe("사이트맵 lastmod", () => {
       "2026-12-02",
     );
     expect(day("2026-12-02T09:40:00+09:00")).toBe("2026-12-02");
+  });
+
+  it("퀴즈 상세 페이지 URL 이 모두 사이트맵 대상에 들어 있다", () => {
+    expect(Object.keys(QUIZ_DETAIL_LAST_MODIFIED)).toHaveLength(
+      quizData.items.length,
+    );
+    for (const item of quizData.items) {
+      const path = `/quiz/${item.id}`;
+      expect(QUIZ_DETAIL_LAST_MODIFIED[path], path).toBe(
+        latestDay(day(quizData.updatedAt), QUIZ_SCREEN_UPDATED_AT),
+      );
+      expect(path).toMatch(/^\/quiz\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    }
   });
 });
