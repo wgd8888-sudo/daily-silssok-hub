@@ -54,6 +54,35 @@ describe("이벤트 고유 번호(eventNo)", () => {
       result.error?.issues.some((issue) => issue.message.includes("이 비어 있습니다")),
     ).toBe(true);
   });
+
+  it("스키마가 빈 정답 목록과 너무 긴 정답 메모를 막는다", () => {
+    const [first, ...rest] = quizData.items;
+
+    const emptyAnswers = quizFileSchema.safeParse({
+      ...quizData,
+      items: [{ ...first, answers: [] }, ...rest],
+    });
+    expect(emptyAnswers.success).toBe(false);
+
+    const longNote = quizFileSchema.safeParse({
+      ...quizData,
+      items: [{ ...first, answerNote: "가".repeat(301) }, ...rest],
+    });
+    expect(longNote.success).toBe(false);
+
+    const ok = quizFileSchema.safeParse({
+      ...quizData,
+      items: [
+        {
+          ...first,
+          answers: [{ question: "공식 페이지에서 확인한 문항", answer: "정답" }],
+          answerNote: "공지 원문에서 확인",
+        },
+        ...rest,
+      ],
+    });
+    expect(ok.success).toBe(true);
+  });
 });
 
 describe("상세 페이지 본문", () => {
@@ -106,13 +135,14 @@ describe("상세 페이지 본문", () => {
       const raw = detail.sections
         .map((section) =>
           section.blocks
-            .flatMap((block) =>
-              block.type === "p"
-                ? [block.text]
-                : block.type === "dl"
-                  ? block.items.map((entry) => entry.desc)
-                  : block.items,
-            )
+            .flatMap((block) => {
+              if (block.type === "p") return [block.text];
+              if (block.type === "dl") return block.items.map((entry) => entry.desc);
+              if (block.type === "answers") {
+                return block.items.map((entry) => entry.answer);
+              }
+              return block.items;
+            })
             .join(" "),
         )
         .join(" ");
@@ -122,12 +152,43 @@ describe("상세 페이지 본문", () => {
     }
   });
 
-  it("확인되지 않은 정답을 지어내지 않는다", () => {
+  it("확인되지 않은 정답은 적지 않고, 확인된 정답만 보여 준다", () => {
     for (const detail of details) {
       const text = detail.sections.map(sectionPlainText).join("\n");
       expect(text).toContain("공식 응모 페이지");
-      if (detail.item.category === "퀴즈") {
+      if (detail.item.category === "설문") continue;
+      const answers = detail.item.answers ?? [];
+      if (answers.length === 0) {
         expect(text).toContain("확인되지 않은 정답은 적지 않았습니다");
+        expect(detail.sections[2].blocks.some((block) => block.type === "answers")).toBe(
+          false,
+        );
+      } else {
+        expect(text).not.toContain("확인되지 않은 정답은 적지 않았습니다");
+      }
+    }
+  });
+
+  it("확인된 정답은 ③ 섹션 맨 위 카드로 들어가고 복사 텍스트에도 남는다", () => {
+    const confirmed = details.filter((detail) => (detail.item.answers ?? []).length > 0);
+    expect(confirmed.length).toBeGreaterThan(0);
+
+    for (const detail of confirmed) {
+      const hints = detail.sections[2];
+      expect(hints.heading).toContain("정답");
+
+      const first = hints.blocks[0];
+      expect(first.type).toBe("answers");
+      if (first.type !== "answers") continue;
+      expect(first.title).toBe("확인된 정답");
+      expect(first.items).toEqual(detail.item.answers);
+
+      for (const entry of detail.item.answers ?? []) {
+        expect(detail.copyText).toContain(entry.answer);
+        expect(detail.copyText).toContain(entry.question);
+      }
+      if (detail.item.answerNote) {
+        expect(detail.copyText).toContain(detail.item.answerNote);
       }
     }
   });

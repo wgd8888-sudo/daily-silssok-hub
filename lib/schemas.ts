@@ -51,6 +51,17 @@ const slug = z
 const stringList = (min = 1, max = 12) =>
   z.array(z.string().trim().min(1).max(200)).min(min).max(max);
 
+/**
+ * 공식 페이지에서 직접 확인한 정답 한 줄.
+ * 확인하지 못한 문항은 넣지 않는다(추측 금지).
+ */
+const quizAnswerSchema = z
+  .object({
+    question: z.string().trim().min(2).max(160),
+    answer: z.string().trim().min(1).max(120),
+  })
+  .strict();
+
 /* ------------------------------------------------------------------ */
 /* 퀴즈·설문 데이터                                                     */
 /* ------------------------------------------------------------------ */
@@ -87,6 +98,13 @@ export const quizItemSchema = z
     linkLabel: shortText,
     sourceLink: httpsUrl.optional(),
     tags: stringList(1, 10).optional(),
+    /**
+     * 공식 공지·응모 페이지에서 눈으로 확인한 정답만 적는다.
+     * 확인 전에는 비워 두고, 상세 페이지는 기존 "직접 확인" 안내를 그대로 쓴다.
+     */
+    answers: z.array(quizAnswerSchema).min(1).max(8).optional(),
+    /** 정답의 근거와 확인 시점 메모 */
+    answerNote: z.string().trim().min(2).max(300).optional(),
   })
   .strict();
 

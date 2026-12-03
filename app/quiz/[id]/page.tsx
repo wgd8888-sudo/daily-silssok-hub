@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
+  BadgeCheck,
   CalendarClock,
   ChevronRight,
   ExternalLink,
@@ -138,6 +139,40 @@ function SectionBlocks({ section }: { section: DetailSection }) {
                   </li>
                 ))}
               </ol>
+            </div>
+          );
+        }
+        if (block.type === "answers") {
+          return (
+            <div
+              key={index}
+              className="rounded-2xl border border-amber-300/80 bg-amber-50/70 p-4 dark:border-amber-400/30 dark:bg-amber-400/10"
+            >
+              <p className="flex items-center gap-1.5 text-[11.5px] font-extrabold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                <BadgeCheck className="h-3.5 w-3.5" aria-hidden />
+                {block.title ?? "확인된 정답"}
+              </p>
+              <dl className="mt-2.5 space-y-2.5">
+                {block.items.map((entry) => (
+                  <div key={`${entry.question}-${entry.answer}`}>
+                    <dt className="text-[12.5px] leading-snug text-zinc-600 dark:text-zinc-300">
+                      {entry.question}
+                    </dt>
+                    <dd className="mt-1">
+                      <RichText
+                        text={`==${entry.answer}==`}
+                        className="break-words text-[15px] font-extrabold leading-relaxed text-zinc-900 dark:text-white"
+                      />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              {block.note ? (
+                <p className="mt-2.5 flex items-start gap-1.5 text-[11.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                  {block.note}
+                </p>
+              ) : null}
             </div>
           );
         }

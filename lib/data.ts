@@ -30,6 +30,18 @@ export type QuizItem = {
   linkLabel: string;
   sourceLink?: string;
   tags?: string[];
+  /**
+   * 공식 공지·응모 페이지에서 직접 확인한 정답.
+   * 확인하지 못한 문항은 넣지 않는다(상세 페이지가 "직접 확인" 안내로 돌아간다).
+   */
+  answers?: QuizAnswer[];
+  /** 정답의 근거·확인 시점 메모 */
+  answerNote?: string;
+};
+
+export type QuizAnswer = {
+  question: string;
+  answer: string;
 };
 
 export type QuizFile = {

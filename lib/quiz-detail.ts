@@ -28,7 +28,13 @@ export type DetailBlock =
   | { type: "p"; text: string }
   | { type: "ul"; items: string[]; title?: string }
   | { type: "ol"; items: string[]; title?: string }
-  | { type: "dl"; items: { term: string; desc: string }[]; title?: string };
+  | { type: "dl"; items: { term: string; desc: string }[]; title?: string }
+  | {
+      type: "answers";
+      items: { question: string; answer: string }[];
+      title?: string;
+      note?: string;
+    };
 
 export type DetailSection = {
   id: string;
@@ -65,6 +71,11 @@ export function sectionPlainText(section: DetailSection): string {
     if (block.type === "p") parts.push(block.text);
     else if (block.type === "dl") {
       for (const entry of block.items) parts.push(`${entry.term}: ${entry.desc}`);
+    } else if (block.type === "answers") {
+      for (const entry of block.items) {
+        parts.push(`${entry.question} → 정답: ${entry.answer}`);
+      }
+      if (block.note) parts.push(block.note);
     } else {
       parts.push(...block.items);
     }
@@ -195,7 +206,9 @@ function factBullets(item: QuizItem): string[] {
   } else {
     bullets.push(`**문제 형식** — ${item.entryType}`);
     bullets.push(
-      "**정답 확인** — 응모 페이지와 공지에 첨부된 자료에서 직접 확인해야 하며, 확인되지 않은 정답은 적지 않았습니다.",
+      item.answers?.length
+        ? "**정답 근거** — 공식 공지·영상에서 직접 확인한 정답만 적었습니다. 응모 직전에 한 번 더 대조하세요."
+        : "**정답 확인** — 응모 페이지와 공지에 첨부된 자료에서 직접 확인해야 하며, 확인되지 않은 정답은 적지 않았습니다.",
     );
     if (/영상|랩|유튜브/.test(item.entryType) || /영상/.test(item.summary)) {
       bullets.push(
@@ -309,16 +322,31 @@ function buildSections(
     ],
   };
 
+  // 공식 페이지에서 확인한 정답이 있으면 ③ 섹션 맨 위에 먼저 보여 준다.
+  const answerBlocks: DetailBlock[] = item.answers?.length
+    ? [
+        {
+          type: "answers",
+          title: "확인된 정답",
+          items: item.answers,
+          note: item.answerNote,
+        },
+      ]
+    : [];
+
   const hints: DetailSection = {
     id: "hints",
     heading: hintHeading(item.category),
     blocks: [
+      ...answerBlocks,
       {
         type: "p",
         text:
           item.category === "설문"
             ? `참여 방식은 **${item.entryType}**입니다. 정답을 맞히는 조사가 아니라 이용 경험이나 의견을 남기면 응모됩니다. 아래는 공지에서 확인된 범위만 정리한 것입니다.`
-            : `참여 방식은 **${item.entryType}**입니다. 정답이 공지에 그대로 적힌 경우도 있고 응모 페이지에서만 확인되는 경우도 있는데, 아래는 공지에서 확인된 범위입니다.`,
+            : item.answers?.length
+              ? `참여 방식은 **${item.entryType}**입니다. 위 정답은 공식 공지·응모 페이지에서 직접 확인한 값이라, 문제가 바뀌지 않았다면 그대로 골라 제출하면 됩니다.`
+              : `참여 방식은 **${item.entryType}**입니다. 정답이 공지에 그대로 적힌 경우도 있고 응모 페이지에서만 확인되는 경우도 있는데, 아래는 공지에서 확인된 범위입니다.`,
       },
       {
         type: "ul",
