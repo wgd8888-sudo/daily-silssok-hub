@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { eventCode, quizByNo } from "@/lib/data";
+import { quizByNo } from "@/lib/data";
 import { buildQuizDetail } from "@/lib/quiz-detail";
 import { formatDotDate, todayInKorea } from "@/lib/date";
 
