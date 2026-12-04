@@ -44,6 +44,14 @@ export const metadata: Metadata = {
 
 const calculators = [
   {
+    href: "/calc#hometown-donation",
+    title: "고향사랑기부 세액공제",
+    description: "10만원이면 부담 0원, 답례품 3만원까지",
+    Icon: Gift,
+    accent:
+      "from-rose-500/15 to-orange-500/5 text-rose-700 dark:text-rose-300",
+  },
+  {
     href: "/calc#unit-price",
     title: "단위가격 비교",
     description: "100g·100ml·1개당 단가로 진짜 최저가 찾기",
@@ -196,7 +204,7 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-1.5">
                 <Calculator className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />
-                계산기 4종 제공
+                계산기 5종 제공
               </div>
               <div className="flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" aria-hidden />
@@ -272,8 +280,8 @@ export default function HomePage() {
               accent="violet"
               icon={<Calculator className="h-5 w-5" aria-hidden />}
               eyebrow="Calculator"
-              title="생활 계산기 4종"
-              description="단위가격·예적금·연봉 실수령액·알바 급여까지, 슬라이더를 움직이며 실시간 차트로 확인합니다."
+              title="생활 계산기 5종"
+              description="단위가격·예적금·연봉 실수령액·알바 급여, 그리고 연말정산 고향사랑기부 세액공제·답례품까지 실시간으로 확인합니다."
               footer={
                 <span className="inline-flex items-center gap-1.5 text-violet-700 dark:text-violet-300">
                   설치·로그인 없이 즉시 계산

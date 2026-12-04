@@ -1,24 +1,35 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Calculator, Clock, HelpCircle, LineChart, PiggyBank, Receipt, Sparkles } from "lucide-react";
+import { BadgeCheck, Calculator, Clock, Gift, HelpCircle, LineChart, PiggyBank, Receipt, Sparkles } from "lucide-react";
 import UnitPriceCalculator from "@/components/calculators/UnitPriceCalculator";
 import SavingsCalculator from "@/components/calculators/SavingsCalculator";
 import SalaryCalculator from "@/components/calculators/SalaryCalculator";
 import PartTimePayCalculator from "@/components/calculators/PartTimePayCalculator";
+import HometownDonationCalculator from "@/components/calculators/HometownDonationCalculator";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { faqPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "생활 계산기 4종 — 단위가격·예적금·연봉 실수령액·알바 급여",
+  title: "생활 계산기 5종 — 단위가격·예적금·연봉 실수령액·알바 급여·고향사랑기부",
   description:
-    "마트 단위가격 비교, 예적금 세후 이자, 연봉 실수령액, 최저임금 알바 급여와 주휴수당까지 바로 계산하세요. 회원가입 없이 입력만 하면 즉시 결과가 나오는 무료 생활 계산기입니다.",
+    "마트 단위가격 비교, 예적금 세후 이자, 연봉 실수령액, 최저임금 알바 급여와 주휴수당, 12월 연말정산용 고향사랑기부제 세액공제·답례품까지 바로 계산하세요. 회원가입 없이 입력만 하면 즉시 결과가 나오는 무료 생활 계산기입니다.",
+  keywords: [
+    "고향사랑기부제",
+    "고향사랑기부 세액공제",
+    "고향사랑기부 답례품",
+    "연말정산 계산기",
+    "단위가격 계산기",
+    "예적금 이자 계산기",
+    "연봉 실수령액",
+    "주휴수당 계산기",
+  ],
   alternates: { canonical: "/calc" },
   openGraph: {
     url: "/calc",
-    title: "생활 계산기 4종 — 단위가격·예적금·연봉 실수령액·알바 급여",
+    title: "생활 계산기 5종 — 단위가격·예적금·연봉 실수령액·알바 급여·고향사랑기부",
     description:
-      "단위가격 비교, 예적금 실수령액, 연봉 실수령액, 2026·2027 최저임금 알바 급여·주휴수당을 실시간 계산과 함께 한 페이지에서 바로 계산합니다.",
+      "단위가격 비교, 예적금 실수령액, 연봉 실수령액, 2026·2027 최저임금 알바 급여·주휴수당, 고향사랑기부제 세액공제·답례품을 실시간 계산과 함께 한 페이지에서 바로 계산합니다.",
   },
 };
 
@@ -27,6 +38,7 @@ const calculators = [
     id: "unit-price",
     number: "01",
     title: "단위가격 비교 계산기",
+    navLabel: "단위가격",
     subtitle: "100g · 100ml · 1개당 얼마인지 바로 비교",
     description:
       "용량이 다른 두 상품은 가격만 보고 비교하면 속기 쉽습니다. 가격과 용량을 넣으면 100g·100ml·1개당 단가로 바꿔 알려주고, 같은 단위끼리 가장 싼 상품을 표시합니다.",
@@ -38,6 +50,7 @@ const calculators = [
     id: "savings",
     number: "02",
     title: "예적금 실수령액 계산기",
+    navLabel: "예적금",
     subtitle: "세전 이자에서 세금을 뺀 실제 이자",
     description:
       "원금(또는 매월 납입액), 기간, 금리를 넣으면 세전 이자와 이자 과세액, 세후 이자를 함께 보여줍니다. 일반과세 15.4%, 세금우대 9.5%, 비과세를 선택할 수 있습니다.",
@@ -49,6 +62,7 @@ const calculators = [
     id: "salary",
     number: "03",
     title: "연봉 실수령액 간이 계산기",
+    navLabel: "연봉 실수령액",
     subtitle: "4대보험과 소득세를 뺀 월 실수령액",
     description:
       "연봉을 입력하면 근로자 부담 4대보험과 근로소득세(지방소득세 포함)를 개략 계산해 월 실수령액을 보여줍니다. 이직·연봉 협상 전에 월 현금흐름을 가늠할 때 쓰세요.",
@@ -60,12 +74,25 @@ const calculators = [
     id: "part-time",
     number: "04",
     title: "최저임금 알바 급여·주휴수당 계산기",
+    navLabel: "알바 급여",
     subtitle: "2026 · 2027 최저임금으로 주급·월급과 주휴수당",
     description:
       "시급과 주 근무시간을 넣으면 주휴수당, 연장근로 수당, 월·연 예상 급여를 계산합니다. 2026년(10,320원)과 2027년(10,700원) 최저임금을 기준으로 내 시급이 미달인지도 바로 확인할 수 있습니다.",
     Icon: Clock,
     accent: "amber" as const,
     Component: PartTimePayCalculator,
+  },
+  {
+    id: "hometown-donation",
+    number: "05",
+    title: "고향사랑기부 세액공제·답례품 계산기",
+    navLabel: "고향사랑기부",
+    subtitle: "12월 연말정산 · 10만원이면 부담 0원, 답례품 3만원",
+    description:
+      "2026년 기부분부터 10만원 초과 20만원 이하 구간의 공제율이 44%로 올랐습니다. 기부금을 넣으면 구간별 세액공제와 답례품 30% 한도, 실질 부담액, 답례품까지 챙긴 실속 순이익을 한 번에 보여줍니다.",
+    Icon: Gift,
+    accent: "rose" as const,
+    Component: HometownDonationCalculator,
   },
 ];
 
@@ -87,6 +114,14 @@ const faqs = [
     a: "세금과 보험료는 소득·가구 구성·금융상품 조건에 따라 달라집니다. 이 사이트의 계산기는 공개된 세율과 요율을 기준으로 한 간이 추정이며, 정확한 금액은 급여명세서나 금융사 안내를 확인하세요.",
   },
   {
+    q: "고향사랑기부는 얼마까지 하면 손해가 없나요?",
+    a: "2026년 기부분부터 10만원까지는 전액, 10만원 초과 20만원 이하 구간은 44%, 20만원 초과분은 16.5%가 공제됩니다(지방소득세 포함). 여기에 기부금의 30% 한도 답례품을 더하면 10만원 기부는 3만원이 남고, 20만원 기부도 실질 부담이 5만 6천원이라 답례품까지 채우면 손해가 없습니다. 30만원부터는 내 돈이 나갑니다.",
+  },
+  {
+    q: "고향사랑기부 세액공제는 언제, 누가 받나요?",
+    a: "기부한 해의 종합소득산출세액에서 공제되며, 직장인은 다음 연말정산, 개인사업자는 종합소득세 신고 때 반영됩니다. 공제는 기부자 본인만 받고 이월공제는 없으며, 그해 낼 소득세가 공제액보다 적으면 남은 금액은 사라집니다. 계산기의 '올해 공제받을 소득세' 칸에 예상 세액을 넣으면 실제 부담을 확인할 수 있습니다.",
+  },
+  {
     q: "로그인이나 회원가입이 필요한가요?",
     a: "아니요. 모든 계산기는 브라우저에서 바로 계산되며, 입력한 값은 서버로 전송되지 않습니다.",
   },
@@ -104,6 +139,7 @@ const accentBox = {
     "bg-violet-50 text-violet-700 ring-violet-200/70 dark:bg-violet-500/10 dark:text-violet-300 dark:ring-violet-500/25",
   amber:
     "bg-amber-50 text-amber-700 ring-amber-200/70 dark:bg-amber-500/10 dark:text-amber-300 dark:ring-amber-500/25",
+  rose: "bg-rose-50 text-rose-700 ring-rose-200/70 dark:bg-rose-500/10 dark:text-rose-300 dark:ring-rose-500/25",
 };
 
 export default function CalcPage() {
@@ -121,33 +157,34 @@ export default function CalcPage() {
         <div className="relative max-w-3xl">
           <Badge tone="brand" className="bg-white/70 backdrop-blur dark:bg-white/10">
             <Calculator className="h-3 w-3" aria-hidden />
-            생활 계산기 4종
+            생활 계산기 5종
           </Badge>
           <h1 className="mt-4 text-[26px] font-extrabold leading-tight tracking-tight text-zinc-900 sm:text-[34px] dark:text-white">
-            계산 4번이면 <span className="text-gradient">결제 전에 손해를 막습니다</span>
+            계산 5번이면 <span className="text-gradient">결제·기부 전에 손해를 막습니다</span>
           </h1>
           <p className="mt-3 text-[14px] leading-relaxed text-zinc-600 sm:text-[15px] dark:text-zinc-300">
             마트에서 단위가격을 비교하고, 예적금 세후 이자를 확인하고, 연봉
             실수령액으로 월 현금흐름을 가늠하고, 알바 시급으로 주휴수당까지 계산하세요.
+            12월에는 고향사랑기부 세액공제와 답례품까지 챙길 수 있는지 확인해 보세요.
             모두 설치·로그인 없이 이 페이지에서 바로 계산됩니다.
           </p>
 
           <nav aria-label="계산기 바로가기" className="mt-5 flex flex-wrap gap-2">
-            {calculators.map(({ id, title, Icon }) => (
+            {calculators.map(({ id, title, navLabel, Icon }) => (
               <a
                 key={id}
                 href={`#${id}`}
                 className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/80 px-3.5 py-1.5 text-[12.5px] font-semibold text-zinc-600 backdrop-blur transition hover:border-brand-300 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900/70 dark:text-zinc-300 dark:hover:border-brand-500/40 dark:hover:text-brand-300"
               >
                 <Icon className="h-3.5 w-3.5" aria-hidden />
-                {title.replace(" 계산기", "").replace(" 간이", "")}
+                {navLabel}
               </a>
             ))}
           </nav>
 
           <p className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-[11.5px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200/70 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-500/25">
             <BadgeCheck className="h-3 w-3" aria-hidden />
-            신규 · 2026·2027 최저임금 반영 알바 급여 계산기
+            신규 · 연말정산 고향사랑기부 세액공제·답례품 계산기
           </p>
         </div>
       </header>
