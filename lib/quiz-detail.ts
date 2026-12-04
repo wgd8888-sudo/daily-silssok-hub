@@ -371,9 +371,11 @@ function buildSections(
       {
         type: "p",
         text: `${
-          item.winners && item.winners <= 50
-            ? `당첨 인원이 **${item.winners.toLocaleString("ko-KR")}명**으로 적은 편이라 한 번의 응모로 당첨을 기대하기는 어렵습니다. 대신 응모에 드는 시간이 짧으니 다른 이벤트와 함께 챙기세요. `
-            : `당첨 인원은 **${item.winners ? item.winners.toLocaleString("ko-KR") : "공지 확인"}명**입니다. `
+          item.winners === null || item.winners === undefined
+            ? "공지에 당첨 인원이 따로 적혀 있지 않습니다. 추첨 인원은 응모 페이지나 당첨 발표에서 확인하세요. "
+            : item.winners <= 50
+              ? `당첨 인원이 **${item.winners.toLocaleString("ko-KR")}명**으로 적은 편이라 한 번의 응모로 당첨을 기대하기는 어렵습니다. 대신 응모에 드는 시간이 짧으니 다른 이벤트와 함께 챙기세요. `
+              : `당첨 인원은 **${item.winners.toLocaleString("ko-KR")}명**입니다. `
         }${onceLine(item)}. 번호를 바꿔 여러 번 응모하면 중복으로 걸러질 수 있습니다.`,
       },
     ],

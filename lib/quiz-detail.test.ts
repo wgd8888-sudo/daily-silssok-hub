@@ -120,6 +120,17 @@ describe("상세 페이지 본문", () => {
     }
   });
 
+  it("당첨 인원이 공지에 없으면 '공지 확인명' 같은 어색한 문장을 만들지 않는다", () => {
+    const item = quizData.items.find((entry) => !entry.winners);
+    expect(item, "당첨 인원이 비어 있는 이벤트가 데이터에 있어야 검사할 수 있습니다").toBeTruthy();
+
+    for (const detail of details.filter((entry) => !entry.item.winners)) {
+      const text = detail.sections.map(sectionPlainText).join("\n");
+      expect(text, detail.code).not.toContain("공지 확인명");
+      expect(text, detail.code).toContain("당첨 인원이 따로 적혀 있지 않습니다");
+    }
+  });
+
   it("기간·경품·공식 링크 같은 실제 값을 본문에 담는다", () => {
     for (const detail of details) {
       const text = detail.sections.map(sectionPlainText).join("\n");
