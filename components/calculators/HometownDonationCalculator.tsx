@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   BadgeCheck,
+  ExternalLink,
   Gift,
   HeartHandshake,
   Landmark,
@@ -15,6 +16,12 @@ import {
   HOMETOWN_LIMITS,
   hometownGiftLimit,
 } from "@/lib/hometown-tax";
+import {
+  HOMETOWN_GIFTS_VERIFIED_AT,
+  HOMETOWN_GIFT_EXAMPLES,
+  HOMETOWN_OFFICIAL_LINKS,
+  HOMETOWN_TIPS,
+} from "@/lib/hometown-links";
 import { cn } from "@/lib/utils";
 import { PillTabs } from "@/components/ui/Tabs";
 import { SliderField } from "@/components/ui/SliderField";
@@ -335,6 +342,79 @@ export default function HometownDonationCalculator() {
               </p>
             ) : null}
           </div>
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-rose-200/70 bg-rose-50/40 p-4 dark:border-rose-500/20 dark:bg-rose-500/5">
+        <p className="flex items-center gap-1.5 text-[13px] font-bold text-rose-900 dark:text-rose-100">
+          <Landmark className="h-3.5 w-3.5" aria-hidden />
+          기부 전에 고향사랑e음에서 확인할 3가지
+        </p>
+        <ul className="mt-2.5 space-y-1.5">
+          {HOMETOWN_TIPS.map((tip) => (
+            <li
+              key={tip}
+              className="flex gap-1.5 text-[11.5px] leading-relaxed text-rose-900/80 dark:text-rose-100/80"
+            >
+              <span aria-hidden className="mt-[3px] h-1 w-1 shrink-0 rounded-full bg-rose-400" />
+              <span>{tip}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          {HOMETOWN_OFFICIAL_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-2 rounded-xl border border-rose-200/70 bg-white px-3 py-2 transition hover:border-rose-400 hover:shadow-sm dark:border-rose-500/25 dark:bg-zinc-900/70"
+            >
+              <span className="min-w-0">
+                <span className="block text-[12px] font-bold text-zinc-800 dark:text-zinc-100">
+                  {link.label}
+                </span>
+                <span className="block truncate text-[10.5px] text-zinc-500 dark:text-zinc-400">
+                  {link.description}
+                </span>
+              </span>
+              <ExternalLink
+                className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition group-hover:text-rose-600 dark:group-hover:text-rose-300"
+                aria-hidden
+              />
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-3 border-t border-rose-200/60 pt-3 dark:border-rose-500/20">
+          <p className="text-[11.5px] font-semibold text-rose-900 dark:text-rose-100">
+            답례품몰에 실제로 올라온 품목{" "}
+            <span className="font-medium text-rose-900/60 dark:text-rose-100/60">
+              ({HOMETOWN_GIFTS_VERIFIED_AT} 확인)
+            </span>
+          </p>
+          <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
+            {HOMETOWN_GIFT_EXAMPLES.map((gift) => (
+              <li
+                key={gift.name}
+                className="flex items-center justify-between gap-2 rounded-lg bg-white px-2.5 py-1.5 text-[11px] dark:bg-zinc-900/70"
+              >
+                <span className="min-w-0 truncate text-zinc-700 dark:text-zinc-200">
+                  {gift.name}{" "}
+                  <span className="text-zinc-400">{gift.region}</span>
+                </span>
+                <span className="shrink-0 font-bold tabular-nums text-zinc-800 dark:text-zinc-100">
+                  {gift.points.toLocaleString("ko-KR")}P
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[10.5px] leading-relaxed text-rose-900/70 dark:text-rose-100/60">
+            답례품은 기부금의 30% 한도(포인트) 안에서 고릅니다. 30,000P 품목은
+            10만원 기부의 한도와 같은 금액이고, 포인트는 5년간 모아 쓸 수 있어
+            남겨 두었다가 큰 품목으로 바꿔도 됩니다.
+          </p>
         </div>
       </div>
 

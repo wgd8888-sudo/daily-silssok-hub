@@ -24,7 +24,7 @@ export function latestDay(...values: readonly string[]): string {
 
 /** 데이터 파일이 없는 정적 페이지의 본문 수정일. */
 const CONTENT_UPDATED_AT = {
-  "/calc": "2026-12-04",
+  "/calc": "2026-12-05",
   "/about": "2026-12-01",
   "/privacy": "2026-12-01",
   "/ai": "2026-11-30",
