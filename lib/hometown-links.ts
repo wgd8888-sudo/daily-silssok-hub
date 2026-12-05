@@ -24,7 +24,7 @@ export const HOMETOWN_OFFICIAL_LINKS: readonly HometownOfficialLink[] = [
   {
     label: "기부하기",
     href: `${HOMETOWN_SITE}/donation/donation.html`,
-    description: "지역 고르고 바로 기부",
+    description: "로그인 후 기부 진행",
   },
   {
     label: "답례품몰",
