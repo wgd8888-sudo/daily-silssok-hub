@@ -10,10 +10,11 @@ import {
 import QuizBoard from "@/components/QuizBoard";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
-import { quizData, openQuizzes } from "@/lib/data";
+import { siteUrl } from "@/app/layout";
+import { quizData, openQuizzes, eventCode } from "@/lib/data";
 import { daysUntil, todayInKorea } from "@/lib/date";
 import { quizFaqs } from "@/lib/quiz-faq";
-import { faqPageJsonLd } from "@/lib/seo";
+import { faqPageJsonLd, itemListJsonLd } from "@/lib/seo";
 
 export const revalidate = 1800;
 
@@ -56,6 +57,14 @@ export default function QuizPage() {
   ).length;
   // 화면 아래 자주 묻는 질문과 같은 문답으로 FAQ 리치 결과용 구조화 데이터를 만든다.
   const faqJsonLd = faqPageJsonLd(quizFaqs);
+  // 진행중 이벤트를 마감이 가까운 순으로 나열한 ItemList — 검색엔진이 목록 구조를 읽는다.
+  const listJsonLd = itemListJsonLd(
+    open.map((item) => ({
+      name: `${eventCode(item.eventNo)} ${item.title}`,
+      url: `${siteUrl}/quiz/${item.id}`,
+    })),
+    { name: "공공기관 퀴즈·설문 경품 모음" },
+  );
 
   const stats = [
     { label: "진행중 이벤트", value: `${open.length}건`, Icon: Gift, tone: "text-brand-600 dark:text-brand-400" },
@@ -68,6 +77,10 @@ export default function QuizPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }}
       />
       <header className="relative overflow-hidden rounded-[2rem] border border-zinc-200/70 bg-white p-6 dark:border-zinc-800/70 dark:bg-zinc-900/40 sm:p-8">
         <div aria-hidden className="mesh absolute inset-0 opacity-70" />
@@ -85,7 +98,8 @@ export default function QuizPage() {
             지나면 자동으로 ‘마감’으로 바뀝니다.
             <span className="mt-1 block text-[12.5px] text-zinc-500 dark:text-zinc-400">
               카드의 고유 번호를 누르면 이벤트별 상세 안내(참여 방법·정답 확인
-              포인트·공식 링크)로 이동합니다.
+              포인트·공식 링크)로 이동합니다. 목록 위의 ‘마감 3일·7일 이내’
+              칩을 누르면 마감이 임박한 이벤트만 볼 수 있습니다.
             </span>
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-zinc-500 backdrop-blur dark:border-zinc-700/70 dark:bg-white/5 dark:text-zinc-400">

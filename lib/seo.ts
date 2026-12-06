@@ -29,3 +29,42 @@ export function faqPageJsonLd(faqs: readonly Faq[]): FaqPageJsonLd {
     })),
   };
 }
+
+export type ItemListEntry = { name: string; url: string };
+
+export type ItemListJsonLd = {
+  "@context": "https://schema.org";
+  "@type": "ItemList";
+  name: string;
+  numberOfItems: number;
+  itemListElement: {
+    "@type": "ListItem";
+    position: number;
+    name: string;
+    url: string;
+  }[];
+};
+
+/**
+ * 목록 페이지의 `ItemList` 구조화 데이터.
+ *
+ * 화면에 보이는 순서(마감이 가까운 순)를 그대로 쓰므로, `sortQuizItems` 로
+ * 정렬한 배열을 넘긴다. `url` 은 canonical 과 맞추려면 절대 주소로 넘긴다.
+ */
+export function itemListJsonLd(
+  entries: readonly ItemListEntry[],
+  options: { name: string },
+): ItemListJsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: options.name.trim(),
+    numberOfItems: entries.length,
+    itemListElement: entries.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name.trim(),
+      url: entry.url.trim(),
+    })),
+  };
+}

@@ -2,19 +2,32 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { CalendarClock, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import QuizCard from "@/components/QuizCard";
 import { PillTabs } from "@/components/ui/Tabs";
 import { buttonClass } from "@/components/ui/Button";
 import type { QuizItem } from "@/lib/data";
 import { daysUntil } from "@/lib/date";
+import {
+  DEFAULT_QUIZ_FILTER,
+  deadlineCounts,
+  filterQuizItems,
+  isQuizOpen,
+  sortQuizItems,
+  type DeadlineFilter,
+  type QuizStatusFilter,
+} from "@/lib/quiz-filter";
 
-type StatusFilter = "open" | "closed" | "all";
-
-const statusOptions: { value: StatusFilter; label: string }[] = [
+const statusOptions: { value: QuizStatusFilter; label: string }[] = [
   { value: "open", label: "진행중" },
   { value: "closed", label: "마감" },
   { value: "all", label: "전체" },
+];
+
+const deadlineOptions: { value: DeadlineFilter; label: string }[] = [
+  { value: "all", label: "전체" },
+  { value: "d3", label: "3일 이내" },
+  { value: "d7", label: "7일 이내" },
 ];
 
 export default function QuizBoard({
@@ -24,10 +37,11 @@ export default function QuizBoard({
   items: QuizItem[];
   today: string;
 }) {
-  const [status, setStatus] = useState<StatusFilter>("open");
-  const [host, setHost] = useState("all");
-  const [prizeType, setPrizeType] = useState("all");
-  const [query, setQuery] = useState("");
+  const [status, setStatus] = useState<QuizStatusFilter>(DEFAULT_QUIZ_FILTER.status);
+  const [host, setHost] = useState(DEFAULT_QUIZ_FILTER.host);
+  const [prizeType, setPrizeType] = useState(DEFAULT_QUIZ_FILTER.prizeType);
+  const [query, setQuery] = useState(DEFAULT_QUIZ_FILTER.query);
+  const [deadline, setDeadline] = useState<DeadlineFilter>(DEFAULT_QUIZ_FILTER.deadline);
   const reduceMotion = useReducedMotion();
 
   const hosts = useMemo(
@@ -39,20 +53,13 @@ export default function QuizBoard({
     [items],
   );
 
-  const baseFiltered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return items.filter((item) => {
-      const isOpen = daysUntil(item.endDate, today) >= 0;
-      if (status === "open" && !isOpen) return false;
-      if (status === "closed" && isOpen) return false;
-      if (host !== "all" && item.host !== host) return false;
-      if (!needle) return true;
-      const haystack = [item.title, item.host, item.prize, ...(item.tags ?? [])]
-        .join(" ")
-        .toLowerCase();
-      return haystack.includes(needle);
-    });
-  }, [items, status, host, query, today]);
+  // 경품·마감 칩에 붙는 건수는 칩 자체의 조건을 빼고 센다(눌렀을 때 실제로 보일 개수).
+  const baseFiltered = useMemo(
+    () =>
+      filterQuizItems(items, today, { status, host, prizeType: "all", query, deadline: "all" }),
+    [items, status, host, query, today],
+  );
+  const deadlineCount = useMemo(() => deadlineCounts(baseFiltered, today), [baseFiltered, today]);
 
   const prizeTypeCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -62,30 +69,26 @@ export default function QuizBoard({
     return counts;
   }, [baseFiltered]);
 
-  const filtered = useMemo(() => {
-    const list =
-      prizeType === "all"
-        ? baseFiltered
-        : baseFiltered.filter((item) => item.prizeType === prizeType);
-    return [...list].sort((a, b) => {
-      const aOpen = daysUntil(a.endDate, today) >= 0;
-      const bOpen = daysUntil(b.endDate, today) >= 0;
-      if (aOpen !== bOpen) return aOpen ? -1 : 1;
-      return aOpen
-        ? a.endDate.localeCompare(b.endDate)
-        : b.endDate.localeCompare(a.endDate);
-    });
-  }, [baseFiltered, prizeType, today]);
+  const filtered = useMemo(
+    () =>
+      sortQuizItems(
+        filterQuizItems(items, today, { status, host, prizeType, query, deadline }),
+        today,
+      ),
+    [items, today, status, host, prizeType, query, deadline],
+  );
 
-  const openCount = items.filter(
-    (item) => daysUntil(item.endDate, today) >= 0,
-  ).length;
+  const openCount = items.filter((item) => isQuizOpen(item, today)).length;
   const filteredUrgent = filtered.filter((item) => {
     const days = daysUntil(item.endDate, today);
     return days >= 0 && days <= 3;
   }).length;
   const hasFilter =
-    status !== "open" || host !== "all" || prizeType !== "all" || query !== "";
+    status !== DEFAULT_QUIZ_FILTER.status ||
+    host !== DEFAULT_QUIZ_FILTER.host ||
+    prizeType !== DEFAULT_QUIZ_FILTER.prizeType ||
+    query !== DEFAULT_QUIZ_FILTER.query ||
+    deadline !== DEFAULT_QUIZ_FILTER.deadline;
 
   const prizeOptions = useMemo(
     () => [
@@ -142,6 +145,27 @@ export default function QuizBoard({
             onChange={setStatus}
             ariaLabel="진행 상태"
             className="shrink-0"
+          />
+        </div>
+
+        <div className="mt-2 flex flex-col gap-2 border-t border-dashed border-zinc-200/80 pt-3 dark:border-zinc-800/80 sm:flex-row sm:items-center">
+          <span className="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-zinc-400">
+            <CalendarClock className="h-3.5 w-3.5" aria-hidden />
+            마감
+          </span>
+          <PillTabs
+            options={deadlineOptions.map((option) => ({
+              ...option,
+              count: deadlineCount[option.value],
+            }))}
+            value={deadline}
+            onChange={(next) => {
+              setDeadline(next);
+              // 마감 임박은 진행중 이벤트에만 의미가 있으므로 상태를 진행중으로 맞춰 준다.
+              if (next !== "all" && status === "closed") setStatus("open");
+            }}
+            ariaLabel="마감 임박"
+            className="-mx-1 self-start overflow-x-auto border-0 bg-transparent p-0 dark:bg-transparent sm:mx-0"
           />
         </div>
 
@@ -203,6 +227,7 @@ export default function QuizBoard({
               setHost("all");
               setPrizeType("all");
               setQuery("");
+              setDeadline("all");
             }}
             className={buttonClass({ variant: "ghost", size: "sm" })}
           >
@@ -227,6 +252,7 @@ export default function QuizBoard({
               setHost("all");
               setPrizeType("all");
               setQuery("");
+              setDeadline("all");
             }}
             className={buttonClass({ variant: "outline", size: "sm", className: "mt-4" })}
           >

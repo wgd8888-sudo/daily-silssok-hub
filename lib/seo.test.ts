@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { faqPageJsonLd } from "./seo";
+import { faqPageJsonLd, itemListJsonLd } from "./seo";
 
 describe("FAQ 구조화 데이터", () => {
   it("schema.org FAQPage 형식으로 만든다", () => {
@@ -49,5 +49,44 @@ describe("FAQ 구조화 데이터", () => {
 
     expect(parsed.mainEntity[0]?.name).toBe("로그인이 필요한가요?");
     expect(parsed.mainEntity[0]?.acceptedAnswer.text).toContain("서버로 전송되지");
+  });
+});
+
+describe("목록 ItemList 구조화 데이터", () => {
+  it("화면 순서를 그대로 position 으로 매기고 개수를 함께 적는다", () => {
+    const jsonLd = itemListJsonLd(
+      [
+        { name: "#001 오늘 마감 이벤트", url: "https://silssok.vercel.app/quiz/a" },
+        { name: "#002 내일 마감 이벤트", url: "https://silssok.vercel.app/quiz/b" },
+      ],
+      { name: " 공공기관 퀴즈·설문 경품 모음 " },
+    );
+
+    expect(jsonLd["@context"]).toBe("https://schema.org");
+    expect(jsonLd["@type"]).toBe("ItemList");
+    expect(jsonLd.name).toBe("공공기관 퀴즈·설문 경품 모음");
+    expect(jsonLd.numberOfItems).toBe(2);
+    expect(jsonLd.itemListElement.map((entry) => entry.position)).toEqual([1, 2]);
+    expect(jsonLd.itemListElement[0]).toEqual({
+      "@type": "ListItem",
+      position: 1,
+      name: "#001 오늘 마감 이벤트",
+      url: "https://silssok.vercel.app/quiz/a",
+    });
+  });
+
+  it("항목이 없으면 빈 목록으로 만든다", () => {
+    const jsonLd = itemListJsonLd([], { name: "빈 목록" });
+    expect(jsonLd.numberOfItems).toBe(0);
+    expect(jsonLd.itemListElement).toEqual([]);
+  });
+
+  it("JSON 으로 직렬화해도 깨지지 않는다", () => {
+    const jsonLd = itemListJsonLd(
+      [{ name: "#016 2026 건강도시 이벤트: 마음건강 4행시 챌린지", url: "https://silssok.vercel.app/quiz/nowon" }],
+      { name: "공공기관 퀴즈·설문 경품 모음" },
+    );
+    const parsed = JSON.parse(JSON.stringify(jsonLd)) as { itemListElement: { name: string }[] };
+    expect(parsed.itemListElement[0]?.name).toContain("마음건강");
   });
 });
