@@ -14,8 +14,8 @@ import {
  * 방문자가 빈 화면을 만난다. 화면을 고칠 때 여기서 먼저 막는다.
  */
 describe("피클 초대 링크", () => {
-  it("네 개의 링크를 모두 갖고 있다", () => {
-    expect(PICKLE_INVITE_LINKS).toHaveLength(4);
+  it("다섯 개의 링크를 모두 갖고 있다", () => {
+    expect(PICKLE_INVITE_LINKS).toHaveLength(5);
   });
 
   it("번호 순서대로 나온다", () => {
@@ -24,6 +24,7 @@ describe("피클 초대 링크", () => {
       "invite-2",
       "invite-3",
       "invite-4",
+      "invite-5",
     ]);
   });
 
@@ -53,6 +54,7 @@ describe("피클 초대 링크", () => {
       "pickle-2",
       "pickle-3",
       "pickle-4",
+      "pickle-5",
     ]);
     for (const link of PICKLE_INVITE_LINKS) {
       expect(pickleGoPath(link.slug)).toBe(`/go/${link.slug}`);
@@ -68,6 +70,9 @@ describe("피클 초대 링크", () => {
     );
     expect(findPickleInvite("pickle-4")?.url).toBe(
       "https://pickle.com/i/RGMZNBLV5MZK",
+    );
+    expect(findPickleInvite("pickle-5")?.url).toBe(
+      "https://pickle.com/i/MWFJ5246MWLJ",
     );
     expect(findPickleInvite("pickle-9")).toBeUndefined();
     expect(findPickleInvite("")).toBeUndefined();

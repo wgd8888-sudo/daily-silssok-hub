@@ -6,6 +6,9 @@
  * 넷 다 같은 피클로 들어가는 초대장이므로 순서에 뜻은 없고, 위에서부터
  * 차례로 보여 준다.
  *
+ * `invite-5` 는 2026-12-06 운영자(정호영님) 요청으로 받은 새 초대코드다.
+ * 기존 네 개는 그대로 두고 목록 끝에 덧붙인다.
+ *
  * 버튼이 가리키는 주소는 외부 초대 주소가 아니라 사이트 안의 `/go/<slug>` 다.
  * 그 경로가 서버에서 클릭 수를 세고(lib/clicks.ts) 307 로 초대 주소로 넘긴다.
  * 덕분에 초대 링크를 바꾸지 않고도 어느 초대장이 실제로 눌리는지 알 수 있다.
@@ -56,6 +59,12 @@ export const PICKLE_INVITE_LINKS: PickleInviteLink[] = [
     label: "4번 초대장으로 시작",
     slug: "pickle-4",
     url: "https://pickle.com/i/RGMZNBLV5MZK",
+  },
+  {
+    id: "invite-5",
+    label: "5번 초대장으로 시작",
+    slug: "pickle-5",
+    url: "https://pickle.com/i/MWFJ5246MWLJ",
   },
 ];
 

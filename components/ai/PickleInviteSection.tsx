@@ -21,10 +21,18 @@ const tipIcons = [Gift, Search, CalendarCheck, Mail, Calculator];
 const inviteLinks = PICKLE_INVITE_LINKS;
 
 /**
+ * 링크 개수를 우리말 수사로 — 3 → "세", 4 → "네", 5 → "다섯".
+ * 초대장을 더 넣거나 빼도 버튼 목록에 맞춰 문구가 따라간다.
+ */
+const inviteCountWord =
+  ["", "한", "두", "세", "네", "다섯", "여섯"][inviteLinks.length] ??
+  String(inviteLinks.length);
+
+/**
  * 무료 AI 개인 비서 피클(Pickle) 소개 게시물.
  *
  * `/ai` 요금 비교 페이지에서 "돈을 쓰지 않고 AI를 쓰는 길"로 이어지는 자리에 둔다.
- * 초대 링크는 새 탭으로 열고, 네 링크를 모두 노출해 한쪽이 막혀도 들어올 수 있게 한다.
+ * 초대 링크는 새 탭으로 열고, 목록의 링크를 모두 노출해 한쪽이 막혀도 들어올 수 있게 한다.
  */
 export function PickleInviteSection() {
   return (
@@ -105,7 +113,7 @@ export function PickleInviteSection() {
               초대 링크
             </p>
             <p className="mt-2 text-[15px] font-extrabold leading-snug">
-              아래 네 링크 중 아무거나 눌러도
+              아래 {inviteCountWord} 링크 중 아무거나 눌러도
               <br />
               같은 피클 초대장으로 갑니다
             </p>
@@ -165,7 +173,7 @@ export function PickleInviteSection() {
 
 /**
  * 홈 화면용 짧은 추천 배너.
- * 설명은 /ai 의 게시물로 넘기고, 여기서는 네 초대 링크를 바로 누를 수 있게 한다.
+ * 설명은 /ai 의 게시물로 넘기고, 여기서는 초대 링크를 바로 누를 수 있게 한다.
  */
 export function PickleInviteBanner() {
   return (
