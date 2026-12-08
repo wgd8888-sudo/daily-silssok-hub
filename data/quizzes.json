@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T09:50:00+09:00",
+  "updatedAt": "2026-12-08T09:55:00+09:00",
   "note": "이 파일만 갱신하면 /quiz 페이지가 그대로 반영됩니다. 마감일(endDate)이 지난 항목은 자동으로 '마감'으로 표시됩니다.",
   "items": [
     {
@@ -147,7 +147,12 @@
       "link": "https://data.ijto.or.kr/bbs/BBSMSTR_000000000080/view.do?nttId=H000000000910Vw6aC0q",
       "linkLabel": "공식 공지 보기",
       "sourceLink": "https://data.ijto.or.kr/bbs/BBSMSTR_000000000080/view.do?nttId=H000000000910Vw6aC0q",
-      "tags": ["설문", "네이버페이", "제주", "3분"]
+      "tags": [
+        "설문",
+        "네이버페이",
+        "제주",
+        "3분"
+      ]
     },
     {
       "id": "kepco-power-quiz-2026-11",
@@ -175,7 +180,12 @@
       "link": "https://kepcoquiz.kr/",
       "linkLabel": "전력퀴즈 참여하기",
       "sourceLink": "https://kepcoquiz.kr/",
-      "tags": ["퀴즈", "커피", "3분", "로그인 없음"]
+      "tags": [
+        "퀴즈",
+        "커피",
+        "3분",
+        "로그인 없음"
+      ]
     },
     {
       "id": "seoul-youngtech-survey-2026",
@@ -203,7 +213,12 @@
       "link": "https://youth.seoul.go.kr/youngtech/cms/post/50/POST_128",
       "linkLabel": "공식 공지 보기",
       "sourceLink": "https://youth.seoul.go.kr/youngtech/cms/post/50/POST_128",
-      "tags": ["설문", "모바일 상품권", "서울", "마감 시간 있음"]
+      "tags": [
+        "설문",
+        "모바일 상품권",
+        "서울",
+        "마감 시간 있음"
+      ]
     },
     {
       "id": "gyeonggi-newsportal-survey-2026",
@@ -232,7 +247,12 @@
       "link": "https://survey.gg.go.kr/",
       "linkLabel": "경기도 여론조사 시스템",
       "sourceLink": "https://gnews.gg.go.kr/news/news_detail.do?number=202611161404061659C049",
-      "tags": ["설문", "네이버페이", "경기도", "당첨 인원 많음"]
+      "tags": [
+        "설문",
+        "네이버페이",
+        "경기도",
+        "당첨 인원 많음"
+      ]
     },
     {
       "id": "mois-goodprice-survey-2026",
@@ -261,7 +281,12 @@
       "link": "https://www.goodprice.go.kr/cmnt/boardInfo.do?bbsId=BBSCTT_00101&bbscttSn=68",
       "linkLabel": "공식 공지 보기",
       "sourceLink": "https://www.goodprice.go.kr/cmnt/boardInfo.do?bbsId=BBSCTT_00101&bbscttSn=68",
-      "tags": ["설문", "모바일 상품권", "중앙부처", "마감 여유"]
+      "tags": [
+        "설문",
+        "모바일 상품권",
+        "중앙부처",
+        "마감 여유"
+      ]
     },
     {
       "id": "airkorea-dust-season-quiz-2026",
@@ -289,7 +314,12 @@
       "link": "https://www.airkorea.or.kr/portal/web/board/10/7391/?pMENU_NO=165",
       "linkLabel": "공식 공지 보기",
       "sourceLink": "https://www.airkorea.or.kr/portal/web/board/10/7391/?pMENU_NO=165",
-      "tags": ["퀴즈", "네이버페이", "중앙부처", "유튜브 댓글"],
+      "tags": [
+        "퀴즈",
+        "네이버페이",
+        "중앙부처",
+        "유튜브 댓글"
+      ],
       "answers": [
         {
           "question": "영상 속 빈칸(□□ □□□□ □□)에 들어갈 말은?",
@@ -324,7 +354,12 @@
       "link": "https://www.gg.go.kr/cont/myggd_hot/user/event26.do",
       "linkLabel": "이벤트 안내 보기",
       "sourceLink": "https://www.gg.go.kr/cont/myggd_hot/user/event26.do",
-      "tags": ["퀴즈", "네이버페이", "경기도", "매주 추첨"],
+      "tags": [
+        "퀴즈",
+        "네이버페이",
+        "경기도",
+        "매주 추첨"
+      ],
       "answers": [
         {
           "question": "2주차(12/1~12/7) — 131호에서 소개한, 지역화폐 결제 시 최대 20%를 돌려받는 12월 행사는? (경기 살리기 ㅇㅇㅇㅇ)",
@@ -348,6 +383,7 @@
       "estimatedMinutes": 3,
       "startDate": "2026-11-23",
       "endDate": "2026-12-07",
+      "endTime": "18:00",
       "announceDate": null,
       "eligibility": "서울온 이용자 등 누구나 (엠보팅 로그인·본인인증 필요, 서울 밖 거주자도 참여 가능)",
       "summary": "서울시 통합 행정 서비스 '서울온'의 만족도를 묻는 설문입니다. 엠보팅에서 서울온 이용 여부와 서비스별 만족도, 개선 의견에 답하면 응모되고, 참여자 중 1,500명을 추첨해 커피 쿠폰을 줍니다.",
@@ -359,7 +395,13 @@
       "link": "https://mvoting.seoul.go.kr/mvoting/voting/hotissue/selectHotissue.do?vote_no=99506",
       "linkLabel": "엠보팅 설문 참여하기",
       "sourceLink": "https://news.seoul.go.kr/gov/archives/582085",
-      "tags": ["설문", "커피", "서울", "1500명", "3분"]
+      "tags": [
+        "설문",
+        "커피",
+        "서울",
+        "1500명",
+        "3분"
+      ]
     },
     {
       "id": "nps-webzine-ox-quiz-2026-h2",
@@ -376,6 +418,7 @@
       "estimatedMinutes": 3,
       "startDate": "2026-11-09",
       "endDate": "2026-12-25",
+      "endTime": "23:30",
       "announceDate": "2026-12-31",
       "eligibility": "누구나 (정답을 모두 맞힌 응답자 중 추첨)",
       "summary": "2026년 하반기호 웹진 '내 곁에 국민연금'을 읽고 연금 제도 OX 3문항을 풀면 응모됩니다. 정답을 모두 맞힌 참여자 중 15명에게 편의점 기프티콘을 줍니다.",
@@ -387,7 +430,13 @@
       "link": "https://www.npswebzine.kr/html/vol206/event-03.php",
       "linkLabel": "웹진 OX 퀴즈 참여하기",
       "sourceLink": "https://www.npswebzine.kr/html/vol206/event-03.php",
-      "tags": ["퀴즈", "OX", "편의점", "3분", "연말"],
+      "tags": [
+        "퀴즈",
+        "OX",
+        "편의점",
+        "3분",
+        "연말"
+      ],
       "answers": [
         {
           "question": "1. 2027년부터 시행되는 생애 첫 연금보험료 지원제도는 대상 청년에게 첫 1개월분의 연금보험료를 지원한다.",
@@ -605,7 +654,13 @@
       "link": "https://www.e-policy.or.kr/web/lay1/bbs/S1T15C17/A/1/view.do?article_seq=6787",
       "linkLabel": "공지에서 퀴즈·응모 링크 보기",
       "sourceLink": "https://www.e-policy.or.kr/web/lay1/bbs/S1T15C17/A/1/view.do?article_seq=6787",
-      "tags": ["퀴즈", "구글폼", "10분", "로그인 필요", "에너지"],
+      "tags": [
+        "퀴즈",
+        "구글폼",
+        "10분",
+        "로그인 필요",
+        "에너지"
+      ],
       "answers": [
         {
           "question": "18개 에너지 유관기관의 에너지 정책자료를 한 곳에서 볼 수 있는 한국에너지정보문화재단의 대표 웹사이트는?",
@@ -640,7 +695,119 @@
       "link": "https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&qustnr_id=34c91837d0b34becbc65761b8d2a0224",
       "linkLabel": "차관급 국민투표 참여하기",
       "sourceLink": "https://modu.go.kr/fron/jdgmn/jdgmnView.do?menu_id=393&qustnr_id=b27603eb3aaa45b286d4a71b0d02875d",
-      "tags": ["투표", "모바일상품권", "882명", "로그인 필요", "정부혁신"]
+      "tags": [
+        "투표",
+        "모바일상품권",
+        "882명",
+        "로그인 필요",
+        "정부혁신"
+      ]
+    },
+    {
+      "id": "chatcody-disability-survey-2026",
+      "eventNo": 20,
+      "title": "2026년 대국민 장애인복지서비스제도 인지도조사 및 챗코디 이용만족도조사",
+      "host": "한국장애인개발원",
+      "hostType": "공공기관",
+      "category": "설문",
+      "prize": "CU 모바일 상품권",
+      "prizeType": "모바일 상품권",
+      "prizeAmount": 0,
+      "winners": 200,
+      "entryType": "네이버폼 16문항 (퀴즈 8문항 + 만족도·의견)",
+      "estimatedMinutes": 5,
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-15",
+      "endTime": "23:00",
+      "announceDate": null,
+      "eligibility": "전 국민 누구나 (응모 시 기프티콘 받을 휴대전화번호 입력)",
+      "summary": "보건복지부·한국장애인개발원이 2026년 달라진 장애인등록제도(모바일 장애인등록증, 췌장장애 신설)를 알리며 여는 인지도조사 겸 만족도 조사입니다. 카드뉴스를 읽고 네이버폼 16문항에 답하면 응모되고, 200명에게 CU 모바일 상품권을 주며 2~8번 정답자는 우선 추첨합니다. 기간은 12월 4일~15일 23시입니다.",
+      "howTo": [
+        "국민생각함에서 이 조사 글을 찾아 공지에 붙은 카드뉴스를 먼저 읽습니다.",
+        "카드뉴스 마지막 장의 QR코드나 링크로 네이버폼을 엽니다.",
+        "퀴즈와 만족도 문항에 답하고, 동의 후 기프티콘 받을 휴대전화번호를 하이픈 없이 적어 제출합니다."
+      ],
+      "link": "https://form.naver.com/response/BSVsqyqZKSG",
+      "linkLabel": "네이버폼으로 설문 참여하기",
+      "sourceLink": "https://www.epeople.go.kr/api/thk/conversational/selectConversationalDetail.npaid?ideaRegNo=1AE-2612-0000204",
+      "tags": [
+        "설문",
+        "모바일상품권",
+        "200명",
+        "정답 우선 추첨",
+        "장애인복지",
+        "5분"
+      ],
+      "answers": [
+        {
+          "question": "2026년 새로 도입된 장애인정책 2가지",
+          "answer": "모바일 장애인등록증 · 췌장장애 등록"
+        },
+        {
+          "question": "모바일 장애인등록증, 실물과 같은 효력?",
+          "answer": "예"
+        },
+        {
+          "question": "장애 등록 시 증명사진 꼭 필요?",
+          "answer": "예 (1장 필요)"
+        },
+        {
+          "question": "공공시설 할인도 모바일로 가능?",
+          "answer": "예"
+        },
+        {
+          "question": "2026년 7월 장애유형 16개로 추가?",
+          "answer": "예"
+        },
+        {
+          "question": "7월부터 췌장장애 등록 가능?",
+          "answer": "예"
+        },
+        {
+          "question": "췌장장애 진단은 어느 과?",
+          "answer": "내과(내분비대사분과)·소아청소년과(내분비분과)"
+        },
+        {
+          "question": "심한 췌장장애는 연금 대상?",
+          "answer": "아니오(중복장애만 가능)"
+        }
+      ],
+      "answerNote": "카드뉴스(국민생각함, 2026-12-08 확인) 문구만 근거로 삼았습니다. 효력·할인·췌장장애 신설·증명사진·진단과·연금 중복장애 조건이 카드뉴스에 적혀 있습니다."
+    },
+    {
+      "id": "naju-hospital-awareness-survey-2026",
+      "eventNo": 21,
+      "title": "2026년 국립나주병원 대국민 인식도 조사(이벤트)",
+      "host": "보건복지부 국립나주병원",
+      "hostType": "중앙부처",
+      "category": "설문",
+      "prize": "배달의민족 상품권 5만 원권 · 치킨 기프티콘 · 컴포즈커피 5천 원권",
+      "prizeType": "커피·기프티콘",
+      "winners": 55,
+      "entryType": "국민생각함 설문 + 이벤트 참여(이름·연락처)",
+      "estimatedMinutes": 5,
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-11",
+      "announceDate": "2026-12-24",
+      "eligibility": "전 국민 누구나 (국민생각함에서 참여, 이름·연락처 입력)",
+      "summary": "보건복지부 소속 국립나주병원이 기관에 대한 국민 인식과 정신건강서비스 의견을 듣기 위해 국민생각함에서 여는 설문 이벤트입니다. 11월 30일부터 12월 11일 24시까지 참여할 수 있고, 응답자 중 추첨으로 배달의민족 상품권 5만 원권 2명, 치킨 기프티콘 3명, 컴포즈커피 모바일 상품권 5천 원권 50명까지 모두 55명에게 경품을 줍니다. 당첨자는 12월 24일 개별 문자로 알려 줍니다. 12월 8일 기준 6,500명 넘게 참여한 인기 이벤트입니다.",
+      "howTo": [
+        "국민생각함 생각모음에서 '2026년 국립나주병원 대국민 인식도 조사(이벤트)'를 엽니다.",
+        "병원 인식과 정신건강서비스 관련 설문에 답합니다.",
+        "'이벤트 참여'에서 개인정보(이름·연락처) 수집·이용에 동의하고, 연락처 명의와 같은 이름을 적습니다.",
+        "12월 11일 24시 전에 제출하고, 12월 24일 당첨 문자를 확인합니다."
+      ],
+      "link": "https://www.epeople.go.kr/api/thk/conversational/selectConversationalDetail.npaid?ideaRegNo=1AE-2611-0001377",
+      "linkLabel": "국민생각함에서 설문 참여하기",
+      "sourceLink": "https://www.epeople.go.kr/nep/thk/subj/SubjThinkList.npaid",
+      "tags": [
+        "설문",
+        "기프티콘",
+        "55명",
+        "전국",
+        "정신건강",
+        "발표 12/24"
+      ]
     }
   ]
 }
