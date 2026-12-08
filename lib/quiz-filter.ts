@@ -1,5 +1,6 @@
 import type { QuizItem } from "@/lib/data";
 import { daysUntil } from "@/lib/date";
+import { deadlineSortKey } from "@/lib/deadline";
 
 /**
  * `/quiz` 목록의 필터·정렬 규칙.
@@ -79,7 +80,8 @@ export function filterQuizItems(
 }
 
 /**
- * 진행중은 마감이 가까운 순, 마감된 이벤트는 최근에 끝난 순으로 뒤에 붙인다.
+ * 진행중은 마감이 가까운 순(같은 날짜면 마감 시각이 이른 순), 마감된 이벤트는
+ * 최근에 끝난 순으로 뒤에 붙인다.
  * 같은 마감일이면 고유 번호가 작은(먼저 등록한) 이벤트를 먼저 보여 준다.
  */
 export function sortQuizItems(
@@ -91,8 +93,12 @@ export function sortQuizItems(
     const bOpen = isQuizOpen(b, today);
     if (aOpen !== bOpen) return aOpen ? -1 : 1;
     const byDate = aOpen
-      ? a.endDate.localeCompare(b.endDate)
-      : b.endDate.localeCompare(a.endDate);
+      ? deadlineSortKey(a.endDate, a.endTime).localeCompare(
+          deadlineSortKey(b.endDate, b.endTime),
+        )
+      : deadlineSortKey(b.endDate, b.endTime).localeCompare(
+          deadlineSortKey(a.endDate, a.endTime),
+        );
     return byDate !== 0 ? byDate : a.eventNo - b.eventNo;
   });
 }

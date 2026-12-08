@@ -90,6 +90,17 @@ export const quizItemSchema = z
     estimatedMinutes: z.number().int().positive().max(600).nullable().optional(),
     startDate: isoDate,
     endDate: isoDate,
+    /**
+     * 공지에 마감 **시각**이 적힌 경우의 24시간 표기(HH:MM).
+     * 없으면 그날의 끝(23:59)을 마감으로 보고, 화면도 시각을 단정하지 않는다.
+     */
+    endTime: z
+      .string()
+      .regex(
+        /^([01]\d|2[0-3]):[0-5]\d$/,
+        "마감 시각은 24시간 표기 HH:MM 이어야 합니다 (예: 18:00)",
+      )
+      .optional(),
     announceDate: isoDate.nullable().optional(),
     eligibility: shortText,
     summary: longText,

@@ -2,6 +2,7 @@ import quizzesRaw from "@/data/quizzes.json";
 import benefitsRaw from "@/data/benefits.json";
 import dealsRaw from "@/data/deals.json";
 import { daysUntil } from "@/lib/date";
+import { deadlineSortKey } from "@/lib/deadline";
 import type { CuratedDeal } from "@/lib/deals";
 
 export type PrizeType = "네이버페이" | "모바일 상품권" | "커피·기프티콘" | string;
@@ -22,6 +23,8 @@ export type QuizItem = {
   estimatedMinutes?: number | null;
   startDate: string;
   endDate: string;
+  /** 공지에 적힌 마감 시각(HH:MM). 없으면 날짜의 끝을 마감으로 본다. */
+  endTime?: string;
   announceDate?: string | null;
   eligibility: string;
   summary: string;
@@ -116,11 +119,15 @@ export function quizStatus(item: QuizItem, today: string): QuizStatus {
   return days < 0 ? "closed" : "open";
 }
 
-/** 마감 임박 순으로 정렬한 진행중 항목 */
+/** 마감 임박 순으로 정렬한 진행중 항목 (같은 날짜면 마감 시각이 이른 순) */
 export function openQuizzes(items: QuizItem[], today: string): QuizItem[] {
   return items
     .filter((item) => quizStatus(item, today) === "open")
-    .sort((a, b) => a.endDate.localeCompare(b.endDate));
+    .sort((a, b) =>
+      deadlineSortKey(a.endDate, a.endTime).localeCompare(
+        deadlineSortKey(b.endDate, b.endTime),
+      ),
+    );
 }
 
 /** 카드에 표시할 짧은 경품 문구 */

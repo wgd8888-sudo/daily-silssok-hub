@@ -222,6 +222,7 @@ export default function HomePage() {
                     title: nearest.title,
                     host: nearest.host,
                     endDate: nearest.endDate,
+                    endTime: nearest.endTime,
                     link: nearest.link,
                   }
                 : null

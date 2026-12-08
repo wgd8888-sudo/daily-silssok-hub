@@ -9,6 +9,7 @@ import {
 import type { QuizItem } from "@/lib/data";
 import { eventCode } from "@/lib/data";
 import { formatDotDate, formatKoreanDate, dayLabel } from "@/lib/date";
+import { formatDeadline } from "@/lib/deadline";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
@@ -102,7 +103,7 @@ export default function QuizSummaryCard({
             <CalendarClock className="h-3 w-3" aria-hidden /> 응모 기간
           </dt>
           <dd className="mt-0.5 text-[13px] font-bold text-white">
-            {formatDotDate(item.startDate)} ~ {formatKoreanDate(item.endDate)}
+            {formatDotDate(item.startDate)} ~ {formatDeadline(item.endDate, item.endTime)}
           </dd>
         </div>
         <div className="rounded-2xl bg-white/[0.06] p-3 ring-1 ring-inset ring-white/10">

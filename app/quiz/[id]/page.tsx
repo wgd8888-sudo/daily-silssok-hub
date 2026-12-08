@@ -212,7 +212,7 @@ function RelatedCard({ item }: { item: QuizItem }) {
           {item.title}
         </span>
         <span className="mt-0.5 block text-[11px] text-zinc-400">
-          {item.host} · {formatDotDate(item.endDate)} 마감
+          {item.host} · {formatDotDate(item.endDate)}{item.endTime ? ` ${item.endTime}` : ""} 마감
         </span>
       </span>
     </Link>
@@ -368,7 +368,8 @@ export default async function QuizDetailPage({
                   <CalendarClock className="h-3 w-3" aria-hidden /> 마감
                 </dt>
                 <dd className="font-semibold tabular-nums text-zinc-700 dark:text-zinc-200">
-                  {formatDotDate(item.endDate)} · {detail.ddayText}
+                  {formatDotDate(item.endDate)}
+                  {item.endTime ? ` ${item.endTime}` : ""} · {detail.ddayText}
                 </dd>
               </div>
             </dl>

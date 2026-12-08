@@ -3,13 +3,16 @@
 import * as React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Flame, TimerReset } from "lucide-react";
-import { dayLabel, daysUntil, formatKoreanDate } from "@/lib/date";
+import { dayLabel, daysUntil } from "@/lib/date";
+import { deadlineEpoch, formatDeadline } from "@/lib/deadline";
 import { cn } from "@/lib/utils";
 
 type CountdownTarget = {
   title: string;
   host: string;
   endDate: string;
+  /** 공지에 적힌 마감 시각(HH:MM). 없으면 그날의 끝을 마감으로 본다. */
+  endTime?: string | null;
   link: string;
 };
 
@@ -21,9 +24,13 @@ type Remaining = {
   expired: boolean;
 };
 
-/** endDate 23:59:59(KST) 까지 남은 시간. now 는 epoch(ms). */
-export function remainingTo(endDate: string, now: number): Remaining {
-  const target = Date.parse(`${endDate}T23:59:59+09:00`);
+/** 마감(endDate·endTime, KST) 까지 남은 시간. now 는 epoch(ms). */
+export function remainingTo(
+  endDate: string,
+  now: number,
+  endTime?: string | null,
+): Remaining {
+  const target = deadlineEpoch(endDate, endTime);
   const diff = Math.max(0, target - now);
   const totalSeconds = Math.floor(diff / 1000);
   return {
@@ -79,7 +86,7 @@ export default function HeroCountdown({
   }
 
   // SSR 시점에도 serverNow 로 계산한 실제 시간이 들어가므로 `--` 가 깜빡이지 않는다.
-  const time = remainingTo(target.endDate, now);
+  const time = remainingTo(target.endDate, now, target.endTime);
   const dday = dayLabel(daysUntil(target.endDate, today));
   const days = time.days;
   const blocks = [
@@ -154,7 +161,7 @@ export default function HeroCountdown({
 
       <div className="mt-4 flex items-center justify-between gap-2 border-t border-zinc-200/70 pt-3 text-[11.5px] dark:border-white/10">
         <span className="text-zinc-500 dark:text-zinc-400">
-          마감일 {formatKoreanDate(target.endDate)} 23:59
+          마감일 {formatDeadline(target.endDate, target.endTime)}
         </span>
         <Link
           href="/quiz"

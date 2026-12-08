@@ -11,6 +11,7 @@ import {
   formatDotDate,
   formatKoreanDate,
 } from "@/lib/date";
+import { formatDeadline, hasEndTime } from "@/lib/deadline";
 
 /**
  * `/quiz/[id]` 상세 페이지의 본문 생성기.
@@ -187,8 +188,14 @@ function ddaySentence(days: number, status: QuizStatus, seed: number): string {
   );
 }
 
-function hintHeading(category: string): string {
-  return category === "설문"
+function hintHeading(item: QuizItem): string {
+  // 정답을 실은 이벤트는 "정답" 카드를 맨 위에 두되, 설문 성격은 "문항"도 함께 남긴다.
+  if ((item.answers ?? []).length > 0) {
+    return item.category === "설문"
+      ? "문항 구성·정답 및 참여 조건"
+      : "정답·힌트 및 참여 조건";
+  }
+  return item.category === "설문"
     ? "문항 구성·힌트 및 참여 조건"
     : "정답·힌트 및 참여 조건";
 }
@@ -260,15 +267,17 @@ function buildSections(
         items: [
           { term: "주최", desc: `${item.host} (${item.hostType})` },
           { term: "분류", desc: item.category },
-          { term: "응모 기간", desc: `${formatDotDate(item.startDate)} ~ ${formatDotDate(item.endDate)}` },
+          { term: "응모 기간", desc: `${formatDotDate(item.startDate)} ~ ${formatDotDate(item.endDate)}${hasEndTime(item.endTime) ? ` ${item.endTime}` : ""}` },
           { term: "예상 소요", desc: item.estimatedMinutes ? `약 ${item.estimatedMinutes}분` : "공지 확인" },
         ],
       },
       {
         type: "p",
-        text: hasTag(item, "마감 시간 있음")
-          ? `공지에 **마감 시각**이 따로 적혀 있으니 ==${formatDotDate(item.endDate)} 낮 시간에 응모를 마치세요.==`
-          : "마감은 공지에 적힌 날짜를 기준으로 하며, 시각이 함께 적힌 경우에는 그 시각이 지나면 닫힙니다.",
+        text: hasEndTime(item.endTime)
+          ? `공지에 적힌 마감 시각은 ==${formatDotDate(item.endDate)} ${item.endTime}==입니다. 그 시각이 지나면 응모할 수 없으니 그 전에 제출을 마치세요.`
+          : hasTag(item, "마감 시간 있음")
+            ? `공지에 **마감 시각**이 따로 적혀 있으니 ==${formatDotDate(item.endDate)} 낮 시간에 응모를 마치세요.==`
+            : "마감은 공지에 적힌 날짜를 기준으로 하며, 시각이 함께 적힌 경우에는 그 시각이 지나면 닫힙니다.",
       },
     ],
   };
@@ -336,7 +345,7 @@ function buildSections(
 
   const hints: DetailSection = {
     id: "hints",
-    heading: hintHeading(item.category),
+    heading: hintHeading(item),
     blocks: [
       ...answerBlocks,
       {
@@ -400,7 +409,7 @@ function buildSections(
         type: "ul",
         title: "제출 전 체크리스트",
         items: [
-          `마감일(${formatDotDate(item.endDate)})과 마감 시각을 다시 확인했습니다.`,
+          `마감(${formatDeadline(item.endDate, item.endTime)})을 다시 확인했습니다.`,
           "휴대전화번호·이메일 주소를 한 글자씩 확인했습니다.",
           "이미 응모한 적이 없는지 확인했습니다(1인 1회).",
           "응모 완료 화면을 캡처해 두었습니다.",
@@ -464,7 +473,7 @@ export function buildQuizDetail(item: QuizItem, today: string): QuizDetail {
   const header = [
     `[실속허브 ${code}] ${item.title}`,
     `주최: ${item.host} (${item.hostType})`,
-    `응모 기간: ${formatDotDate(item.startDate)} ~ ${formatDotDate(item.endDate)} (${
+    `응모 기간: ${formatDotDate(item.startDate)} ~ ${formatDotDate(item.endDate)}${hasEndTime(item.endTime) ? ` ${item.endTime}` : ""} (${
       status === "closed" ? "마감" : dday.text
     })`,
     `경품: ${item.prize}${
@@ -520,7 +529,9 @@ export function quizEventJsonLd(
     url,
     image: `${siteUrl}/quiz/og/${item.eventNo}`,
     startDate: item.startDate,
-    endDate: item.endDate,
+    endDate: hasEndTime(item.endTime)
+      ? `${item.endDate}T${item.endTime}:00+09:00`
+      : item.endDate,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
     inLanguage: "ko-KR",

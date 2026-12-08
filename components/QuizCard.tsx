@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import type { QuizItem } from "@/lib/data";
 import { eventCode } from "@/lib/data";
-import { dayLabel, daysUntil, formatDotDate, formatKoreanDate } from "@/lib/date";
+import { dayLabel, daysUntil, formatDotDate } from "@/lib/date";
+import { formatDeadline } from "@/lib/deadline";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
@@ -127,7 +128,7 @@ export default function QuizCard({
             마감
           </dt>
           <dd className="mt-0.5 font-semibold text-zinc-700 dark:text-zinc-200">
-            {formatKoreanDate(item.endDate)}
+            {formatDeadline(item.endDate, item.endTime)}
           </dd>
         </div>
         <div>

@@ -83,6 +83,25 @@ describe("이벤트 고유 번호(eventNo)", () => {
     });
     expect(ok.success).toBe(true);
   });
+  it("스키마가 마감 시각은 24시간 표기만 받는다", () => {
+    const [first, ...rest] = quizData.items;
+
+    for (const wrong of ["24:00", "9:00", "18:60", "18시"]) {
+      const result = quizFileSchema.safeParse({
+        ...quizData,
+        items: [{ ...first, endTime: wrong }, ...rest],
+      });
+      expect(result.success, wrong).toBe(false);
+    }
+
+    for (const right of ["00:00", "09:30", "23:59"]) {
+      const result = quizFileSchema.safeParse({
+        ...quizData,
+        items: [{ ...first, endTime: right }, ...rest],
+      });
+      expect(result.success, right).toBe(true);
+    }
+  });
 });
 
 describe("상세 페이지 본문", () => {
@@ -204,6 +223,24 @@ describe("상세 페이지 본문", () => {
     }
   });
 
+  it("마감 시각이 있으면 본문·복사 텍스트도 날짜에 시각을 붙인다", () => {
+    const timed = details.filter((detail) => detail.item.endTime);
+    expect(timed.length).toBeGreaterThan(0);
+
+    for (const detail of timed) {
+      const text = detail.sections.map(sectionPlainText).join("\n");
+      expect(text).toContain(detail.item.endTime ?? "");
+      expect(detail.copyText).toContain(
+        `${detail.item.endDate.replaceAll("-", ".")} ${detail.item.endTime}`,
+      );
+    }
+
+    // 시각이 없는 이벤트는 23:59 를 단정하지 않는다.
+    for (const detail of details.filter((entry) => !entry.item.endTime)) {
+      expect(detail.copyText).not.toMatch(/\d{2}\.\d{2} 23:59/);
+    }
+  });
+
   it("마감된 이벤트는 마감 상태로 안내한다", () => {
     const closed = details.filter((detail) => detail.status === "closed");
     expect(closed.length).toBeGreaterThan(0);
@@ -233,7 +270,11 @@ describe("상세 페이지 본문", () => {
   it("복사 텍스트에 개인정보 패턴이 없다", () => {
     for (const detail of details) {
       expect(detail.copyText).not.toMatch(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/);
-      expect(detail.copyText).not.toMatch(/0?1[016789][-. ]?\d{3,4}[-. ]?\d{4}/);
+      // 공지의 문서번호(예: 1AE-2611-0001377)가 휴대전화 번호로 오인되지 않도록
+      // 앞뒤에 숫자가 붙은 경우는 검사에서 빼고, 홀로 선 번호만 잡는다.
+      expect(detail.copyText).not.toMatch(
+        /(?<!\d)0?1[016789][-. ]?\d{3,4}[-. ]?\d{4}(?!\d)/,
+      );
     }
   });
 
@@ -261,7 +302,9 @@ describe("상세 페이지 구조화 데이터", () => {
       expect(jsonLd["@context"]).toBe("https://schema.org");
       expect(jsonLd["@type"]).toBe("Event");
       expect(jsonLd.startDate).toBe(item.startDate);
-      expect(jsonLd.endDate).toBe(item.endDate);
+      expect(jsonLd.endDate).toBe(
+        item.endTime ? `${item.endDate}T${item.endTime}:00+09:00` : item.endDate,
+      );
       expect(jsonLd.url).toBe(`${SITE}/quiz/${item.id}`);
       expect(jsonLd.image).toBe(`${SITE}/quiz/og/${item.eventNo}`);
       expect((jsonLd.organizer as Record<string, unknown>).name).toBe(item.host);
