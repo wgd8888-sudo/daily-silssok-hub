@@ -5,7 +5,7 @@
  * 그 시각에 닫힌다. 시각이 없는 이벤트만 날짜의 끝(23:59:59)을 마감으로 본다.
  * 화면 표기·카운트다운·정렬이 모두 이 파일을 써서 서로 어긋나지 않게 한다.
  */
-import { formatKoreanDate } from "./date";
+import { formatDotDate, formatKoreanDate } from "./date";
 
 /** 24시간 표기 시각 (00:00 ~ 23:59) */
 const CLOCK_TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -32,6 +32,18 @@ export function formatDeadline(
   endTime?: string | null,
 ): string {
   const day = formatKoreanDate(endDate);
+  return hasEndTime(endTime) ? `${day} ${endTime}` : day;
+}
+
+/**
+ * `2026.12.15 23:00` — OG 카드·공유 카드처럼 짧은 자리에 쓰는 표기.
+ * 시각이 없으면 날짜만 남겨, 확인하지 않은 시각을 지어내지 않는다.
+ */
+export function formatDotDeadline(
+  endDate: string,
+  endTime?: string | null,
+): string {
+  const day = formatDotDate(endDate);
   return hasEndTime(endTime) ? `${day} ${endTime}` : day;
 }
 

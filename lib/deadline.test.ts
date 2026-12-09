@@ -3,8 +3,10 @@ import {
   deadlineEpoch,
   deadlineSortKey,
   formatDeadline,
+  formatDotDeadline,
   hasEndTime,
 } from "./deadline";
+import { quizData } from "./data";
 
 describe("hasEndTime", () => {
   it("24시간 표기 시각만 통과시킨다", () => {
@@ -72,5 +74,26 @@ describe("deadlineSortKey", () => {
 
   it("시각이 없으면 그날 23:59로 정렬한다", () => {
     expect(deadlineSortKey("2026-12-15")).toBe("2026-12-15T23:59");
+  });
+});
+
+describe("formatDotDeadline", () => {
+  it("OG 카드용으로 점 날짜 뒤에 시각을 붙인다", () => {
+    expect(formatDotDeadline("2026-12-15", "23:00")).toBe("2026.12.15 23:00");
+    expect(formatDotDeadline("2026-12-11", "18:00")).toBe("2026.12.11 18:00");
+  });
+
+  it("시각이 없거나 형식이 다르면 날짜만 보여 준다", () => {
+    expect(formatDotDeadline("2026-12-11")).toBe("2026.12.11");
+    expect(formatDotDeadline("2026-12-11", null)).toBe("2026.12.11");
+    expect(formatDotDeadline("2026-12-11", "24:00")).toBe("2026.12.11");
+  });
+
+  it("데이터의 모든 이벤트에서 기간 표기가 날짜로 시작한다", () => {
+    for (const item of quizData.items) {
+      expect(formatDotDeadline(item.endDate, item.endTime)).toMatch(
+        /^\d{4}\.\d{2}\.\d{2}( \d{2}:\d{2})?$/,
+      );
+    }
   });
 });

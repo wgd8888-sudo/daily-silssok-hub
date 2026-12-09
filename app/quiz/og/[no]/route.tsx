@@ -4,12 +4,14 @@ import { ImageResponse } from "next/og";
 import { quizByNo } from "@/lib/data";
 import { buildQuizDetail } from "@/lib/quiz-detail";
 import { formatDotDate, todayInKorea } from "@/lib/date";
+import { formatDotDeadline } from "@/lib/deadline";
 
 /**
  * 이벤트별 요약 카드 이미지 (OG / 공유 카드).
  *
  * 기관이 배포한 포스터를 가져다 쓰지 않고, 실속허브 데이터로 직접 그린다.
- * 고유 번호·기관·제목·D-Day·경품·기간만 담는 단순한 카드라 저작권 문제가 없다.
+ * 고유 번호·기관·제목·D-Day·경품·기간(마감 시각이 있으면 시각까지)만 담는 단순한 카드라
+ * 저작권 문제가 없다.
  *
  * 빌드 때 12장을 모두 정적 생성하면 빌드 워커에서 큰 PNG 를 연속으로 그리다
  * 실패(svgload_buffer / vips2png)하는 경우가 있어, 이 라우트는 요청 때 그린다.
@@ -232,7 +234,7 @@ export async function GET(
               {closed ? "마감" : detail.ddayText}
             </div>
             <div style={{ display: "flex", fontSize: 19, color: "rgba(255,255,255,0.62)" }}>
-              {formatDotDate(item.startDate)} ~ {formatDotDate(item.endDate)}
+              {formatDotDate(item.startDate)} ~ {formatDotDeadline(item.endDate, item.endTime)}
             </div>
           </div>
           <div style={{ display: "flex", fontSize: 18, color: "rgba(255,255,255,0.42)" }}>
