@@ -19,6 +19,7 @@ import {
   Wallet,
 } from "lucide-react";
 import QuizCard from "@/components/QuizCard";
+import { AdSlot } from "@/components/ads/AdSlot";
 import HeroCountdown from "@/components/home/HeroCountdown";
 import { BentoCard } from "@/components/home/BentoCard";
 import { PickleInviteBanner } from "@/components/ai/PickleInviteSection";
@@ -230,6 +231,8 @@ export default function HomePage() {
           />
         </div>
       </section>
+
+      <AdSlot />
 
       {/* 벤토 그리드 */}
       <section aria-labelledby="bento-title" className="space-y-4">

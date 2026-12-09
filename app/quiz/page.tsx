@@ -10,6 +10,7 @@ import {
   Trophy,
 } from "lucide-react";
 import QuizBoard from "@/components/QuizBoard";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { siteUrl } from "@/app/layout";
@@ -208,6 +209,8 @@ export default function QuizPage() {
           ))}
         </ul>
       </nav>
+
+      <AdSlot />
 
       <QuizBoard items={quizData.items} today={today} />
 
