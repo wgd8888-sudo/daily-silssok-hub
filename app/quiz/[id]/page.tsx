@@ -15,6 +15,7 @@ import {
   Users,
 } from "lucide-react";
 import { siteUrl } from "@/app/layout";
+import { AdSlot } from "@/components/ads/AdSlot";
 import QuizSummaryCard from "@/components/quiz/QuizSummaryCard";
 import SeoCopyButton from "@/components/quiz/SeoCopyButton";
 import { RichParagraph, RichText } from "@/components/quiz/RichText";
@@ -285,6 +286,8 @@ export default async function QuizDetailPage({
           목록으로
         </Link>
       </div>
+
+      <AdSlot />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article className="space-y-6">

@@ -15,6 +15,7 @@ import {
   Terminal,
   Users,
 } from "lucide-react";
+import { AdSlot } from "@/components/ads/AdSlot";
 import AiPlansExplorer from "@/components/ai/AiPlansExplorer";
 import AiCostCalculator from "@/components/ai/AiCostCalculator";
 import { PickleInviteSection } from "@/components/ai/PickleInviteSection";
@@ -268,6 +269,8 @@ export default function AiPage() {
           </dl>
         </div>
       </section>
+
+      <AdSlot />
 
       {/* 무료 AI 개인 비서 피클 — 구독료를 쓰지 않는 선택지 */}
       <PickleInviteSection />

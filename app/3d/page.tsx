@@ -21,6 +21,7 @@ import {
   STL_PLATFORMS,
   THREE_D_VERIFIED_AT,
 } from "@/lib/three-d";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
 
@@ -126,6 +127,8 @@ export default function ThreeDPage() {
           </dl>
         </div>
       </header>
+
+      <AdSlot />
 
       {/* ── 1. 무료 도안 플랫폼 ─────────────────────────────────────── */}
       <section aria-labelledby="platforms-title" className="space-y-3">

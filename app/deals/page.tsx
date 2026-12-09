@@ -15,6 +15,7 @@ import { dealsData, openQuizzes, quizData } from "@/lib/data";
 import { countByCategory } from "@/lib/deals";
 import { dayLabel, daysUntil, formatDotDate, todayInKorea } from "@/lib/date";
 import { decimal } from "@/lib/format";
+import { AdSlot } from "@/components/ads/AdSlot";
 import ChecklistGroup from "@/components/deals/ChecklistGroup";
 import DealsBoard from "@/components/deals/DealsBoard";
 import DealShareButton from "@/components/deals/DealShareButton";
@@ -155,6 +156,8 @@ export default function DealsPage() {
           </dl>
         </div>
       </header>
+
+      <AdSlot />
 
       {/* ── 카드 보드 (필터·검색·정렬 + 대가성 고지, 기본 6장) ────────── */}
       <DealsBoard

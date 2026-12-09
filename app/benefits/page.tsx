@@ -11,6 +11,7 @@ import {
 import { benefitsData } from "@/lib/data";
 import { benefitsFaqs } from "@/lib/benefits-faq";
 import { faqPageJsonLd } from "@/lib/seo";
+import { AdSlot } from "@/components/ads/AdSlot";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
@@ -64,6 +65,8 @@ export default function BenefitsPage() {
           </div>
         </div>
       </header>
+
+      <AdSlot />
 
       <div className="grid gap-5">
         {benefitsData.items.map((item, index) => (
