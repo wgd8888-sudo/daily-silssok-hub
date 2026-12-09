@@ -158,7 +158,21 @@ Vercel → Project → Settings → Environment Variables (Production) 에 넣�
   환경변수만 넣고 다시 배포하면 그 자리에 광고가 붙습니다.
 - 여러 네트워크가 동시에 설정되면 Adsterra → AdSense → Monetag 순으로 하나만 씁니다.
 - 형식이 틀린 값(퍼블리셔 ID 오타, http 주소)은 무시합니다(`lib/ads.ts`).
-- Monetag 태그는 오버레이형이라 자리(box) 없이 스크립트만 삽입합니다.
+- Monetag 태그는 오버레이형이라 자리(box) 없이 스크립트만 삽입합니다(발급된 설치 코드를 그대로 `lib/ads.ts`의 `monetagInstallCode()`로 만듭니다).
+
+#### 지금 붙어 있는 광고 (2026-12-09)
+
+| 항목 | 값 |
+| --- | --- |
+| 네트워크 | Monetag(`publishers.monetag.com`, 계정 `meta@brgr.app`) |
+| 사이트 | `silssok.vercel.app` (site ID `3613762`, Verified) |
+| 존 | `12455719` · In-Page Push (팝업·리다이렉트 없이 화면 모서리에 뜨는 배너형) |
+| 설정 위치 | Vercel → Settings → Environment Variables → `NEXT_PUBLIC_MONETAG_TAG=12455719` (Production, Config) |
+| 노출 페이지 | `/` · `/quiz` · `/calc` (`<AdSlot />`가 있는 곳에 스크립트 한 번) |
+| 소유확인 파일 | `public/sw.js` — Monetag가 내려준 서비스워커. **지우면 사이트 인증이 풀리므로 남겨 둡니다.** |
+
+- Monetag 화면의 "Installation check"(선택 기능)는 계속 `Installation error`를 띄우지만, 실제 사이트에서는 `nap5k.com/tag.min.js`가 로드되고 광고가 떠서 지급 트래픽(`jhnwr.com/500/12455719`)까지 확인했습니다.
+- 통계는 존을 만든 직후라 아직 쌓이지 않습니다. 며칠 뒤 `publishers.monetag.com` → Statistics에서 노출·수익을 봅니다.
 
 ## 배포 (Vercel 무료)
 
