@@ -168,7 +168,7 @@ Vercel → Project → Settings → Environment Variables (Production) 에 넣�
 | 사이트 | `silssok.vercel.app` (site ID `3613762`, Verified) |
 | 존 | `12455719` · In-Page Push (팝업·리다이렉트 없이 화면 모서리에 뜨는 배너형) |
 | 설정 위치 | Vercel → Settings → Environment Variables → `NEXT_PUBLIC_MONETAG_TAG=12455719` (Production, Config) |
-| 노출 페이지 | `/` · `/quiz` · `/calc` (`<AdSlot />`가 있는 곳에 스크립트 한 번) |
+| 노출 페이지 | `/` · `/quiz` · `/calc` · `/deals` · `/ai` · `/3d` · `/benefits` · `/quiz/[id]` 상세 전체 (`<AdSlot />`가 페이지당 스크립트 한 번) |
 | 소유확인 파일 | `public/sw.js` — Monetag가 내려준 서비스워커. **지우면 사이트 인증이 풀리므로 남겨 둡니다.** |
 
 - Monetag 화면의 "Installation check"(선택 기능)는 계속 `Installation error`를 띄우지만, 실제 사이트에서는 `nap5k.com/tag.min.js`가 로드되고 광고가 떠서 지급 트래픽(`jhnwr.com/500/12455719`)까지 확인했습니다.
