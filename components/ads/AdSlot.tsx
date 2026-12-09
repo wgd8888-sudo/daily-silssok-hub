@@ -1,5 +1,5 @@
 import { AdSenseUnit } from "@/components/ads/AdSenseUnit";
-import { resolveAdSlot } from "@/lib/ads";
+import { monetagInstallCode, resolveAdSlot } from "@/lib/ads";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,14 +30,13 @@ export function AdSlot({
   if (!config) return null;
 
   // Monetag 태그 존은 배너가 아니라 페이지 위에 뜨는 오버레이형이라, 자리를 잡아 두면
-  // 빈 박스만 남는다. 스크립트만 넣고 슬롯 레이아웃은 그리지 않는다.
+  // 빈 박스만 남는다. Monetag 가 발급한 설치 코드를 그대로 넣어 스크립트만 붙인다.
   if (config.provider === "monetag") {
     return (
       <script
-        async
-        data-cfasync="false"
-        data-zone={config.zone}
-        src={config.scriptUrl}
+        dangerouslySetInnerHTML={{
+          __html: monetagInstallCode(config.zone, config.scriptUrl),
+        }}
       />
     );
   }

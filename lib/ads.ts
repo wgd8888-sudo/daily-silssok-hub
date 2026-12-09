@@ -81,6 +81,20 @@ export function resolveAdSlot(
   return null;
 }
 
+/**
+ * Monetag 가 발급한 설치 코드 그대로.
+ *
+ * Monetag 는 `<script data-zone>` 태그가 아니라 "스크립트 요소를 만들어 body 끝에
+ * 붙이는" 한 줄짜리 코드를 준다. 퍼블리셔 화면의 "Installation check" 가 이 형태를
+ * 찾기 때문에 발급문을 그대로 쓴다(존 ID 는 숫자만, 주소는 https 만 통과한 값).
+ */
+export function monetagInstallCode(
+  zone: string,
+  scriptUrl: string = MONETAG_DEFAULT_SCRIPT,
+): string {
+  return `(function(s){s.dataset.zone='${zone}',s.src='${scriptUrl}'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`;
+}
+
 /** 광고를 붙였는지 여부만 필요할 때(레이아웃 여백 계산 등). */
 export function hasAdSlot(
   env: Record<string, string | undefined> = process.env,

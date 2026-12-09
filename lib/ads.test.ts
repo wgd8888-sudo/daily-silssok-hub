@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { hasAdSlot, MONETAG_DEFAULT_SCRIPT, resolveAdSlot } from "./ads";
+import {
+  hasAdSlot,
+  MONETAG_DEFAULT_SCRIPT,
+  monetagInstallCode,
+  resolveAdSlot,
+} from "./ads";
 
 /**
  * 광고 슬롯 가드레일.
@@ -125,5 +130,13 @@ describe("광고 슬롯 설정", () => {
         NEXT_PUBLIC_MONETAG_TAG: "  ",
       }),
     ).toBeNull();
+  });
+  it("Monetag 설치 코드는 발급문 그대로 존 ID 와 스크립트 주소를 담는다", () => {
+    expect(monetagInstallCode("12455719")).toBe(
+      "(function(s){s.dataset.zone='12455719',s.src='https://nap5k.com/tag.min.js'})([document.documentElement,document.body].filter(Boolean).pop().appendChild(document.createElement('script')))",
+    );
+    expect(
+      monetagInstallCode("12455719", "https://cdn.example.com/tag.min.js"),
+    ).toContain("s.src='https://cdn.example.com/tag.min.js'");
   });
 });
