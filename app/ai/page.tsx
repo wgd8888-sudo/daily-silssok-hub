@@ -19,6 +19,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import AiPlansExplorer from "@/components/ai/AiPlansExplorer";
 import AiCostCalculator from "@/components/ai/AiCostCalculator";
 import { PickleInviteSection } from "@/components/ai/PickleInviteSection";
+import { KeyringInviteSection } from "@/components/ai/KeyringInviteSection";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
@@ -53,6 +54,9 @@ export const metadata: Metadata = {
     "피클 초대 링크",
     "무료 AI 개인 비서",
     "Pickle 초대",
+    "키링 추천인 코드",
+    "키링 초대 링크",
+    "Keyring 추천인",
   ],
   alternates: { canonical: "/ai" },
   openGraph: {
@@ -274,6 +278,9 @@ export default function AiPage() {
 
       {/* 무료 AI 개인 비서 피클 — 구독료를 쓰지 않는 선택지 */}
       <PickleInviteSection />
+
+      {/* 키링(Keyring) 추천인 코드 — 피클 다음 자리에서 나란히 비교 */}
+      <KeyringInviteSection />
 
       {/* 빠른 선택 가이드 */}
       <section aria-labelledby="quick-title" className="space-y-4">

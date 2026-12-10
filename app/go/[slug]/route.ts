@@ -2,13 +2,15 @@ import { NextResponse, after } from "next/server";
 import { recordClick } from "@/lib/clicks";
 import { dealsData } from "@/lib/data";
 import { dealTargetUrl, findDealByClickSlug } from "@/lib/deals";
+import { findKeyringInvite } from "@/lib/keyring";
 import { findPickleInvite } from "@/lib/pickle";
 
 /**
  * 클릭 집계용 리다이렉트.
  *
- * 두 종류의 링크가 이 경로를 거친다.
+ * 세 종류의 링크가 이 경로를 거친다.
  *  - `/go/pickle-1` … 피클 초대 링크
+ *  - `/go/keyring-1` … 키링(Keyring) 추천인 링크
  *  - `/go/deal-paper-30roll` … /deals 큐레이션 카드
  *
  * 카드는 언제나 이 경로를 가리키므로, 제휴 링크(`partnerUrl`)를 채우지 않은
@@ -61,6 +63,11 @@ export async function GET(
   const invite = findPickleInvite(slug);
   if (invite) {
     return redirectTo(invite.url, slug);
+  }
+
+  const keyring = findKeyringInvite(slug);
+  if (keyring) {
+    return redirectTo(keyring.url, slug);
   }
 
   const deal = findDealByClickSlug(dealsData.curated.items, slug);

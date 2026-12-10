@@ -23,6 +23,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 import HeroCountdown from "@/components/home/HeroCountdown";
 import { BentoCard } from "@/components/home/BentoCard";
 import { PickleInviteBanner } from "@/components/ai/PickleInviteSection";
+import { KeyringInviteStrip } from "@/components/ai/KeyringInviteSection";
 import { Reveal } from "@/components/ui/Reveal";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
@@ -468,8 +469,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 무료 AI 개인 비서 피클 추천 */}
-      <PickleInviteBanner />
+      {/* 무료 AI 개인 비서 피클 추천 + 키링 추천인 안내 */}
+      <div className="space-y-3">
+        <PickleInviteBanner />
+        <KeyringInviteStrip />
+      </div>
 
       {/* 마감 임박 이벤트 */}
       <section aria-labelledby="urgent-title" className="space-y-4">
