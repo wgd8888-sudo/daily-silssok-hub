@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { QuizItem } from "./data";
 import {
   DEFAULT_QUIZ_FILTER,
+  answerCounts,
   deadlineCounts,
   deadlineWindow,
   filterQuizItems,
+  hasConfirmedAnswers,
   isQuizOpen,
   matchesDeadline,
   sortQuizItems,
@@ -88,13 +90,14 @@ describe("/quiz 목록 마감 필터", () => {
 });
 
 describe("/quiz 목록 필터 조합", () => {
-  it("기본값은 진행중·전체 주최·전체 경품·검색어 없음", () => {
+  it("기본값은 진행중·전체 주최·전체 경품·검색어 없음·전체 정답", () => {
     expect(DEFAULT_QUIZ_FILTER).toEqual({
       status: "open",
       host: "all",
       prizeType: "all",
       query: "",
       deadline: "all",
+      answerOnly: false,
     });
     expect(filterQuizItems(items, TODAY, state()).map((item) => item.id)).toEqual([
       "today",
@@ -153,6 +156,75 @@ describe("/quiz 목록 필터 조합", () => {
     expect(filterQuizItems(items, TODAY, state({ deadline: "d3", query: "여유" }))).toEqual(
       [],
     );
+  });
+});
+
+describe("/quiz 정답 확인됨 필터", () => {
+  const withAnswers: QuizItem[] = [
+    makeQuiz({
+      id: "answer-open",
+      eventNo: 11,
+      endDate: "2026-12-15",
+      answers: [{ question: "테스트 문항", answer: "② 정답" }],
+    }),
+    makeQuiz({ id: "no-answer", eventNo: 12, endDate: "2026-12-16" }),
+    makeQuiz({
+      id: "answer-closed",
+      eventNo: 13,
+      endDate: "2026-12-01",
+      answers: [{ question: "테스트 문항", answer: "O" }],
+    }),
+  ];
+
+  it("정답이 한 건이라도 있으면 확인된 정답으로 본다", () => {
+    expect(hasConfirmedAnswers(withAnswers[0]!)).toBe(true);
+    expect(hasConfirmedAnswers(withAnswers[1]!)).toBe(false);
+  });
+
+  it("칩을 켜면 정답이 있는 이벤트만 남고, 기본값(전체)은 모두 보여 준다", () => {
+    expect(
+      filterQuizItems(withAnswers, TODAY, state()).map((item) => item.id),
+    ).toEqual(["answer-open", "no-answer"]);
+    expect(
+      filterQuizItems(withAnswers, TODAY, state({ answerOnly: true })).map(
+        (item) => item.id,
+      ),
+    ).toEqual(["answer-open"]);
+  });
+
+  it("상태를 전체로 두면 마감된 이벤트의 정답도 함께 볼 수 있다", () => {
+    expect(
+      filterQuizItems(withAnswers, TODAY, state({ answerOnly: true, status: "all" })).map(
+        (item) => item.id,
+      ),
+    ).toEqual(["answer-open", "answer-closed"]);
+  });
+
+  it("칩 건수는 칩을 눌렀을 때 실제로 보이는 개수와 같다", () => {
+    const counts = answerCounts(withAnswers);
+    expect(counts).toEqual({ all: 3, confirmed: 2 });
+    const openAndAnswered = filterQuizItems(withAnswers, TODAY, state({ answerOnly: true }));
+    expect(openAndAnswered).toHaveLength(1);
+    expect(
+      answerCounts(withAnswers.filter((item) => isQuizOpen(item, TODAY))).confirmed,
+    ).toBe(openAndAnswered.length);
+  });
+
+  it("정답 칩은 다른 조건(주최·경품·검색어)과 함께 적용된다", () => {
+    expect(
+      filterQuizItems(
+        withAnswers,
+        TODAY,
+        state({ answerOnly: true, host: "다른 기관" }),
+      ),
+    ).toEqual([]);
+    expect(
+      filterQuizItems(
+        withAnswers,
+        TODAY,
+        state({ answerOnly: true, query: "테스트 이벤트" }),
+      ).map((item) => item.id),
+    ).toEqual(["answer-open"]);
   });
 });
 

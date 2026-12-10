@@ -124,7 +124,8 @@ export default function QuizPage() {
               아래 ‘번호로 바로 찾기’에서 고유 번호를 누르면 이벤트별 상세
               안내(참여 방법·정답 확인 포인트·공식 링크)로 바로 이동합니다.
               목록 위의 ‘마감 3일·7일 이내’ 칩을 누르면 마감이 임박한
-              이벤트만 볼 수 있습니다.
+              이벤트만 볼 수 있고, ‘정답 확인됨’ 칩은 공식 공지에서 정답을
+              확인해 상세에 실어 둔 이벤트만 모아 봅니다.
             </span>
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-zinc-500 backdrop-blur dark:border-zinc-700/70 dark:bg-white/5 dark:text-zinc-400">

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { CalendarClock, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
+import { CalendarClock, CheckCircle2, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import QuizCard from "@/components/QuizCard";
 import { PillTabs } from "@/components/ui/Tabs";
 import { buttonClass } from "@/components/ui/Button";
@@ -10,6 +10,7 @@ import type { QuizItem } from "@/lib/data";
 import { daysUntil } from "@/lib/date";
 import {
   DEFAULT_QUIZ_FILTER,
+  answerCounts,
   deadlineCounts,
   filterQuizItems,
   isQuizOpen,
@@ -42,6 +43,7 @@ export default function QuizBoard({
   const [prizeType, setPrizeType] = useState(DEFAULT_QUIZ_FILTER.prizeType);
   const [query, setQuery] = useState(DEFAULT_QUIZ_FILTER.query);
   const [deadline, setDeadline] = useState<DeadlineFilter>(DEFAULT_QUIZ_FILTER.deadline);
+  const [answerOnly, setAnswerOnly] = useState(DEFAULT_QUIZ_FILTER.answerOnly);
   const reduceMotion = useReducedMotion();
 
   const hosts = useMemo(
@@ -53,13 +55,22 @@ export default function QuizBoard({
     [items],
   );
 
-  // 경품·마감 칩에 붙는 건수는 칩 자체의 조건을 빼고 센다(눌렀을 때 실제로 보일 개수).
+  // 경품·마감·정답 칩에 붙는 건수는 칩 자체의 조건을 빼고 센다(눌렀을 때 실제로 보일 개수).
   const baseFiltered = useMemo(
     () =>
-      filterQuizItems(items, today, { status, host, prizeType: "all", query, deadline: "all" }),
+      filterQuizItems(items, today, {
+        status,
+        host,
+        prizeType: "all",
+        query,
+        deadline: "all",
+        answerOnly: false,
+      }),
     [items, status, host, query, today],
   );
   const deadlineCount = useMemo(() => deadlineCounts(baseFiltered, today), [baseFiltered, today]);
+  // 정답 칩도 같은 목록에서 센다(정답 조건만 제외).
+  const answerCount = useMemo(() => answerCounts(baseFiltered), [baseFiltered]);
 
   const prizeTypeCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -72,10 +83,17 @@ export default function QuizBoard({
   const filtered = useMemo(
     () =>
       sortQuizItems(
-        filterQuizItems(items, today, { status, host, prizeType, query, deadline }),
+        filterQuizItems(items, today, {
+          status,
+          host,
+          prizeType,
+          query,
+          deadline,
+          answerOnly,
+        }),
         today,
       ),
-    [items, today, status, host, prizeType, query, deadline],
+    [items, today, status, host, prizeType, query, deadline, answerOnly],
   );
 
   const openCount = items.filter((item) => isQuizOpen(item, today)).length;
@@ -88,7 +106,8 @@ export default function QuizBoard({
     host !== DEFAULT_QUIZ_FILTER.host ||
     prizeType !== DEFAULT_QUIZ_FILTER.prizeType ||
     query !== DEFAULT_QUIZ_FILTER.query ||
-    deadline !== DEFAULT_QUIZ_FILTER.deadline;
+    deadline !== DEFAULT_QUIZ_FILTER.deadline ||
+    answerOnly !== DEFAULT_QUIZ_FILTER.answerOnly;
 
   const prizeOptions = useMemo(
     () => [
@@ -204,6 +223,26 @@ export default function QuizBoard({
             </span>
           </label>
         </div>
+
+        <div className="mt-3 flex flex-col gap-2 border-t border-dashed border-zinc-200/80 pt-3 dark:border-zinc-800/80 sm:flex-row sm:items-center">
+          <span className="flex shrink-0 items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-zinc-400">
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
+            정답
+          </span>
+          <PillTabs
+            options={[
+              { value: "all", label: "전체", count: answerCount.all },
+              { value: "confirmed", label: "정답 확인됨", count: answerCount.confirmed },
+            ]}
+            value={answerOnly ? "confirmed" : "all"}
+            onChange={(next) => setAnswerOnly(next === "confirmed")}
+            ariaLabel="정답 확인 여부"
+            className="-mx-1 self-start overflow-x-auto border-0 bg-transparent p-0 dark:bg-transparent sm:mx-0"
+          />
+          <p className="text-[11.5px] text-zinc-400 dark:text-zinc-500 sm:ml-auto">
+            공식 공지·이미지에서 직접 확인한 정답을 상세에 실은 이벤트만 골라 봅니다
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -228,6 +267,7 @@ export default function QuizBoard({
               setPrizeType("all");
               setQuery("");
               setDeadline("all");
+              setAnswerOnly(false);
             }}
             className={buttonClass({ variant: "ghost", size: "sm" })}
           >
@@ -253,6 +293,7 @@ export default function QuizBoard({
               setPrizeType("all");
               setQuery("");
               setDeadline("all");
+              setAnswerOnly(false);
             }}
             className={buttonClass({ variant: "outline", size: "sm", className: "mt-4" })}
           >

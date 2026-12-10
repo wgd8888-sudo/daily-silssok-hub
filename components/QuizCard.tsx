@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   BookOpen,
   CalendarClock,
+  CheckCircle2,
   Clock3,
   Flame,
   Gift,
@@ -17,6 +18,7 @@ import type { QuizItem } from "@/lib/data";
 import { eventCode } from "@/lib/data";
 import { dayLabel, daysUntil, formatDotDate } from "@/lib/date";
 import { formatDeadline } from "@/lib/deadline";
+import { hasConfirmedAnswers } from "@/lib/quiz-filter";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/utils";
@@ -76,6 +78,12 @@ export default function QuizCard({
           <Badge tone={item.category === "퀴즈" ? "violet" : "sky"}>
             {item.category}
           </Badge>
+          {hasConfirmedAnswers(item) ? (
+            <Badge tone="amber">
+              <CheckCircle2 className="h-3 w-3" aria-hidden />
+              정답 확인
+            </Badge>
+          ) : null}
         </div>
         <span
           className={cn(

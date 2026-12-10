@@ -20,6 +20,8 @@ export type QuizFilterState = {
   prizeType: string;
   query: string;
   deadline: DeadlineFilter;
+  /** 공식 페이지에서 정답을 확인해 둔 이벤트만 볼지 (기본: 전체) */
+  answerOnly: boolean;
 };
 
 export const DEFAULT_QUIZ_FILTER: QuizFilterState = {
@@ -28,7 +30,16 @@ export const DEFAULT_QUIZ_FILTER: QuizFilterState = {
   prizeType: "all",
   query: "",
   deadline: "all",
+  answerOnly: false,
 };
+
+/**
+ * 상세 페이지에 '확인된 정답' 카드를 그릴 수 있는 이벤트인지.
+ * 데이터(`answers`)에 공식 페이지에서 직접 확인한 정답이 한 건이라도 있으면 참이다.
+ */
+export function hasConfirmedAnswers(item: QuizItem): boolean {
+  return (item.answers?.length ?? 0) > 0;
+}
 
 /** 마감 임박 칩의 남은 일수 (전체는 null) */
 export function deadlineWindow(filter: DeadlineFilter): number | null {
@@ -70,6 +81,7 @@ export function filterQuizItems(
     if (state.status === "closed" && open) return false;
     if (state.host !== "all" && item.host !== state.host) return false;
     if (state.prizeType !== "all" && item.prizeType !== state.prizeType) return false;
+    if (state.answerOnly && !hasConfirmedAnswers(item)) return false;
     if (!matchesDeadline(item, today, state.deadline)) return false;
     if (!needle) return true;
     const haystack = [item.title, item.host, item.prize, ...(item.tags ?? [])]
@@ -101,6 +113,20 @@ export function sortQuizItems(
         );
     return byDate !== 0 ? byDate : a.eventNo - b.eventNo;
   });
+}
+
+/**
+ * '정답 확인됨' 칩에 표시할 건수 — 칩을 눌렀을 때 실제로 보일 개수와 같아야 한다.
+ * (호출하는 쪽이 정답 조건만 뺀 목록을 넘긴다)
+ */
+export function answerCounts(items: readonly QuizItem[]): {
+  all: number;
+  confirmed: number;
+} {
+  return {
+    all: items.length,
+    confirmed: items.filter(hasConfirmedAnswers).length,
+  };
 }
 
 /** 마감 임박 칩에 표시할 건수 — 칩을 눌렀을 때 실제로 보일 개수와 같아야 한다 */
