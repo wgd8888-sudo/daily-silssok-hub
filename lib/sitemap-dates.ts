@@ -35,7 +35,7 @@ const CONTENT_UPDATED_AT = {
  * `/quiz` 화면 구조를 바꾸거나 이벤트 상세 페이지를 새로 만들었을 때의 날짜.
  * 데이터(`updatedAt`)는 공지 확인일이라, 화면을 고친 날과 다를 수 있다.
  */
-export const QUIZ_SCREEN_UPDATED_AT = "2026-12-09";
+export const QUIZ_SCREEN_UPDATED_AT = "2026-12-10";
 
 /**
  * `/quiz/<id>` 상세 페이지별 `lastmod`.
