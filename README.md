@@ -182,6 +182,18 @@ Vercel → Project → Settings → Environment Variables (Production) 에 넣�
 3. 배포 후 임시 도메인(`*.vercel.app`)이 발급됩니다.
 4. 개인 도메인을 연결하면 `NEXT_PUBLIC_SITE_URL` 환경변수에 실제 도메인을 넣어 주세요. (sitemap·OG URL에 사용)
 
+## `/3d` 링크 재확인 방법
+
+`lib/three-d.ts` 하나에 모아 둔다(데이터 JSON 이 아님 — 사람이 직접 열어 봐야 하는 링크라서).
+
+1. `STL_PLATFORMS`·`PRINT_SHOPS`의 모든 주소를 열어 살아 있는지 보고, `STL_IDEAS`의 영어 검색어는
+   **네 플랫폼에서 결과가 실제로 나오는지** 확인한다. 짧은 명사(`plant saucer`)는 MakerWorld 처럼
+   0건이 되는 곳이 있으므로 `drip tray` 를 붙인 형태를 쓴다.
+2. 링크를 확인한 날을 `THREE_D_VERIFIED_AT` 에, 출력 대행 업체의 요금·최소 주문·납기를 다시 읽은 날을
+   `PRINT_SHOP_DETAILS_VERIFIED_AT` 에 적는다(둘은 다를 수 있고, sitemap `/3d` lastmod 는 앞의 값을 쓴다).
+3. `THREE_D_VERIFIED_AT` 를 미루려면 `lib/three-d.test.ts` 의 상한 날짜도 같이 고친다 — 확인 없이
+   날짜만 올리는 것을 막는 장치다.
+
 ## 데이터 출처와 주의
 
 이벤트 정보는 각 주최 기관이 공개한 공지를 기준으로 정리했습니다. 경품·일정은 기관 사정으로 변경되거나 조기 종료될 수 있으므로, 참여 전 공식 페이지에서 다시 확인해야 합니다. 이 저장소는 특정 기관과 제휴 관계가 없습니다.
