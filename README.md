@@ -44,7 +44,7 @@
 | `/about` | 사이트 소개·데이터 기준·운영 원칙 |
 | `/privacy` | 개인정보처리방침 (쿠키·광고 고지 포함) |
 | `/go/pickle-1`~`-6` | 피클 초대 링크 클릭 집계 후 307 리다이렉트 (`noindex`, `no-store`) |
-| `/go/keyring-1`~`-3` | 키링(Keyring) 추천인 링크 클릭 집계 후 307 리다이렉트 (`noindex`, `no-store`) |
+| `/go/keyring-1`~`-4` | 키링(Keyring) 추천인 링크 클릭 집계 후 307 리다이렉트 (`noindex`, `no-store`) |
 | `/go/deal-<id>` | /deals 카드 클릭 집계 후 제휴 링크 → 사이트 안 페이지 → 쿠팡 검색 순으로 307 리다이렉트 |
 | `/api/stats/clicks` | 초대 링크별 클릭 수 JSON (피클 `clicks` · 키링 `keyring` · 딜 `deals`) |
 | `/sitemap.xml`, `/robots.txt` | 검색엔진용 자동 생성 |
@@ -130,7 +130,7 @@ npm run start    # 프로덕션 서버
 값이 없으면 해당 기능만 조용히 꺼집니다. 사이트 동작에는 영향이 없습니다.
 Vercel → Project → Settings → Environment Variables (Production) 에 넣고 Redeploy 합니다.
 
-### 1. 초대·추천 링크 클릭 집계 (피클 `pickle-1~6` · 키링 `keyring-1~3`)
+### 1. 초대·추천 링크 클릭 집계 (피클 `pickle-1~6` · 키링 `keyring-1~4`)
 
 | 변수 | 설명 |
 | --- | --- |

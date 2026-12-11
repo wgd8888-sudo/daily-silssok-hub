@@ -6,9 +6,10 @@
  * 운영자가 받은 추천 링크는 여러 개라서, 한쪽이 막혀도 다른 쪽으로 들어올 수
  * 있도록 목록으로 둔다. 화면에서는 항상 새 탭으로 연다.
  *
- * 1번과 2번은 추천인 코드(`i`)가 `DU2RZNZZ` 로 같고 `share_id` 만 다른 링크다.
- * 3번은 코드가 `247WRD9T` 다. 세 링크 모두 따로 연결해 두어 어느 링크가 실제로
- * 눌리는지 클릭 집계에서 구분한다.
+ * 2026-12-11 에 운영자가 받은 링크 네 개로 통째로 바꿨다. 네 링크는 추천인
+ * 코드(`i`)도 `share_id` 도 모두 다르다(2TMT5H9Z · CXFERDZQ · DU2RZNZZ ·
+ * 247WRD9T). 네 링크 모두 따로 연결해 두어 어느 링크가 실제로 눌리는지 클릭
+ * 집계에서 구분한다.
  *
  * 버튼이 가리키는 주소는 외부 초대 주소가 아니라 사이트 안의 `/go/<slug>` 다.
  * 그 경로가 서버에서 클릭 수를 세고(lib/clicks.ts) 307 로 초대 주소로 넘긴다.
@@ -43,21 +44,28 @@ export const KEYRING_INVITE_LINKS: KeyringInviteLink[] = [
     id: "keyring-1",
     label: "키링 1번 추천인 코드로 시작",
     slug: "keyring-1",
-    code: "DU2RZNZZ",
-    url: "https://keyringapp.ai/invite?i=DU2RZNZZ&share_id=6aebbfaa-cac1-4793-912e-ef271291fef5&share_channel=copy",
+    code: "2TMT5H9Z",
+    url: "https://keyringapp.ai/invite?i=2TMT5H9Z&share_id=2b89149e-8349-40f0-8329-e04fb00934fa&share_channel=copy",
   },
   {
     id: "keyring-2",
     label: "키링 2번 추천인 코드로 시작",
     slug: "keyring-2",
-    code: "DU2RZNZZ",
-    url: "https://keyringapp.ai/invite?i=DU2RZNZZ&share_id=b99071f5-7e2b-4ef7-a1ab-769278f20e41&share_channel=copy",
+    code: "CXFERDZQ",
+    url: "https://keyringapp.ai/invite?i=CXFERDZQ&share_id=411a585b-e5bf-4d72-b6e6-30f56147a2a9&share_channel=copy",
   },
   {
     id: "keyring-3",
     label: "키링 3번 추천인 코드로 시작",
     slug: "keyring-3",
+    code: "DU2RZNZZ",
+    url: "https://keyringapp.ai/invite?i=DU2RZNZZ&share_id=7e81ad59-88c5-47d4-8247-c28f800d0822&share_channel=copy",
+  },
+  {
+    id: "keyring-4",
+    label: "키링 4번 추천인 코드로 시작",
+    slug: "keyring-4",
     code: "247WRD9T",
-    url: "https://keyringapp.ai/invite?i=247WRD9T&share_id=d8e85951-2143-40d4-9800-41fe7831ae31&share_channel=copy",
+    url: "https://keyringapp.ai/invite?i=247WRD9T&share_id=29727f5d-97a9-45b9-99fb-bb190a9b384d&share_channel=copy",
   },
 ];

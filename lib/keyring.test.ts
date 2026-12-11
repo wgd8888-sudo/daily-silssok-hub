@@ -14,8 +14,8 @@ import { findPickleInvite } from "./pickle";
  * 엉뚱한 초대장을 만난다. 화면을 고칠 때 여기서 먼저 막는다.
  */
 describe("키링 추천인 링크", () => {
-  it("세 개의 링크를 모두 갖고 있다", () => {
-    expect(KEYRING_INVITE_LINKS).toHaveLength(3);
+  it("네 개의 링크를 모두 갖고 있다", () => {
+    expect(KEYRING_INVITE_LINKS).toHaveLength(4);
   });
 
   it("번호 순서대로 나온다", () => {
@@ -23,6 +23,7 @@ describe("키링 추천인 링크", () => {
       "keyring-1",
       "keyring-2",
       "keyring-3",
+      "keyring-4",
     ]);
   });
 
@@ -32,6 +33,7 @@ describe("키링 추천인 링크", () => {
       expect(url.protocol).toBe("https:");
       expect(url.hostname).toBe("keyringapp.ai");
       expect(url.pathname).toBe("/invite");
+      expect(url.searchParams.get("share_channel")).toBe("copy");
     }
   });
 
@@ -42,14 +44,29 @@ describe("키링 추천인 링크", () => {
     }
   });
 
-  it("1·2번은 같은 추천인 코드, 3번은 다른 코드다", () => {
-    const [first, second, third] = KEYRING_INVITE_LINKS;
-    expect(first.code).toBe(second.code);
-    expect(third.code).not.toBe(first.code);
+  it("추천인 코드는 네 개가 모두 다르다", () => {
+    const codes = KEYRING_INVITE_LINKS.map((link) => link.code);
+    expect(new Set(codes).size).toBe(KEYRING_INVITE_LINKS.length);
+  });
+
+  it("추천인 코드는 운영자가 받은 값 그대로다", () => {
+    expect(KEYRING_INVITE_LINKS.map((link) => link.code)).toEqual([
+      "2TMT5H9Z",
+      "CXFERDZQ",
+      "DU2RZNZZ",
+      "247WRD9T",
+    ]);
+  });
+
+  it("share_id 도 네 개가 서로 다르다", () => {
+    const shareIds = KEYRING_INVITE_LINKS.map((link) =>
+      new URL(link.url).searchParams.get("share_id"),
+    );
+    expect(shareIds.every((id) => Boolean(id))).toBe(true);
+    expect(new Set(shareIds).size).toBe(KEYRING_INVITE_LINKS.length);
   });
 
   it("링크 주소와 id 가 서로 겹치지 않는다", () => {
-    // 1·2번은 share_id 만 다르므로 주소는 서로 다른 값이어야 한다.
     const urls = new Set(KEYRING_INVITE_LINKS.map((link) => link.url));
     const ids = new Set(KEYRING_INVITE_LINKS.map((link) => link.id));
     expect(urls.size).toBe(KEYRING_INVITE_LINKS.length);
@@ -66,6 +83,7 @@ describe("키링 추천인 링크", () => {
       "keyring-1",
       "keyring-2",
       "keyring-3",
+      "keyring-4",
     ]);
     for (const link of KEYRING_INVITE_LINKS) {
       expect(keyringGoPath(link.slug)).toBe(`/go/${link.slug}`);
@@ -77,7 +95,10 @@ describe("키링 추천인 링크", () => {
     expect(findKeyringInvite("keyring-1")?.url).toBe(
       KEYRING_INVITE_LINKS[0].url,
     );
-    expect(findKeyringInvite("keyring-3")?.code).toBe("247WRD9T");
+    expect(findKeyringInvite("keyring-2")?.code).toBe("CXFERDZQ");
+    expect(findKeyringInvite("keyring-3")?.code).toBe("DU2RZNZZ");
+    expect(findKeyringInvite("keyring-4")?.code).toBe("247WRD9T");
+    expect(findKeyringInvite("keyring-5")).toBeUndefined();
     expect(findKeyringInvite("keyring-9")).toBeUndefined();
     expect(findKeyringInvite("")).toBeUndefined();
   });
@@ -85,5 +106,6 @@ describe("키링 추천인 링크", () => {
   it("피클 초대장과 slug 가 섞이지 않는다", () => {
     expect(findKeyringInvite("pickle-1")).toBeUndefined();
     expect(findPickleInvite("keyring-1")).toBeUndefined();
+    expect(findPickleInvite("keyring-4")).toBeUndefined();
   });
 });

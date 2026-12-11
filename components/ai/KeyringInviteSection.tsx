@@ -10,7 +10,7 @@ const inviteCountWord =
   ["", "한", "두", "세", "네", "다섯", "여섯"][inviteLinks.length] ??
   String(inviteLinks.length);
 
-/** 목록에 들어 있는 추천인 코드를 순서대로 중복 없이 — "DU2RZNZZ · 247WRD9T". */
+/** 목록에 들어 있는 추천인 코드를 순서대로 중복 없이 — "2TMT5H9Z · CXFERDZQ · DU2RZNZZ · 247WRD9T". */
 const inviteCodes = [...new Set(inviteLinks.map((link) => link.code))];
 
 /**
@@ -61,8 +61,8 @@ export function KeyringInviteSection() {
         <p className="mt-3 max-w-2xl text-[13.5px] leading-relaxed text-zinc-600 sm:text-[14.5px] dark:text-zinc-300">
           키링은 스마트폰에서 나만의 AI 비서를 쓰는 앱입니다. 초대 링크로 들어가
           휴대폰 번호를 연결하면 그 번호로 초대장이 이어지고, 앱 안내를 따라
-          시작하면 됩니다. 아래 링크는 모두 같은 키링 초대장으로 가며, 새 탭에서
-          열립니다.
+          시작하면 됩니다. 아래 링크는 모두 운영자가 받은 키링 초대장으로 가며,
+          새 탭에서 열립니다.
         </p>
 
         <div className="mt-6 grid gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
@@ -76,8 +76,8 @@ export function KeyringInviteSection() {
                   추천인 코드는 {inviteCodes.join(" · ")}
                 </p>
                 <p className="mt-0.5 text-[12.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-                  1·2번 링크는 같은 코드, 3번 링크는 다른 코드로 시작합니다. 코드를
-                  직접 입력하는 화면이 나오면 링크에 들어 있는 값을 그대로 쓰면
+                  네 링크는 추천인 코드가 모두 다릅니다. 코드를 직접 입력하는
+                  화면이 나오면, 누른 링크에 들어 있는 값을 번호대로 그대로 쓰면
                   됩니다.
                 </p>
               </div>
@@ -123,7 +123,7 @@ export function KeyringInviteSection() {
             <p className="mt-2 text-[15px] font-extrabold leading-snug">
               아래 {inviteCountWord} 링크 중 아무거나 눌러도
               <br />
-              같은 키링 초대장으로 갑니다
+              운영자가 받은 키링 초대장으로 갑니다
             </p>
             <p className="mt-2 text-[12px] leading-relaxed text-zinc-400">
               링크는 새 탭에서 열립니다.
