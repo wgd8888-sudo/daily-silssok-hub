@@ -3,6 +3,7 @@ import { readClickCounts } from "@/lib/clicks";
 import { dealsData } from "@/lib/data";
 import { dealClickSlug } from "@/lib/deals";
 import { KEYRING_INVITE_LINKS } from "@/lib/keyring";
+import { MUSE_INVITE_CODES } from "@/lib/muse";
 import { PICKLE_INVITE_LINKS } from "@/lib/pickle";
 
 /**
@@ -14,7 +15,7 @@ import { PICKLE_INVITE_LINKS } from "@/lib/pickle";
  * "아직 설정 전"임을 바로 알 수 있게 한다.
  *
  * `clicks` 는 피클 초대(기존 형식 그대로), `keyring` 은 키링 추천인 링크의 클릭 수,
- * `deals` 는 /deals 카드의 클릭 수다.
+ * `muse` 는 뮤즈 초대 코드의 클릭 수, `deals` 는 /deals 카드의 클릭 수다.
  * /deals 페이지는 `deals` 를 읽어 '인기순' 정렬에만 쓴다(방문자에게는 5회
  * 이상일 때만 숫자를 보여 준다).
  */
@@ -27,6 +28,7 @@ export async function GET() {
   const counts = await readClickCounts([
     ...PICKLE_INVITE_LINKS.map((link) => link.slug),
     ...KEYRING_INVITE_LINKS.map((link) => link.slug),
+    ...MUSE_INVITE_CODES.map((invite) => invite.slug),
     ...dealSlugs,
   ]);
 
@@ -41,6 +43,8 @@ export async function GET() {
         total: 0,
         keyring: [],
         keyringTotal: 0,
+        muse: [],
+        museTotal: 0,
         deals: [],
         dealTotal: 0,
       },
@@ -81,6 +85,22 @@ export async function GET() {
       ];
     });
 
+  const muse = counts
+    .filter((count) => count.slug.startsWith("muse-"))
+    .flatMap((count) => {
+      const invite = MUSE_INVITE_CODES.find((item) => item.slug === count.slug);
+      if (!invite) return [];
+      return [
+        {
+          slug: count.slug,
+          label: invite.label,
+          code: invite.code,
+          count: count.count,
+          updatedAt: count.updatedAt,
+        },
+      ];
+    });
+
   const deals = counts
     .filter((count) => count.slug.startsWith("deal-"))
     .flatMap((count) => {
@@ -105,6 +125,8 @@ export async function GET() {
       clicks,
       keyringTotal: keyring.reduce((sum, click) => sum + click.count, 0),
       keyring,
+      museTotal: muse.reduce((sum, click) => sum + click.count, 0),
+      muse,
       dealTotal: deals.reduce((sum, click) => sum + click.count, 0),
       deals,
     },

@@ -3,14 +3,16 @@ import { recordClick } from "@/lib/clicks";
 import { dealsData } from "@/lib/data";
 import { dealTargetUrl, findDealByClickSlug } from "@/lib/deals";
 import { findKeyringInvite } from "@/lib/keyring";
+import { findMuseInvite, MUSE_JOIN_URL } from "@/lib/muse";
 import { findPickleInvite } from "@/lib/pickle";
 
 /**
  * 클릭 집계용 리다이렉트.
  *
- * 세 종류의 링크가 이 경로를 거친다.
+ * 네 종류의 링크가 이 경로를 거친다.
  *  - `/go/pickle-1` … 피클 초대 링크
  *  - `/go/keyring-1` … 키링(Keyring) 추천인 링크
+ *  - `/go/muse-1` … 뮤즈(Muse) 초대 코드 — 두 코드 모두 같은 가입 주소로 간다
  *  - `/go/deal-paper-30roll` … /deals 큐레이션 카드
  *
  * 카드는 언제나 이 경로를 가리키므로, 제휴 링크(`partnerUrl`)를 채우지 않은
@@ -68,6 +70,13 @@ export async function GET(
   const keyring = findKeyringInvite(slug);
   if (keyring) {
     return redirectTo(keyring.url, slug);
+  }
+
+  // 뮤즈는 코드가 초대장이라 목적지가 하나다. 그래도 코드별로 경로를 나눠 두어
+  // 어느 코드 쪽 버튼이 눌리는지 클릭 집계에서 구분한다.
+  const muse = findMuseInvite(slug);
+  if (muse) {
+    return redirectTo(MUSE_JOIN_URL, slug);
   }
 
   const deal = findDealByClickSlug(dealsData.curated.items, slug);

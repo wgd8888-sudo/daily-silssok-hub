@@ -20,6 +20,7 @@ import AiPlansExplorer from "@/components/ai/AiPlansExplorer";
 import AiCostCalculator from "@/components/ai/AiCostCalculator";
 import { PickleInviteSection } from "@/components/ai/PickleInviteSection";
 import { KeyringInviteSection } from "@/components/ai/KeyringInviteSection";
+import { MuseInviteSection } from "@/components/ai/MuseInviteSection";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
@@ -57,6 +58,10 @@ export const metadata: Metadata = {
     "키링 추천인 코드",
     "키링 초대 링크",
     "Keyring 추천인",
+    "뮤즈 초대코드",
+    "뮤즈 초대 코드",
+    "Muse 초대 코드",
+    "Muse 추천인 코드",
   ],
   alternates: { canonical: "/ai" },
   openGraph: {
@@ -281,6 +286,9 @@ export default function AiPage() {
 
       {/* 키링(Keyring) 추천인 코드 — 피클 다음 자리에서 나란히 비교 */}
       <KeyringInviteSection />
+
+      {/* 뮤즈(Muse) 초대 코드 — 코드 두 개를 복사해 가입 뒤 설정에서 입력 */}
+      <MuseInviteSection />
 
       {/* 빠른 선택 가이드 */}
       <section aria-labelledby="quick-title" className="space-y-4">
