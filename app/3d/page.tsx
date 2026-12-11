@@ -16,6 +16,7 @@ import {
   MATERIAL_GUIDE,
   MEASURE_STEPS,
   PRINT_SHOPS,
+  PRINT_SHOP_DETAILS_VERIFIED_AT,
   PRINT_TIPS,
   STL_IDEAS,
   STL_PLATFORMS,
@@ -32,8 +33,9 @@ import { cn } from "@/lib/utils";
  * 대행 업체 비교. 3D프린터가 있는 사람과 없는 사람 모두가 첫 화면에서 자기
  * 다음 행동을 찾을 수 있게 두었다.
  *
- * 링크는 `lib/three-d.ts` 의 확인일(2026-12-01) 기준이며, 확인하지 못한
- * 사이트는 넣지 않았다. 외부 링크는 새 탭으로 열고 `nofollow` 를 붙인다.
+ * 링크는 `lib/three-d.ts` 의 확인일(2026-12-11, 첫 확인 2026-12-01) 기준이며,
+ * 확인하지 못한 사이트는 넣지 않았다. 외부 링크는 새 탭으로 열고 `nofollow` 를
+ * 붙인다. 출력 대행 업체의 요금·납기는 링크와 따로 확인한 날을 화면에 적는다.
  */
 
 export const metadata: Metadata = {
@@ -71,6 +73,7 @@ const faqs = [
 export default function ThreeDPage() {
   const faqJsonLd = faqPageJsonLd(faqs.map((faq) => ({ ...faq })));
   const updatedLabel = THREE_D_VERIFIED_AT.replaceAll("-", ".");
+  const shopDetailsLabel = PRINT_SHOP_DETAILS_VERIFIED_AT.replaceAll("-", ".");
 
   return (
     <div className="space-y-6">
@@ -149,7 +152,7 @@ export default function ThreeDPage() {
           </p>
         </div>
 
-        <ul className="grid gap-2.5 sm:grid-cols-3">
+        <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           {STL_PLATFORMS.map((platform) => (
             <li key={platform.id}>
               <a
@@ -275,8 +278,9 @@ export default function ThreeDPage() {
             4. 3D프린터가 없으면, 출력 대행
           </h2>
           <p className="mt-1.5 text-[12.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-            파일만 올려 견적·택배 주문이 되는 곳만 골랐습니다. 조건은{" "}
-            {updatedLabel} 기준이며, 주문 전에 견적 화면에서 다시 확인하세요.
+            파일만 올려 견적·택배 주문이 되는 곳만 골랐습니다. 요금·최소 주문 금액·
+            납기는 {shopDetailsLabel} 기준이며, 주문 전에 견적 화면에서 다시
+            확인하세요.
           </p>
         </div>
 
@@ -534,7 +538,8 @@ export default function ThreeDPage() {
       </section>
 
       <p className="text-[11px] leading-relaxed text-zinc-400 dark:text-zinc-500">
-        링크와 조건은 {updatedLabel}에 직접 접속해 확인했습니다. 사이트 사정으로
+        링크와 검색 결과는 {updatedLabel}에 직접 접속해 확인했고, 출력 대행
+        업체의 요금·납기는 {shopDetailsLabel}에 확인한 값입니다. 사이트 사정으로
         주소나 요금이 바뀔 수 있으니, 주문 직전에 견적 화면에서 한 번 더
         확인하세요. 이 페이지는 어떤 업체와도 제휴 관계가 없습니다.
       </p>

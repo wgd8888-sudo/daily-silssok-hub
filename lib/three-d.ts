@@ -1,21 +1,34 @@
 /**
  * `/3d` — 무료 3D 도안(STL) 찾기 → 출력 대행 주문까지의 기준 데이터.
  *
- * 이 파일의 링크는 **2026-12-01에 직접 접속해 검색 결과가 나오는 것을 확인한
- * 주소만** 담는다. 확인하지 못한 사이트(예: 접속이 막힌 곳)는 넣지 않는다.
- * 가격·최소 주문 금액·납기는 업체가 언제든 바꿀 수 있으므로 화면에서도
- * "확인일 기준"을 함께 보여 준다.
+ * 이 파일의 링크는 **2026-12-11에 직접 접속해 검색 결과가 나오는 것을 확인한
+ * 주소만** 담는다(2026-12-01 첫 확인). 확인하지 못한 사이트(예: 접속이 막힌
+ * 곳)는 넣지 않는다. 가격·최소 주문 금액·납기는 업체가 언제든 바꿀 수 있으므로
+ * 업체 조건의 확인일은 검색 링크와 따로 적고, 화면에서도 "확인일 기준"을
+ * 함께 보여 준다.
+ *
+ * 2026-12-11 재확인에서 바꾼 것: MakerWorld 에서 `water dispenser tray`·
+ * `plant saucer` 가 0건이 되어 검색어를 `water dispenser drip tray`·
+ * `plant drip tray` 로 바꾸고, 무료 도안이 많은 Printables 를 네 번째
+ * 플랫폼으로 더했다. 나머지 검색어는 세 사이트 모두 결과가 나왔다.
  *
  * 데이터(`data/*.json`)가 아니라 코드에 두는 이유: 이 페이지는 매일 갱신되는
  * 수치가 아니라 사람이 확인해야 하는 링크 목록이라, 자동 루틴이 손대지 않는
  * 곳에 두고 `lib/three-d.test.ts` 로 형식만 고정한다.
  */
 
-/** 도안 검색을 확인한 날 (화면·테스트가 함께 본다) */
-export const THREE_D_VERIFIED_AT = "2026-12-01";
+/** 도안 검색 링크를 확인한 날 (화면·테스트가 함께 본다) */
+export const THREE_D_VERIFIED_AT = "2026-12-11";
+
+/**
+ * 출력 대행 업체의 가격·최소 주문 금액·납기를 마지막으로 확인한 날.
+ * 링크 생존 여부는 `THREE_D_VERIFIED_AT` 로 더 자주 확인하지만, 요금표는
+ * 화면을 다시 읽어야 확인되므로 따로 적는다(이 날 이후 바뀌었을 수 있음).
+ */
+export const PRINT_SHOP_DETAILS_VERIFIED_AT = "2026-12-01";
 
 export type StlPlatform = {
-  id: "makerworld" | "thingiverse" | "thangs";
+  id: "makerworld" | "thingiverse" | "thangs" | "printables";
   name: string;
   /** 공식 도메인 — 테스트에서 링크 호스트를 이 값과 대조한다. */
   host: string;
@@ -58,6 +71,15 @@ export const STL_PLATFORMS: readonly StlPlatform[] = [
     searchUrl: (query) => `https://thangs.com/search/${encodeURIComponent(query)}`,
     note: "여러 사이트의 도안을 한 번에 검색합니다. 일부는 유료 회원 전용이라 '무료 다운로드' 표시를 확인하세요.",
   },
+  {
+    id: "printables",
+    name: "Printables",
+    host: "printables.com",
+    homeUrl: "https://www.printables.com/",
+    searchUrl: (query) =>
+      `https://www.printables.com/search/models?q=${encodeURIComponent(query)}`,
+    note: "3D프린터 회사(Prusa)가 운영하는 무료 도안 사이트입니다. 검색 결과에 'Free' 표시가 붙은 모델만 무료입니다.",
+  },
 ] as const;
 
 export type StlIdea = {
@@ -72,14 +94,16 @@ export type StlIdea = {
 
 /**
  * 집에서 실제로 자주 깨지거나 물때가 끼는 '실속템'.
- * 전부 2026-12-01에 위 세 플랫폼에서 검색 결과가 나오는 것을 확인한 검색어다.
+ * 전부 2026-12-11에 위 플랫폼에서 검색 결과가 나오는 것을 확인한 검색어다.
+ * (`water dispenser tray`·`plant saucer` 는 MakerWorld 에서 0건이라 drip tray
+ *  를 붙인 형태로 바꿨다 — 짧은 명사만으로는 결과가 비는 사이트가 있다.)
  */
 export const STL_IDEAS: readonly StlIdea[] = [
   {
     id: "water-dispenser-tray",
     emoji: "💧",
     title: "정수기·냉장고 물받이",
-    query: "water dispenser tray",
+    query: "water dispenser drip tray",
     why: "정품 받침이 1만5천원대인데, 같은 자리에 놓을 트레이는 출력비 몇 천원이면 됩니다.",
   },
   {
@@ -100,7 +124,7 @@ export const STL_IDEAS: readonly StlIdea[] = [
     id: "plant-saucer",
     emoji: "🪴",
     title: "화분 받침(물자국 방지)",
-    query: "plant saucer",
+    query: "plant drip tray",
     why: "화분 지름에 딱 맞는 받침을 골라 창틀·책상 물자국을 없앨 수 있습니다.",
   },
 ] as const;

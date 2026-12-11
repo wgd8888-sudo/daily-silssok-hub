@@ -3,6 +3,7 @@ import {
   MATERIAL_GUIDE,
   MEASURE_STEPS,
   PRINT_SHOPS,
+  PRINT_SHOP_DETAILS_VERIFIED_AT,
   PRINT_TIPS,
   STL_IDEAS,
   STL_PLATFORMS,
@@ -22,6 +23,18 @@ const expectedHosts: Record<string, string> = {
   makerworld: "makerworld.com",
   thingiverse: "thingiverse.com",
   thangs: "thangs.com",
+  printables: "printables.com",
+};
+
+/**
+ * 2026-12-11에 플랫폼에서 결과가 나온 것을 확인한 검색어.
+ * 짧은 명사(`plant saucer` 등)는 MakerWorld 에서 0건이 되므로 고정해 둔다.
+ */
+const expectedQueries: Record<string, string> = {
+  "water-dispenser-tray": "water dispenser drip tray",
+  "detergent-drip-tray": "laundry detergent drip tray",
+  "sink-drip-tray": "sink drip tray",
+  "plant-saucer": "plant drip tray",
 };
 
 function hostOf(url: string): string {
@@ -31,11 +44,16 @@ function hostOf(url: string): string {
 describe("무료 도안 플랫폼", () => {
   it("확인일이 실제 날짜 형식이다", () => {
     expect(THREE_D_VERIFIED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(THREE_D_VERIFIED_AT <= "2026-12-01").toBe(true);
+    expect(THREE_D_VERIFIED_AT <= "2026-12-11").toBe(true);
+  });
+
+  it("업체 조건 확인일은 링크 확인일보다 뒤가 아니다", () => {
+    expect(PRINT_SHOP_DETAILS_VERIFIED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(PRINT_SHOP_DETAILS_VERIFIED_AT <= THREE_D_VERIFIED_AT).toBe(true);
   });
 
   it("플랫폼마다 https 공식 도메인과 안내 문구가 있다", () => {
-    expect(STL_PLATFORMS.length).toBeGreaterThanOrEqual(3);
+    expect(STL_PLATFORMS.length).toBeGreaterThanOrEqual(4);
     for (const platform of STL_PLATFORMS) {
       expect(platform.host).toBe(expectedHosts[platform.id]);
       expect(hostOf(platform.homeUrl)).toBe(platform.host);
@@ -59,6 +77,8 @@ describe("무료 도안 플랫폼", () => {
       expect(ids.has(idea.id)).toBe(false);
       ids.add(idea.id);
       expect(idea.query).toMatch(/^[a-z][a-z ]+$/);
+      // 플랫폼에서 결과가 나온 검색어로 고정한다(짧은 명사는 0건이 되는 곳이 있다).
+      expect(expectedQueries[idea.id]).toBe(idea.query);
       expect(idea.why.length).toBeGreaterThan(10);
       for (const platform of STL_PLATFORMS) {
         const url = stlSearchUrl(platform, idea.query);
