@@ -29,6 +29,43 @@ export type KeyringInviteLink = {
 
 export const KEYRING_HOME_URL = "https://keyringapp.ai";
 
+/** 우리말 수사 — 1 → "한", 4 → "네". 10을 넘거나 0이면 숫자 그대로. */
+const COUNT_WORDS = [
+  "",
+  "한",
+  "두",
+  "세",
+  "네",
+  "다섯",
+  "여섯",
+  "일곱",
+  "여덟",
+  "아홉",
+  "열",
+];
+
+/**
+ * 링크 개수를 우리말 수사로 — `keyringCountWord(4)` → "네".
+ * 화면 문구("아래 네 링크 중")가 목록 길이와 어긋나지 않게 여기서만 센다.
+ */
+export function keyringCountWord(count = KEYRING_INVITE_LINKS.length): string {
+  const word = COUNT_WORDS[count];
+  return word ? word : String(count);
+}
+
+/** 목록에 들어 있는 추천인 코드를 순서대로, 중복 없이. */
+export function keyringInviteCodes(): string[] {
+  return [...new Set(KEYRING_INVITE_LINKS.map((link) => link.code))];
+}
+
+/** 버튼에 적는 "1번 · 2TMT5H9Z" — 번호와 그 링크의 추천인 코드를 한 줄에. */
+export function keyringLinkBadge(
+  link: KeyringInviteLink,
+  index: number,
+): string {
+  return `${index + 1}번 · ${link.code}`;
+}
+
 /** 초대 버튼이 거쳐 가는 내부 경로. 예: keyring-1 → /go/keyring-1 */
 export function keyringGoPath(slug: string): string {
   return `/go/${slug}`;

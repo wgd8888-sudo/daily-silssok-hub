@@ -3,7 +3,10 @@ import {
   findKeyringInvite,
   KEYRING_HOME_URL,
   KEYRING_INVITE_LINKS,
+  keyringCountWord,
   keyringGoPath,
+  keyringInviteCodes,
+  keyringLinkBadge,
 } from "./keyring";
 import { findPickleInvite } from "./pickle";
 
@@ -107,5 +110,48 @@ describe("키링 추천인 링크", () => {
     expect(findKeyringInvite("pickle-1")).toBeUndefined();
     expect(findPickleInvite("keyring-1")).toBeUndefined();
     expect(findPickleInvite("keyring-4")).toBeUndefined();
+  });
+});
+
+/**
+ * 화면 문구·버튼에 쓰는 계산.
+ * 링크 개수가 바뀔 때 설명("아래 네 링크 중")과 버튼 번호가 어긋나는 것을 막는다.
+ */
+describe("키링 게시물 문구 계산", () => {
+  it("링크 개수를 우리말 수사로 돌려준다", () => {
+    expect(keyringCountWord()).toBe("네");
+    expect(keyringCountWord(KEYRING_INVITE_LINKS.length)).toBe("네");
+    expect(keyringCountWord(1)).toBe("한");
+    expect(keyringCountWord(2)).toBe("두");
+    expect(keyringCountWord(3)).toBe("세");
+    expect(keyringCountWord(5)).toBe("다섯");
+  });
+
+  it("사전에 없는 수는 숫자로 돌려주고 빈 문자열을 만들지 않는다", () => {
+    expect(keyringCountWord(0)).toBe("0");
+    expect(keyringCountWord(11)).toBe("11");
+  });
+
+  it("추천인 코드 목록은 링크 순서를 따르고 중복이 없다", () => {
+    const codes = keyringInviteCodes();
+    expect(codes).toEqual(KEYRING_INVITE_LINKS.map((link) => link.code));
+    expect(new Set(codes).size).toBe(codes.length);
+  });
+
+  it("버튼 표시는 번호와 그 링크의 코드를 함께 보여 준다", () => {
+    const badges = KEYRING_INVITE_LINKS.map((link, index) =>
+      keyringLinkBadge(link, index),
+    );
+    expect(badges).toEqual([
+      "1번 · 2TMT5H9Z",
+      "2번 · CXFERDZQ",
+      "3번 · DU2RZNZZ",
+      "4번 · 247WRD9T",
+    ]);
+    // 버튼 글자만으로도 서로 구분되어야 누르는 링크를 헷갈리지 않는다.
+    expect(new Set(badges).size).toBe(badges.length);
+    for (const [index, link] of KEYRING_INVITE_LINKS.entries()) {
+      expect(keyringLinkBadge(link, index)).toContain(link.code);
+    }
   });
 });
