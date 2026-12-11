@@ -130,6 +130,22 @@ export function MuseInviteSection() {
               </div>
             </div>
 
+            <div className="flex gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-500/15 to-brand-500/5 text-sky-700 ring-1 ring-inset ring-white/40 dark:text-sky-300 dark:ring-white/10">
+                <KeyRound className="h-4 w-4" aria-hidden />
+              </span>
+              <div>
+                <p className="text-[13.5px] font-bold text-zinc-900 dark:text-white">
+                  복사한 코드는 설정 화면에 그대로 붙여 넣기
+                </p>
+                <p className="mt-0.5 text-[12.5px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  대소문자를 눈으로 옮겨 적기 쉬운 여섯 자리라, 코드 옆 복사
+                  버튼을 누르면 그대로 클립보드에 담깁니다. 붙여 넣을 곳은
+                  가입한 뒤의 설정 화면입니다.
+                </p>
+              </div>
+            </div>
+
             <p className="mt-auto flex gap-2 rounded-2xl bg-zinc-50/80 px-3 py-2.5 text-[11px] leading-relaxed text-zinc-500 ring-1 ring-inset ring-zinc-200/60 dark:bg-zinc-800/40 dark:text-zinc-400 dark:ring-zinc-700/50">
               <BadgeCheck
                 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sky-600 dark:text-sky-400"
