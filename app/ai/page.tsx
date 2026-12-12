@@ -21,6 +21,7 @@ import AiCostCalculator from "@/components/ai/AiCostCalculator";
 import { PickleInviteSection } from "@/components/ai/PickleInviteSection";
 import { KeyringInviteSection } from "@/components/ai/KeyringInviteSection";
 import { MuseInviteSection } from "@/components/ai/MuseInviteSection";
+import { AiSectionNav } from "@/components/ai/AiSectionNav";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
@@ -278,6 +279,9 @@ export default function AiPage() {
           </dl>
         </div>
       </section>
+
+      {/* 섹션 목차 — 초대 게시물 세 개가 길어져 위에서 바로 뛰는 길을 둔다 */}
+      <AiSectionNav />
 
       <AdSlot />
 

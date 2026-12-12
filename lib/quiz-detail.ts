@@ -121,11 +121,28 @@ function hasTag(item: QuizItem, tag: string): boolean {
   return (item.tags ?? []).some((value) => value.includes(tag));
 }
 
+function hasOnceLimit(item: QuizItem): boolean {
+  return /1\s*인\s*1\s*회|1개당\s*1회|1회/.test(item.eligibility);
+}
+
 function onceLine(item: QuizItem): string {
-  if (/1\s*인\s*1\s*회|1개당\s*1회|1회/.test(item.eligibility)) {
+  if (hasOnceLimit(item)) {
     return "응모는 **1인 1회**만 인정됩니다";
   }
   return "공지에 적힌 응모 횟수 제한을 먼저 확인하세요";
+}
+
+/**
+ * "제출 전 체크리스트"의 응모 횟수 줄.
+ *
+ * 예전에는 모든 이벤트에 "(1인 1회)"를 붙였는데, 공지에 횟수 제한이 없는
+ * 이벤트(#020·#025 등)에도 그 문장이 나가 사실과 어긋났다. 이제 참여 조건에
+ * 제한이 적힌 이벤트에만 "1인 1회"를 쓰고, 아니면 확인한 사실만 적는다.
+ */
+function onceChecklistLine(item: QuizItem): string {
+  return hasOnceLimit(item)
+    ? "이미 응모한 적이 없는지 확인했습니다(공지 기준 1인 1회)."
+    : "공지에 응모 횟수 제한이 없어, 한 번만 응모했습니다.";
 }
 
 function loginLine(item: QuizItem): string {
@@ -411,7 +428,7 @@ function buildSections(
         items: [
           `마감(${formatDeadline(item.endDate, item.endTime)})을 다시 확인했습니다.`,
           "휴대전화번호·이메일 주소를 한 글자씩 확인했습니다.",
-          "이미 응모한 적이 없는지 확인했습니다(1인 1회).",
+          onceChecklistLine(item),
           "응모 완료 화면을 캡처해 두었습니다.",
         ],
       },

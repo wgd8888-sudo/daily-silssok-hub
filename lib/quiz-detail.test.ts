@@ -182,8 +182,7 @@ describe("상세 페이지 본문", () => {
     }
   });
 
-  it("확인되지 않은 정답은 적지 않고, 확인된 정답만 보여 준다", () => {
-    for (const detail of details) {
+  it("확인되지 않은 정답은 적지 않고, 확인된 정답만 보여 준다", () => {    for (const detail of details) {
       const text = detail.sections.map(sectionPlainText).join("\n");
       expect(text).toContain("공식 응모 페이지");
       if (detail.item.category === "설문") continue;
@@ -196,6 +195,31 @@ describe("상세 페이지 본문", () => {
       } else {
         expect(text).not.toContain("확인되지 않은 정답은 적지 않았습니다");
       }
+    }
+  });
+
+  it("응모 횟수 문구가 이벤트의 참여 조건을 따라간다", () => {
+    // 공지에 1인 1회가 적힌 이벤트는 그대로 알리고,
+    const limited = details.filter((detail) =>
+      /1\s*인\s*1\s*회|1개당\s*1회|1회/.test(detail.item.eligibility),
+    );
+    expect(limited.length).toBeGreaterThan(0);
+    for (const detail of limited) {
+      expect(detail.copyText, detail.code).toContain(
+        "이미 응모한 적이 없는지 확인했습니다(공지 기준 1인 1회).",
+      );
+    }
+
+    // 제한이 적혀 있지 않은 이벤트에 "1인 1회"를 단정하지 않는다.
+    const open = details.filter(
+      (detail) => !/1\s*인\s*1\s*회|1개당\s*1회|1회/.test(detail.item.eligibility),
+    );
+    expect(open.length).toBeGreaterThan(0);
+    for (const detail of open) {
+      expect(detail.copyText, detail.code).not.toContain("(1인 1회)");
+      expect(detail.copyText, detail.code).toContain(
+        "공지에 응모 횟수 제한이 없어, 한 번만 응모했습니다.",
+      );
     }
   });
 
