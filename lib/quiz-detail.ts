@@ -12,6 +12,7 @@ import {
   formatKoreanDate,
 } from "@/lib/date";
 import { formatDeadline, hasEndTime } from "@/lib/deadline";
+import { stripMarkup } from "@/lib/markup";
 
 /**
  * `/quiz/[id]` 상세 페이지의 본문 생성기.
@@ -60,10 +61,8 @@ export type QuizDetail = {
   updatedAtLabel: string;
 };
 
-/** 본문 마커를 걷어 낸 순수 텍스트 */
-export function stripMarkup(text: string): string {
-  return text.replace(/\*\*|__|==/g, "");
-}
+/** 본문 마커를 걷어 낸 순수 텍스트 — 목록 카드도 같은 규칙을 쓴다. */
+export { stripMarkup };
 
 export function sectionPlainText(section: DetailSection): string {
   const parts: string[] = [section.heading];

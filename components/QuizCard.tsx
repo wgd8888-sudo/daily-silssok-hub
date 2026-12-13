@@ -18,6 +18,7 @@ import type { QuizItem } from "@/lib/data";
 import { eventCode } from "@/lib/data";
 import { dayLabel, daysUntil, formatDotDate } from "@/lib/date";
 import { formatDeadline } from "@/lib/deadline";
+import { stripMarkup } from "@/lib/markup";
 import { hasConfirmedAnswers } from "@/lib/quiz-filter";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
@@ -109,7 +110,7 @@ export default function QuizCard({
           </Link>
         </h3>
         <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-          {item.summary}
+          {stripMarkup(item.summary)}
         </p>
       </div>
 
