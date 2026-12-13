@@ -606,15 +606,38 @@ export function quizBreadcrumbJsonLd(
   };
 }
 
-/** 같은 기관·같은 경품 종류의 이웃 이벤트 — 상세 페이지 안쪽 링크용. */
-export function relatedQuizzes(item: QuizItem, limit = 3): QuizItem[] {
-  const others = quizData.items.filter((entry) => entry.id !== item.id);
-  const sameHost = others.filter((entry) => entry.host === item.host);
-  const samePrize = others.filter(
+/** 마감일·마감 시각을 비교 가능한 한 문자열로 만든다. */
+function deadlineKey(item: QuizItem): string {
+  return `${item.endDate} ${item.endTime ?? "23:59"}`;
+}
+
+/**
+ * 같은 기관·같은 경품 종류의 이웃 이벤트 — 상세 페이지 안쪽 링크용.
+ *
+ * **마감이 남은 이벤트만** 고른다. 마감된 이벤트로 보내면 방문자가 빈 응모 화면을
+ * 만나고, 내부 링크가 마감 페이지로 흘러 다음 페이지로 이어지지 않는다.
+ * 같은 기관 → 같은 경품 종류 → 나머지 순으로 묶고, 묶음 안에서는 마감이 가까운 순,
+ * 마감이 같으면 고유 번호 순으로 정렬해 오늘 끝나는 이벤트가 먼저 보이게 한다.
+ */
+export function relatedQuizzes(
+  item: QuizItem,
+  today: string,
+  limit = 3,
+): QuizItem[] {
+  const open = quizData.items.filter(
+    (entry) => entry.id !== item.id && daysUntil(entry.endDate, today) >= 0,
+  );
+  const sameHost = open.filter((entry) => entry.host === item.host);
+  const samePrize = open.filter(
     (entry) => entry.host !== item.host && entry.prizeType === item.prizeType,
   );
-  const rest = others.filter(
+  const rest = open.filter(
     (entry) => entry.host !== item.host && entry.prizeType !== item.prizeType,
   );
-  return [...sameHost, ...samePrize, ...rest].slice(0, limit);
+  const byDeadline = (a: QuizItem, b: QuizItem): number => {
+    const diff = deadlineKey(a).localeCompare(deadlineKey(b));
+    return diff !== 0 ? diff : a.eventNo - b.eventNo;
+  };
+  return [...sameHost.sort(byDeadline), ...samePrize.sort(byDeadline), ...rest.sort(byDeadline)]
+    .slice(0, limit);
 }

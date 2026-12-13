@@ -353,11 +353,48 @@ describe("상세 페이지 구조화 데이터", () => {
 describe("이웃 이벤트 링크", () => {
   it("자기 자신은 빼고 중복 없이 최대 3건을 고른다", () => {
     for (const item of quizData.items) {
-      const related = relatedQuizzes(item);
+      const related = relatedQuizzes(item, TODAY);
       expect(related.length).toBeLessThanOrEqual(3);
       expect(related.length).toBeGreaterThan(0);
       expect(related.some((entry) => entry.id === item.id)).toBe(false);
       expect(new Set(related.map((entry) => entry.id)).size).toBe(related.length);
     }
+  });
+
+  it("마감이 지난 이벤트는 이웃으로 보내지 않는다", () => {
+    const today = "2026-12-13";
+    for (const item of quizData.items) {
+      for (const entry of relatedQuizzes(item, today)) {
+        expect(entry.endDate >= today, `${item.id} → ${entry.id}`).toBe(true);
+      }
+    }
+  });
+
+  it("같은 기관이 남아 있으면 먼저 오고, 같은 기관이 아닌 이웃은 마감이 가까운 순이다", () => {
+    const today = "2026-12-13";
+    const item = quizData.items.find((entry) => entry.id === "mois-goodprice-survey-2026");
+    expect(item).toBeDefined();
+    const related = relatedQuizzes(item!, today);
+
+    const sameHost = related.filter((entry) => entry.host === item!.host);
+    const others = related.filter((entry) => entry.host !== item!.host);
+    // 같은 기관 이웃이 있으면 목록 앞쪽에 모인다.
+    if (sameHost.length > 0) {
+      expect(related.slice(0, sameHost.length).every((entry) => entry.host === item!.host)).toBe(
+        true,
+      );
+    }
+    // 같은 기관이 아닌 이웃은 마감 날짜·시각이 늦어지지 않는 순서다.
+    const keys = others.map((entry) => `${entry.endDate} ${entry.endTime ?? "23:59"}`);
+    expect(keys).toEqual([...keys].sort());
+  });
+
+  it("오늘 마감(D-DAY) 이벤트도 이웃에 남는다", () => {
+    const today = "2026-12-13";
+    const closed = quizData.items.find((entry) => entry.endDate < today);
+    expect(closed).toBeDefined();
+    const related = relatedQuizzes(closed!, today, 30);
+    expect(related.length).toBeGreaterThan(0);
+    expect(related.every((entry) => entry.endDate >= today)).toBe(true);
   });
 });

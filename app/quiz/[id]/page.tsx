@@ -199,7 +199,8 @@ function SectionBlocks({ section }: { section: DetailSection }) {
   );
 }
 
-function RelatedCard({ item }: { item: QuizItem }) {
+function RelatedCard({ item, days }: { item: QuizItem; days: number }) {
+  const dday = days === 0 ? "D-DAY" : `D-${days}`;
   return (
     <Link
       href={`/quiz/${item.id}`}
@@ -214,6 +215,15 @@ function RelatedCard({ item }: { item: QuizItem }) {
         </span>
         <span className="mt-0.5 block text-[11px] text-zinc-400">
           {item.host} · {formatDotDate(item.endDate)}{item.endTime ? ` ${item.endTime}` : ""} 마감
+          <span
+            className={
+              days <= 3
+                ? "ml-1 font-bold text-rose-500 dark:text-rose-400"
+                : "ml-1 font-bold text-zinc-500 dark:text-zinc-400"
+            }
+          >
+            {dday}
+          </span>
         </span>
       </span>
     </Link>
@@ -233,7 +243,7 @@ export default async function QuizDetailPage({
   const detail = buildQuizDetail(item, today);
   const days = daysUntil(item.endDate, today);
   const closed = days < 0;
-  const related = relatedQuizzes(item);
+  const related = relatedQuizzes(item, today);
   const eventJsonLd = quizEventJsonLd(detail, siteUrl);
   const breadcrumbJsonLd = quizBreadcrumbJsonLd(item, siteUrl);
 
@@ -405,9 +415,16 @@ export default async function QuizDetailPage({
             <h2 className="text-[12px] font-bold uppercase tracking-wide text-zinc-400">
               함께 챙길 이벤트
             </h2>
+            <p className="mt-1 text-[11px] text-zinc-400 dark:text-zinc-500">
+              마감이 남은 이벤트만 마감 가까운 순으로 보여 줍니다
+            </p>
             <div className="mt-3 space-y-2">
               {related.map((entry) => (
-                <RelatedCard key={entry.id} item={entry} />
+                <RelatedCard
+                  key={entry.id}
+                  item={entry}
+                  days={daysUntil(entry.endDate, today)}
+                />
               ))}
             </div>
             <Link
