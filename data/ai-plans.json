@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-29T09:00:00+09:00",
-  "verifiedAt": "2026-11-28",
-  "note": "가격은 2026-11-28에 각 공식 요금 페이지에서 확인했습니다. 통화 표기를 그대로 적었고, 원화 환산이 필요한 달러 상품은 fx.usdKrw로만 환산합니다. 부가세 포함 여부는 각 플랜의 price.note에 적었습니다.",
+  "updatedAt": "2026-12-14T09:40:00+09:00",
+  "verifiedAt": "2026-12-14",
+  "note": "가격은 2026-12-14에 각 공식 요금 페이지에서 다시 확인했습니다(Google AI 요금제 표: Plus 7,500·Pro 29,000·Ultra 5배 119,000·Ultra 20배 300,000). 통화 표기를 그대로 적었고, 원화 환산이 필요한 달러 상품은 fx.usdKrw로만 환산합니다. 부가세 포함 여부는 각 플랜의 price.note에 적었습니다.",
   "fx": {
     "usdKrw": 1336.5,
     "asOf": "2026-11-28",
@@ -11,6 +11,57 @@
   "apiBaselineUsdPerMillionTokens": 3,
   "apiBaselineNote": "구독 vs API 계산기의 기본 혼합 단가입니다. 실제 단가는 모델·입출력 비율·캐시 적중률에 따라 크게 달라지므로 계산기에서 직접 바꿀 수 있습니다.",
   "plans": [
+    {
+      "id": "google-ai-plus",
+      "provider": "google",
+      "providerName": "Google",
+      "name": "Google AI Plus",
+      "tier": "가성비",
+      "group": "bigtech",
+      "tagline": "월 7,500원으로 Gemini를 조금 더 쓰는 입문 요금제",
+      "price": {
+        "amount": 7500,
+        "currency": "KRW",
+        "period": "month",
+        "vatIncluded": true,
+        "note": "한국 기준 월 7,500원(부가세 포함)"
+      },
+      "annualPrice": null,
+      "uses": [
+        "chat",
+        "cli",
+        "share"
+      ],
+      "apiKey": false,
+      "familyShare": true,
+      "familyShareNote": "본인 포함 최대 6명(가족 공유 5명)",
+      "cliTools": [
+        "Google Antigravity"
+      ],
+      "models": [
+        "Gemini 4 Hydrogen",
+        "Gemini in Gmail"
+      ],
+      "included": "Gemini 사용량 무료 대비 2배 · Flow 200크레딧/월 · Flow Music 3,000크레딧/월 · 400GB(2TB 선택) · Antigravity 에이전트 요청 제한",
+      "strengths": [
+        "Google 유료 AI 요금제 가운데 가장 저렴하다",
+        "Gmail 등 Google 앱에서 Gemini를 쓸 수 있다",
+        "가족 5명과 스토리지·혜택을 공식 공유할 수 있다"
+      ],
+      "limits": [
+        "Gemini 4 Neon과 Docs·Sheets 등의 Gemini는 Pro부터다",
+        "100만 토큰 확장 컨텍스트와 Flow 1,000크레딧은 Pro부터다",
+        "소비자용 Gemini API 키는 포함되지 않는다(별도 종량제)"
+      ],
+      "bestFor": "Gemini를 조금 더 쓰고 싶지만 월 3만 원 구독은 부담인 경우",
+      "officialUrl": "https://one.google.com/about/google-ai-plans/",
+      "sourceLabel": "Google One AI 요금제",
+      "verifiedAt": "2026-12-14",
+      "affiliateUrl": null,
+      "disclosureRequired": false,
+      "status": "available",
+      "statusNote": null
+    },
     {
       "id": "google-ai-pro",
       "provider": "google",
