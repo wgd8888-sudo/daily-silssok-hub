@@ -25,6 +25,7 @@ import { quizBySlug, quizData, eventCode, type QuizItem } from "@/lib/data";
 import { daysUntil, formatDotDate, formatKoreanDate, todayInKorea } from "@/lib/date";
 import {
   buildQuizDetail,
+  quizAnswerFaqJsonLd,
   quizBreadcrumbJsonLd,
   quizEventJsonLd,
   relatedQuizzes,
@@ -246,6 +247,7 @@ export default async function QuizDetailPage({
   const related = relatedQuizzes(item, today);
   const eventJsonLd = quizEventJsonLd(detail, siteUrl);
   const breadcrumbJsonLd = quizBreadcrumbJsonLd(item, siteUrl);
+  const answerFaqJsonLd = quizAnswerFaqJsonLd(item);
 
   return (
     <div className="space-y-6">
@@ -257,6 +259,12 @@ export default async function QuizDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
+      {answerFaqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(answerFaqJsonLd) }}
+        />
+      ) : null}
 
       <nav aria-label="위치" className="flex flex-wrap items-center gap-1 text-[11.5px] text-zinc-400">
         <Link href="/" className="transition hover:text-zinc-600 dark:hover:text-zinc-200">

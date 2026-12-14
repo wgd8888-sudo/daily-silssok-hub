@@ -3,6 +3,7 @@ import { eventCode, quizData } from "@/lib/data";
 import { quizFileSchema } from "@/lib/schemas";
 import {
   buildQuizDetail,
+  quizAnswerFaqJsonLd,
   quizBreadcrumbJsonLd,
   quizEventJsonLd,
   relatedQuizzes,
@@ -347,6 +348,36 @@ describe("상세 페이지 구조화 데이터", () => {
     expect(jsonLd.itemListElement[1].item).toBe(`${SITE}/quiz`);
     expect(jsonLd.itemListElement[2].item).toBe(`${SITE}/quiz/${item.id}`);
     expect(jsonLd.itemListElement[2].name).toContain(eventCode(item.eventNo));
+  });
+
+  it("확인된 정답이 없으면 FAQPage 를 만들지 않는다", () => {
+    const item = quizData.items.find((entry) => !entry.answers?.length)!;
+    expect(quizAnswerFaqJsonLd(item)).toBeNull();
+  });
+
+  it("확인된 정답은 화면 카드와 같은 문답으로 FAQPage 에 들어간다", () => {
+    const withAnswers = quizData.items.filter((entry) => entry.answers?.length);
+    expect(withAnswers.length).toBeGreaterThan(0);
+
+    for (const item of withAnswers) {
+      const jsonLd = quizAnswerFaqJsonLd(item)!;
+      expect(jsonLd["@context"]).toBe("https://schema.org");
+      expect(jsonLd["@type"]).toBe("FAQPage");
+      expect(jsonLd.mainEntity).toHaveLength(item.answers!.length);
+      jsonLd.mainEntity.forEach((question, index) => {
+        expect(question["@type"]).toBe("Question");
+        expect(question.name).toBe(item.answers![index].question);
+        expect(question.acceptedAnswer.text).toBe(item.answers![index].answer);
+      });
+      expect(JSON.parse(JSON.stringify(jsonLd))).toEqual(jsonLd);
+    }
+  });
+
+  it("정답이 있는 이벤트만 FAQPage 를 갖는다", () => {
+    for (const item of quizData.items) {
+      const faq = quizAnswerFaqJsonLd(item);
+      expect(faq === null, item.id).toBe(!item.answers?.length);
+    }
   });
 });
 

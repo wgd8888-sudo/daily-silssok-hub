@@ -13,6 +13,7 @@ import {
 } from "@/lib/date";
 import { formatDeadline, hasEndTime } from "@/lib/deadline";
 import { stripMarkup } from "@/lib/markup";
+import { faqPageJsonLd, type FaqPageJsonLd } from "@/lib/seo";
 
 /**
  * `/quiz/[id]` 상세 페이지의 본문 생성기.
@@ -572,6 +573,20 @@ export function quizEventJsonLd(
       ", ",
     ),
   };
+}
+
+/**
+ * 상세 페이지의 `FAQPage` 구조화 데이터 — 공식 자료로 확인한 정답만.
+ *
+ * 검색에서 "○○ 퀴즈 정답"처럼 정답을 찾는 사람이 가장 많이 들어오는 길이라,
+ * 화면의 '확인된 정답' 카드와 **같은 값**을 구조화 데이터로도 내보낸다.
+ * 정답이 확인되지 않은 이벤트는 `null` 이라 아무것도 넣지 않는다(추측 금지).
+ */
+export function quizAnswerFaqJsonLd(item: QuizItem): FaqPageJsonLd | null {
+  if (!item.answers?.length) return null;
+  return faqPageJsonLd(
+    item.answers.map((entry) => ({ q: entry.question, a: entry.answer })),
+  );
 }
 
 /** 상세 페이지의 BreadcrumbList 구조화 데이터. */
