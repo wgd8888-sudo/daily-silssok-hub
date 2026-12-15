@@ -27,6 +27,7 @@ const statusOptions: { value: QuizStatusFilter; label: string }[] = [
 
 const deadlineOptions: { value: DeadlineFilter; label: string }[] = [
   { value: "all", label: "전체" },
+  { value: "d0", label: "오늘 마감" },
   { value: "d3", label: "3일 이내" },
   { value: "d7", label: "7일 이내" },
 ];

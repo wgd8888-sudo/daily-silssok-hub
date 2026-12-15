@@ -11,8 +11,12 @@ import { deadlineSortKey } from "@/lib/deadline";
 
 export type QuizStatusFilter = "open" | "closed" | "all";
 
-/** 마감이 얼마나 임박한 이벤트만 볼지 */
-export type DeadlineFilter = "all" | "d3" | "d7";
+/**
+ * 마감이 얼마나 임박한 이벤트만 볼지.
+ * `d0` 은 오늘이 마지막 날인 이벤트(D-DAY)만 모은다 — 오늘 안에 제출해야 하는
+ * 건을 먼저 보려는 방문자가 가장 많이 누르는 칩이다.
+ */
+export type DeadlineFilter = "all" | "d0" | "d3" | "d7";
 
 export type QuizFilterState = {
   status: QuizStatusFilter;
@@ -41,8 +45,9 @@ export function hasConfirmedAnswers(item: QuizItem): boolean {
   return (item.answers?.length ?? 0) > 0;
 }
 
-/** 마감 임박 칩의 남은 일수 (전체는 null) */
+/** 마감 임박 칩의 남은 일수 (전체는 null, 오늘 마감은 0) */
 export function deadlineWindow(filter: DeadlineFilter): number | null {
+  if (filter === "d0") return 0;
   if (filter === "d3") return 3;
   if (filter === "d7") return 7;
   return null;
@@ -136,6 +141,7 @@ export function deadlineCounts(
 ): Record<DeadlineFilter, number> {
   return {
     all: items.length,
+    d0: items.filter((item) => matchesDeadline(item, today, "d0")).length,
     d3: items.filter((item) => matchesDeadline(item, today, "d3")).length,
     d7: items.filter((item) => matchesDeadline(item, today, "d7")).length,
   };

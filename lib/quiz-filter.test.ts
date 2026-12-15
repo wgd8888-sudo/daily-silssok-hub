@@ -53,10 +53,19 @@ describe("/quiz 목록 마감 필터", () => {
     expect(isQuizOpen(items[4]!, TODAY)).toBe(false);
   });
 
-  it("칩별 남은 일수는 전체=null, D-3=3, D-7=7", () => {
+  it("칩별 남은 일수는 전체=null, 오늘 마감=0, D-3=3, D-7=7", () => {
     expect(deadlineWindow("all")).toBeNull();
+    expect(deadlineWindow("d0")).toBe(0);
     expect(deadlineWindow("d3")).toBe(3);
     expect(deadlineWindow("d7")).toBe(7);
+  });
+
+  it("오늘 마감 칩은 D-DAY 이벤트만 남기고 마감이 지난 항목은 뺀다", () => {
+    const ids = items
+      .filter((item) => matchesDeadline(item, TODAY, "d0"))
+      .map((item) => item.id);
+    expect(ids).toEqual(["today"]);
+    expect(ids).not.toContain("closed");
   });
 
   it("D-3 칩은 오늘 마감(D-DAY)과 3일 뒤 마감을 함께 보여 준다", () => {
@@ -80,9 +89,9 @@ describe("/quiz 목록 마감 필터", () => {
 
   it("칩 건수는 칩을 눌렀을 때 실제로 보이는 개수와 같다", () => {
     const counts = deadlineCounts(items, TODAY);
-    expect(counts).toEqual({ all: 5, d3: 2, d7: 3 });
+    expect(counts).toEqual({ all: 5, d0: 1, d3: 2, d7: 3 });
 
-    for (const deadline of ["d3", "d7"] as const) {
+    for (const deadline of ["d0", "d3", "d7"] as const) {
       const shown = filterQuizItems(items, TODAY, state({ deadline }));
       expect(shown).toHaveLength(counts[deadline]);
     }
