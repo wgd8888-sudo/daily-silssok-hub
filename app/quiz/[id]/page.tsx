@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { siteUrl } from "@/app/layout";
 import { AdSlot } from "@/components/ads/AdSlot";
+import DeadlineIcsButton from "@/components/quiz/DeadlineIcsButton";
 import QuizSummaryCard from "@/components/quiz/QuizSummaryCard";
 import SeoCopyButton from "@/components/quiz/SeoCopyButton";
 import { RichParagraph, RichText } from "@/components/quiz/RichText";
@@ -298,6 +299,17 @@ export default async function QuizDetailPage({
           {closed ? "마감된 이벤트" : `${item.linkLabel} (공식 페이지)`}
           {closed ? null : <ArrowUpRight className="h-4 w-4" aria-hidden />}
         </a>
+        {closed ? null : (
+          <DeadlineIcsButton
+            code={detail.code}
+            title={item.title}
+            host={item.host}
+            endDate={item.endDate}
+            endTime={item.endTime}
+            url={item.link}
+            prize={item.prize}
+          />
+        )}
         <SeoCopyButton text={detail.copyText} />
         <Link href="/quiz" className={buttonClass({ variant: "ghost", size: "sm" })}>
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
