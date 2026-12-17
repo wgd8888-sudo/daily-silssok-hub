@@ -17,6 +17,7 @@ import {
 import { siteUrl } from "@/app/layout";
 import { AdSlot } from "@/components/ads/AdSlot";
 import DeadlineIcsButton from "@/components/quiz/DeadlineIcsButton";
+import QuizShareButton from "@/components/quiz/QuizShareButton";
 import QuizSummaryCard from "@/components/quiz/QuizSummaryCard";
 import SeoCopyButton from "@/components/quiz/SeoCopyButton";
 import { RichParagraph, RichText } from "@/components/quiz/RichText";
@@ -24,6 +25,7 @@ import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
 import { quizBySlug, quizData, eventCode, type QuizItem } from "@/lib/data";
 import { daysUntil, formatDotDate, formatKoreanDate, todayInKorea } from "@/lib/date";
+import { quizShareData } from "@/lib/quiz-share";
 import {
   buildQuizDetail,
   quizAnswerFaqJsonLd,
@@ -249,6 +251,7 @@ export default async function QuizDetailPage({
   const eventJsonLd = quizEventJsonLd(detail, siteUrl);
   const breadcrumbJsonLd = quizBreadcrumbJsonLd(item, siteUrl);
   const answerFaqJsonLd = quizAnswerFaqJsonLd(item);
+  const share = quizShareData(item, today, siteUrl);
 
   return (
     <div className="space-y-6">
@@ -310,6 +313,7 @@ export default async function QuizDetailPage({
             prize={item.prize}
           />
         )}
+        <QuizShareButton data={share} />
         <SeoCopyButton text={detail.copyText} />
         <Link href="/quiz" className={buttonClass({ variant: "ghost", size: "sm" })}>
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden />

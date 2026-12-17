@@ -12,13 +12,18 @@
  * `plant drip tray` 로 바꾸고, 무료 도안이 많은 Printables 를 네 번째
  * 플랫폼으로 더했다. 나머지 검색어는 세 사이트 모두 결과가 나왔다.
  *
+ * 2026-12-17 재확인: MakerWorld·Thangs·Printables·Thingiverse 네 곳 모두
+ * 대표 검색어(`water dispenser drip tray`)로 결과가 나왔고, 출력 대행 5곳도
+ * 모두 200 응답이었다. 막힌 링크는 없어 주소·검색어는 그대로 두고 확인일만
+ * 갱신했다.
+ *
  * 데이터(`data/*.json`)가 아니라 코드에 두는 이유: 이 페이지는 매일 갱신되는
  * 수치가 아니라 사람이 확인해야 하는 링크 목록이라, 자동 루틴이 손대지 않는
  * 곳에 두고 `lib/three-d.test.ts` 로 형식만 고정한다.
  */
 
 /** 도안 검색 링크를 확인한 날 (화면·테스트가 함께 본다) */
-export const THREE_D_VERIFIED_AT = "2026-12-11";
+export const THREE_D_VERIFIED_AT = "2026-12-17";
 
 /**
  * 출력 대행 업체의 가격·최소 주문 금액·납기를 마지막으로 확인한 날.

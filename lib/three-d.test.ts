@@ -42,9 +42,10 @@ function hostOf(url: string): string {
 }
 
 describe("무료 도안 플랫폼", () => {
-  it("확인일이 실제 날짜 형식이다", () => {
+  it("확인일이 실제 날짜 형식이고, 마지막으로 확인한 날(2026-12-11)보다 앞서지 않는다", () => {
     expect(THREE_D_VERIFIED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    expect(THREE_D_VERIFIED_AT <= "2026-12-11").toBe(true);
+    // 루틴이 확인일을 갱신할 수는 있어도, 예전 날짜로 되돌리지는 않는다.
+    expect(THREE_D_VERIFIED_AT >= "2026-12-11").toBe(true);
   });
 
   it("업체 조건 확인일은 링크 확인일보다 뒤가 아니다", () => {
