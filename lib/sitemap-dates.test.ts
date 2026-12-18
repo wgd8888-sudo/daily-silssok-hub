@@ -20,7 +20,7 @@ describe("사이트맵 lastmod", () => {
     }
   });
 
-  it("sitemap 에 넣는 9개 URL 이 모두 들어 있다", () => {
+  it("sitemap 에 넣는 10개 URL 이 모두 들어 있다", () => {
     expect(Object.keys(PAGE_LAST_MODIFIED).sort()).toEqual(
       [
         "/",
@@ -32,6 +32,7 @@ describe("사이트맵 lastmod", () => {
         "/deals",
         "/privacy",
         "/quiz",
+        "/quiz/answers",
       ].sort(),
     );
   });
@@ -40,6 +41,9 @@ describe("사이트맵 lastmod", () => {
     const values = Object.values(PAGE_LAST_MODIFIED);
     expect(new Set(values).size).toBeGreaterThan(1);
     expect(PAGE_LAST_MODIFIED["/quiz"]).toBe(
+      latestDay(day(quizData.updatedAt), QUIZ_SCREEN_UPDATED_AT),
+    );
+    expect(PAGE_LAST_MODIFIED["/quiz/answers"]).toBe(
       latestDay(day(quizData.updatedAt), QUIZ_SCREEN_UPDATED_AT),
     );
     expect(PAGE_LAST_MODIFIED["/deals"]).toBe(

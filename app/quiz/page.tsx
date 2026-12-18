@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  BadgeCheck,
   CalendarClock,
   Gift,
   HelpCircle,
@@ -13,6 +14,7 @@ import QuizBoard from "@/components/QuizBoard";
 import { AdSlot } from "@/components/ads/AdSlot";
 import { Accordion } from "@/components/ui/Accordion";
 import { Badge } from "@/components/ui/Badge";
+import { buttonClass } from "@/components/ui/Button";
 import { siteUrl } from "@/app/layout";
 import { quizData, openQuizzes, eventCode } from "@/lib/data";
 import { daysUntil, todayInKorea } from "@/lib/date";
@@ -126,7 +128,8 @@ export default function QuizPage() {
               목록 위의 ‘오늘 마감’ 칩을 누르면 오늘이 마지막 날인 이벤트만,
               ‘마감 3일·7일 이내’ 칩을 누르면 마감이 임박한 이벤트만 볼 수
               있고, ‘정답 확인됨’ 칩은 공식 공지에서 정답을 확인해
-              상세에 실어 둔 이벤트만 모아 봅니다.
+              상세에 실어 둔 이벤트만 모아 봅니다. 확인한 정답만 따로
+              모은 ‘정답 모음’ 페이지에서 답부터 빠르게 볼 수도 있습니다.
             </span>
           </p>
           <p className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-zinc-200/80 bg-white/70 px-2.5 py-1 text-[11px] font-medium text-zinc-500 backdrop-blur dark:border-zinc-700/70 dark:bg-white/5 dark:text-zinc-400">
@@ -134,6 +137,20 @@ export default function QuizPage() {
             <span className="text-zinc-300 dark:text-zinc-600">·</span>
             경품·일정은 주최 기관 사정으로 바뀔 수 있습니다
           </p>
+
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Link
+              href="/quiz/answers"
+              className={buttonClass({
+                variant: "outline",
+                size: "sm",
+                className: "bg-white/70 backdrop-blur dark:bg-white/5",
+              })}
+            >
+              <BadgeCheck className="h-3.5 w-3.5 text-amber-500" aria-hidden />
+              공식 확인 정답만 한 페이지에서 보기
+            </Link>
+          </div>
 
           <dl className="mt-6 grid max-w-lg grid-cols-3 gap-2.5">
             {stats.map(({ label, value, Icon, tone }) => (

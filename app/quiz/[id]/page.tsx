@@ -178,6 +178,13 @@ function SectionBlocks({ section }: { section: DetailSection }) {
                   {block.note}
                 </p>
               ) : null}
+              <Link
+                href="/quiz/answers"
+                className="mt-2.5 inline-flex items-center gap-1 text-[11.5px] font-semibold text-amber-700 underline decoration-amber-300 underline-offset-2 hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-200"
+              >
+                다른 이벤트 정답도 모아 보기
+                <ChevronRight className="h-3 w-3" aria-hidden />
+              </Link>
             </div>
           );
         }
